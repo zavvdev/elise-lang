@@ -86,6 +86,8 @@ pub fn run<'a>(
         .annotate()
         .map_err(LangErr::SemanalyzerSchema)?;
 
+    println!("schema_type_bindings {:#?}", schema_type_bindings);
+
     let _source_code_aast = Harmony::new(&source_code_ast, &mut schema_type_bindings, false)
         .annotate()
         .map_err(LangErr::SemanalyzerSource)?;

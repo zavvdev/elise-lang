@@ -14,6 +14,31 @@
 
 - [x] Data validation
 
+- [ ] Bugs
+
+  - [ ] `TypeBinder` produces wrong paths for custom types inside records.
+        `bind_custom` is the only `bind_*` method that doesn't pop the path segment
+        that led to it.
+        
+        ```
+        .typedef (Address :Record<{"city" :Str}>)
+        .typedef (Row :Record<{"addr" :Address "id" :Int}>)
+        ```
+
+        gives `[Root, Field("addr"), Field("id")]` for id instead of `[Root, Field("id")]`.
+        Tests don't catch catch it, and it would feed wrong field_ids to the compiler.
+
+  - [ ] `.get(@data, -1, "id")` panics at `semanalyzer/src/lib.rs:637` (`parse::<usize>().unwrap()`).
+        A huge integer literal panics the same way. The comment says the AST guarantees the parse,
+        but the lexer only checks the shape of an Int, not its sign or range.
+
+  - [ ] `run` mode panics if the schema has no `Data` `typedef` and the source never mentions `@data`.
+        Repro: `.add(1, 2)` plus a schema without Data. The cause is
+        `.get(Name::TYPE_ANNOT__SLOT_DATA).unwrap()` in `cli/src/lib.rs`.
+
+  - [ ] Exit code is 0 on file-system and argument errors. Only `handle_lang_err` calls `exit(1)`.
+        `elise --mode=run --source-code=nope.eli …; echo $?` prints `0`.
+
 - [ ] Compiler
 
 - [ ] VM
