@@ -233,6 +233,7 @@ impl<'a> TypeBinder<'a> {
             binding.map.insert(next_path, global_binding.clone());
         }
 
+        self.current_path.pop();
         Ok(())
     }
 

@@ -1,7 +1,8 @@
 use std::collections::HashMap;
 
 use elise_ir_aast::aast_type_annot::{
-    AAstNodeTypeAnnot, AAstNodeTypeAnnotList, AAstNodeTypeAnnotPrim, AAstNodeTypeAnnotRecord,
+    AAstNodeTypeAnnot, AAstNodeTypeAnnotCustom, AAstNodeTypeAnnotList, AAstNodeTypeAnnotPrim,
+    AAstNodeTypeAnnotRecord,
 };
 use elise_ir_aast::{AAstNode, AAstNodeCall, AAstNodeCallTypedef};
 use elise_ir_bindings::type_bindings::TypeBindingDataType;
@@ -404,6 +405,137 @@ fn should_fail_if_custom_aliasing_itself_deep() {
         TYPEDEF_MODE,
     );
     assert!(matches!(result, Err(SemanalyzerErr::UnknType { .. })));
+}
+
+#[test]
+fn should_analyze_correctly_when_we_have_following_primitive_after_custom() {
+    let mut type_bindings_map = HashMap::new();
+    let aast = semanalyze(
+        r##"
+        .typedef (Address :Record<{ "city" :Str }>)
+        .typedef (Row :Record<{ "addr" :Address, "id" :Int }>)
+        "##,
+        &mut type_bindings_map,
+        TYPEDEF_MODE,
+    )
+    .unwrap();
+
+    let mut address_type_binding = TypeBinding::new();
+    let mut row_type_binding = TypeBinding::new();
+
+    let mut expected_type_bindings_map: AliasedTypeBindings = HashMap::new();
+    let mut expected_aast: Vec<AAstNode> = vec![];
+
+    // Address
+
+    address_type_binding.map.insert(
+        BindingPath::new(),
+        TypeBindingDesc {
+            dtype: TypeBindingDataType::Record,
+            span: Span { start: 27, end: 51 },
+        },
+    );
+    address_type_binding.map.insert(
+        BindingPath::with_segments(vec![BindingPathSegment::Field("city".to_string())]),
+        TypeBindingDesc {
+            dtype: TypeBindingDataType::Str,
+            span: Span { start: 44, end: 48 },
+        },
+    );
+    expected_type_bindings_map.insert("Address".to_string(), address_type_binding);
+
+    expected_aast.push(AAstNode::Call(AAstNodeCall::Typedef(AAstNodeCallTypedef {
+        span: Span { start: 9, end: 52 },
+        alias: "Address".to_string(),
+        annot: AAstNodeTypeAnnot::Record(AAstNodeTypeAnnotRecord {
+            span: Span { start: 27, end: 51 },
+            entries: vec![(
+                "city".to_string(),
+                Box::new(AAstNodeTypeAnnot::Str(AAstNodeTypeAnnotPrim {
+                    span: Span { start: 44, end: 48 },
+                })),
+            )],
+        }),
+    })));
+
+    // Row
+
+    row_type_binding.map.insert(
+        BindingPath::new(),
+        TypeBindingDesc {
+            dtype: TypeBindingDataType::Record,
+            span: Span {
+                start: 75,
+                end: 114,
+            },
+        },
+    );
+    row_type_binding.map.insert(
+        BindingPath::with_segments(vec![BindingPathSegment::Field("addr".to_string())]),
+        TypeBindingDesc {
+            dtype: TypeBindingDataType::Record,
+            span: Span { start: 27, end: 51 },
+        },
+    );
+    row_type_binding.map.insert(
+        BindingPath::with_segments(vec![
+            BindingPathSegment::Field("addr".to_string()),
+            BindingPathSegment::Field("city".to_string()),
+        ]),
+        TypeBindingDesc {
+            dtype: TypeBindingDataType::Str,
+            span: Span { start: 44, end: 48 },
+        },
+    );
+    row_type_binding.map.insert(
+        BindingPath::with_segments(vec![BindingPathSegment::Field("id".to_string())]),
+        TypeBindingDesc {
+            dtype: TypeBindingDataType::Int,
+            span: Span {
+                start: 107,
+                end: 111,
+            },
+        },
+    );
+    expected_type_bindings_map.insert("Row".to_string(), row_type_binding);
+
+    expected_aast.push(AAstNode::Call(AAstNodeCall::Typedef(AAstNodeCallTypedef {
+        span: Span {
+            start: 61,
+            end: 115,
+        },
+        alias: "Row".to_string(),
+        annot: AAstNodeTypeAnnot::Record(AAstNodeTypeAnnotRecord {
+            span: Span {
+                start: 75,
+                end: 114,
+            },
+            entries: vec![
+                (
+                    "addr".to_string(),
+                    Box::new(AAstNodeTypeAnnot::Custom(AAstNodeTypeAnnotCustom {
+                        span: Span {
+                            start: 92,
+                            end: 100,
+                        },
+                        alias: "Address".to_string(),
+                    })),
+                ),
+                (
+                    "id".to_string(),
+                    Box::new(AAstNodeTypeAnnot::Int(AAstNodeTypeAnnotPrim {
+                        span: Span {
+                            start: 107,
+                            end: 111,
+                        },
+                    })),
+                ),
+            ],
+        }),
+    })));
+
+    assert_eq!(type_bindings_map, expected_type_bindings_map);
+    assert_eq!(aast, expected_aast);
 }
 
 // ==================================================================

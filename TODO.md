@@ -16,7 +16,7 @@
 
 - [ ] Bugs
 
-  - [ ] `TypeBinder` produces wrong paths for custom types inside records.
+  - [x] `TypeBinder` produces wrong paths for custom types inside records.
         `bind_custom` is the only `bind_*` method that doesn't pop the path segment
         that led to it.
         
