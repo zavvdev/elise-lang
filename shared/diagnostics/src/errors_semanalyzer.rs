@@ -92,6 +92,10 @@ pub enum SemanalyzerErr {
         span: Span,
         type_annot: String,
     },
+    InvalListIndex {
+        span: Span,
+        found: String,
+    },
 
     UnresolvableTypePath {
         path: String,
@@ -120,6 +124,10 @@ pub enum SemanalyzerErr {
         span: Span,
         path: String,
     },
+
+    NumberOverflow {
+        span: Span,
+    },
 }
 
 impl SemanalyzerErr {
@@ -141,6 +149,8 @@ impl SemanalyzerErr {
             Self::InconsistentListItems { .. } => DiagnosticCode::H214.code(),
             Self::CannotInferType { .. } => DiagnosticCode::H215.code(),
             Self::UndefinedDataAccess { .. } => DiagnosticCode::H216.code(),
+            Self::InvalListIndex { .. } => DiagnosticCode::H217.code(),
+            Self::NumberOverflow { .. } => DiagnosticCode::H218.code(),
         }
     }
 }

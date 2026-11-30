@@ -28,7 +28,7 @@
         gives `[Root, Field("addr"), Field("id")]` for id instead of `[Root, Field("id")]`.
         Tests don't catch catch it, and it would feed wrong field_ids to the compiler.
 
-  - [ ] `.get(@data, -1, "id")` panics at `semanalyzer/src/lib.rs:637` (`parse::<usize>().unwrap()`).
+  - [x] `.get(@data, -1, "id")` panics at `semanalyzer/src/lib.rs:637` (`parse::<usize>().unwrap()`).
         A huge integer literal panics the same way. The comment says the AST guarantees the parse,
         but the lexer only checks the shape of an Int, not its sign or range.
 

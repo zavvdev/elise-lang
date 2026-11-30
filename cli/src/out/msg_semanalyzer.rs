@@ -163,6 +163,14 @@ pub fn print_err(sema_err: &SemanalyzerErr, source_code: &[u8], filename: &str) 
             &format!("Invalid generic for {}", type_annot),
             span,
         ),
+        InvalListIndex { span, found } => (
+            ErrCategory::SEMANTIC,
+            &format!(
+                "Invalid list index. Expected unsigned integer, found {}",
+                found,
+            ),
+            span,
+        ),
 
         UnresolvableTypePath { path, span } => (
             ErrCategory::REFERENCE,
@@ -197,6 +205,12 @@ pub fn print_err(sema_err: &SemanalyzerErr, source_code: &[u8], filename: &str) 
         UndefinedDataAccess { span, path } => (
             ErrCategory::REFERENCE,
             &format!("Nothing exists by following this data access path {}", path),
+            span,
+        ),
+
+        NumberOverflow { span } => (
+            ErrCategory::SEMANTIC,
+            "Number is too large to fit in target type",
             span,
         ),
     };

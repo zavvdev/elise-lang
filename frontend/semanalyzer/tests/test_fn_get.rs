@@ -114,6 +114,24 @@ fn should_fail_if_accessing_not_resolvable() {
     ));
 }
 
+#[test]
+fn should_fail_if_list_index_is_signed_int() {
+    let mut type_bindings_map = type_bindings_map();
+    let result = semanalyze(".get(@data, -1)", &mut type_bindings_map, TYPEDEF_MODE);
+    assert!(matches!(result, Err(SemanalyzerErr::InvalListIndex { .. })));
+}
+
+#[test]
+fn should_fail_if_list_index_is_int_overflow() {
+    let mut type_bindings_map = type_bindings_map();
+    let result = semanalyze(
+        ".get(@data, 67346723678462376478236784678236874623876487236874628376487236874623874687)",
+        &mut type_bindings_map,
+        TYPEDEF_MODE,
+    );
+    assert!(matches!(result, Err(SemanalyzerErr::NumberOverflow { .. })));
+}
+
 // ==================================================================
 //
 // ERROR CASES END

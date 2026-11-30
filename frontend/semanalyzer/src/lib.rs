@@ -53,7 +53,7 @@ use elise_shared_diagnostics::errors_semanalyzer::SemanalyzerErr;
 use elise_shared_diagnostics::errors_type_binder::TypeBinderErr;
 use elise_shared_types::Name;
 
-use crate::matchers::{expect_identifier_ast_node, expect_type_annot_ast_node};
+use crate::matchers::{expect_identifier_ast_node, expect_list_index, expect_type_annot_ast_node};
 
 pub struct Harmony<'a> {
     pub ast: &'a Vec<AstNode>,
@@ -631,11 +631,7 @@ impl<'a> Harmony<'a> {
                     if type_access_only {
                         binding_path.push(BindingPathSegment::AbstractIndex);
                     } else {
-                        binding_path.push(BindingPathSegment::Index(
-                            // Unwrap is safe here since our AST node guarantees
-                            // that integer is parsed correctly.
-                            prim.lexeme.parse::<usize>().unwrap(),
-                        ));
+                        binding_path.push(BindingPathSegment::Index(expect_list_index(prim)?));
                     }
                 }
                 AstNodeExpr::Str(prim) => {
