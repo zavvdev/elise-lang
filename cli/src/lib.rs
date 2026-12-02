@@ -21,6 +21,7 @@ use elise_frontend_parser::Prelude;
 use elise_frontend_semanalyzer::Harmony;
 use elise_shared_diagnostics::LangErr;
 use elise_shared_types::Name;
+use std::str::from_utf8;
 use std::{collections::HashMap, time::Instant};
 
 use crate::conf::config::FileExt;
@@ -86,8 +87,6 @@ pub fn run<'a>(
         .annotate()
         .map_err(LangErr::SemanalyzerSchema)?;
 
-    println!("schema_type_bindings {:#?}", schema_type_bindings);
-
     let _source_code_aast = Harmony::new(&source_code_ast, &mut schema_type_bindings, false)
         .annotate()
         .map_err(LangErr::SemanalyzerSource)?;
@@ -97,10 +96,17 @@ pub fn run<'a>(
             .parse()
             .map_err(LangErr::CsvDataParser)?;
 
+        println!("parsed csv: {:#?}", parsed);
+
         let csv_source_code = CsvDataAdapter::translate(&parsed);
+
+        println!("csv source code: {:#?}", from_utf8(&csv_source_code));
+
         let csv_ast = Prelude::new(&csv_source_code)
             .parse()
             .map_err(LangErr::ParserSource)?;
+
+        println!("csv ast: {:#?}", csv_ast);
 
         let mut csv_type_bindings = HashMap::new();
         let csv_aast = Harmony::new(&csv_ast, &mut csv_type_bindings, false)
