@@ -107,19 +107,16 @@ pub fn run<'a>(
             .annotate()
             .map_err(LangErr::SemanalyzerSchema)?;
 
-        for csv_aast_node in csv_aast {
-            if let AAstNode::Literal(data_node) = csv_aast_node {
-                let data_bindings = DataBinder::new(&data_node)
-                    .bind()
-                    .map_err(LangErr::DataBinder)?;
+        if let Some(schema_binding) = schema_type_bindings.get(Name::TYPE_ANNOT__SLOT_DATA) {
+            for csv_aast_node in csv_aast {
+                if let AAstNode::Literal(data_node) = csv_aast_node {
+                    let data_bindings = DataBinder::new(&data_node)
+                        .bind()
+                        .map_err(LangErr::DataBinder)?;
 
-                validate_bindings(
-                    &data_bindings,
-                    schema_type_bindings
-                        .get(Name::TYPE_ANNOT__SLOT_DATA)
-                        .unwrap(),
-                )
-                .map_err(LangErr::BindingsValidator)?;
+                    validate_bindings(&data_bindings, schema_binding)
+                        .map_err(LangErr::BindingsValidator)?;
+                }
             }
         }
     }

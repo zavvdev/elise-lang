@@ -18,6 +18,7 @@ pub mod out;
 use elise::conf::{Conf, ModeBuildConf, ModeExecConf, ModeRunConf, ModeValidateConf};
 use elise::fsys::{read_file_bytes, read_file_string, write_file};
 use elise_shared_diagnostics::LangErr;
+use elise_shared_diagnostics::errors_config::ConfErr;
 use elise_shared_diagnostics::errors_fsys::FSysErr;
 
 use std::env;
@@ -65,13 +66,23 @@ fn handle_lang_err(ctx: LangErrHandlerContext) -> ! {
     std::process::exit(1);
 }
 
+fn handle_fs_err(err: FSysErr) -> ! {
+    msg_fsys::print_err(err);
+    std::process::exit(1);
+}
+
+fn handle_conf_err(err: &ConfErr) -> ! {
+    msg_conf::print_err(err);
+    std::process::exit(1);
+}
+
 fn cli_run(conf: &ModeRunConf) {
     // We need to keep source code globally available in order to
     // be able to pass it to the function that handles errors.
     let source_code = match read_file_bytes(&conf.source_code_path) {
         Ok(desc) => desc.contents,
         Err(e) => {
-            return msg_fsys::print_err(FSysErr::R {
+            handle_fs_err(FSysErr::R {
                 msg: e.message,
                 path: e.path,
             });
@@ -83,7 +94,7 @@ fn cli_run(conf: &ModeRunConf) {
     let schema_source_code = match read_file_bytes(&conf.data_schema_path) {
         Ok(desc) => desc.contents,
         Err(e) => {
-            return msg_fsys::print_err(FSysErr::R {
+            handle_fs_err(FSysErr::R {
                 msg: e.message,
                 path: e.path,
             });
@@ -112,14 +123,14 @@ fn cli_run(conf: &ModeRunConf) {
             if let Some(path) = run_res.config.output_path.as_ref() {
                 match write_file(path, &run_res.output) {
                     Ok(_) => out::utils::print_saved_to(path),
-                    Err(err) => msg_fsys::print_err(FSysErr::W {
+                    Err(err) => handle_fs_err(FSysErr::W {
                         msg: err.message,
                         path: err.path,
                     }),
                 }
             }
         }
-        Err(data_read_err) => msg_fsys::print_err(FSysErr::R {
+        Err(data_read_err) => handle_fs_err(FSysErr::R {
             msg: data_read_err.message,
             path: data_read_err.path,
         }),
@@ -130,7 +141,7 @@ fn cli_build(conf: &ModeBuildConf) {
     let source_code = match read_file_bytes(&conf.source_code_path) {
         Ok(desc) => desc.contents,
         Err(e) => {
-            return msg_fsys::print_err(FSysErr::R {
+            handle_fs_err(FSysErr::R {
                 msg: e.message,
                 path: e.path,
             });
@@ -140,7 +151,7 @@ fn cli_build(conf: &ModeBuildConf) {
     let schema_source_code = match read_file_bytes(&conf.data_schema_path) {
         Ok(desc) => desc.contents,
         Err(e) => {
-            return msg_fsys::print_err(FSysErr::R {
+            handle_fs_err(FSysErr::R {
                 msg: e.message,
                 path: e.path,
             });
@@ -161,7 +172,7 @@ fn cli_build(conf: &ModeBuildConf) {
 
     match write_file(out_path, &build_res.executable_output) {
         Ok(_) => msg_modes::print_build_result(out_path, build_res.ms),
-        Err(err) => msg_fsys::print_err(FSysErr::W {
+        Err(err) => handle_fs_err(FSysErr::W {
             msg: err.message,
             path: err.path,
         }),
@@ -187,11 +198,11 @@ fn cli_exec(conf: &ModeExecConf) {
 
             msg_modes::print_run_result(&exec_res.output, exec_res.ms);
         }
-        (Err(executable_read_err), _) => msg_fsys::print_err(FSysErr::R {
+        (Err(executable_read_err), _) => handle_fs_err(FSysErr::R {
             msg: executable_read_err.message,
             path: executable_read_err.path,
         }),
-        (_, Err(data_read_err)) => msg_fsys::print_err(FSysErr::R {
+        (_, Err(data_read_err)) => handle_fs_err(FSysErr::R {
             msg: data_read_err.message,
             path: data_read_err.path,
         }),
@@ -202,7 +213,7 @@ fn cli_validate(conf: &ModeValidateConf) {
     let schema_source_code = match read_file_bytes(&conf.data_schema_path) {
         Ok(desc) => desc.contents,
         Err(e) => {
-            return msg_fsys::print_err(FSysErr::R {
+            handle_fs_err(FSysErr::R {
                 msg: e.message,
                 path: e.path,
             });
@@ -224,7 +235,7 @@ fn cli_validate(conf: &ModeValidateConf) {
 
             msg_modes::print_validate_result(validate_res.ms);
         }
-        Err(data_read_err) => msg_fsys::print_err(FSysErr::R {
+        Err(data_read_err) => handle_fs_err(FSysErr::R {
             msg: data_read_err.message,
             path: data_read_err.path,
         }),
@@ -241,7 +252,7 @@ fn main() {
     let args: Vec<String> = env::args().skip(1).collect();
 
     match Conf::new(&args) {
-        Err(conf_err) => msg_conf::print_err(&conf_err),
+        Err(conf_err) => handle_conf_err(&conf_err),
         Ok(Conf::Run(run_conf)) => cli_run(&run_conf),
         Ok(Conf::Build(build_conf)) => cli_build(&build_conf),
         Ok(Conf::Exec(exec_conf)) => cli_exec(&exec_conf),

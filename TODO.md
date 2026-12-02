@@ -32,11 +32,11 @@
         A huge integer literal panics the same way. The comment says the AST guarantees the parse,
         but the lexer only checks the shape of an Int, not its sign or range.
 
-  - [ ] `run` mode panics if the schema has no `Data` `typedef` and the source never mentions `@data`.
+  - [x] `run` mode panics if the schema has no `Data` `typedef` and the source never mentions `@data`.
         Repro: `.add(1, 2)` plus a schema without Data. The cause is
         `.get(Name::TYPE_ANNOT__SLOT_DATA).unwrap()` in `cli/src/lib.rs`.
 
-  - [ ] Exit code is 0 on file-system and argument errors. Only `handle_lang_err` calls `exit(1)`.
+  - [x] Exit code is 0 on file-system and argument errors. Only `handle_lang_err` calls `exit(1)`.
         `elise --mode=run --source-code=nope.eli …; echo $?` prints `0`.
 
 - [ ] Compiler
