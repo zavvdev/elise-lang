@@ -39,9 +39,18 @@
   - [x] Exit code is 0 on file-system and argument errors. Only `handle_lang_err` calls `exit(1)`.
         `elise --mode=run --source-code=nope.eli …; echo $?` prints `0`.
 
+  - [ ] Add a new crate called `elise`. It must expose what our cli/lib.rs does + other things
+        main.rs needs. This is the public facing api for the program. cli crate has only main.rs and
+        other things related to cli and depends only on elise crate.
+
+  - [ ] Split mode functions in elise/lib.rs into separate files.
+
   - [ ] Using quotes in csv cells breaks the parser and shows wrong error source code. Cell example:
-    `   say "hi"`. The error report shows the wrong file and source code. We need to add more context
-        to what kind of source code LangErr was reported from. Maybe return it with LangErr from `cli_run`.
+        `say "hi"`. The error report shows the wrong file and source code. We need to add more context
+        to what kind of source code LangErr was reported from.
+
+        - [ ] each execution mode must return Result<RunOk, RunErr> where RunErr has LangErr +
+              additional information like source code which was the one we reported our error with.
 
 - [ ] Compiler
 
