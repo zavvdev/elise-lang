@@ -1,0 +1,18 @@
+[package]
+name = "elise"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+elise-frontend-data = { path = "../frontend/data" }
+elise-frontend-parser = { path = "../frontend/parser" }
+elise-frontend-semanalyzer = { path = "../frontend/semanalyzer" }
+elise-frontend-binder = { path = "../frontend/binder" }
+elise-ir-bindings = { path = "../ir/bindings" }
+elise-ir-aast = { path = "../ir/aast" }
+elise-shared-diagnostics = { path = "../shared/diagnostics" }
+elise-shared-types = { path = "../shared/types" }
+rayon.workspace = true

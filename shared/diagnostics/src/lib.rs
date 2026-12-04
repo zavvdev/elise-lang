@@ -16,10 +16,8 @@ use errors_semanalyzer::SemanalyzerErr;
 
 #[derive(Debug, PartialEq)]
 pub enum LangErr {
-    ParserSource(ParserErr),
-    ParserSchema(ParserErr),
-    SemanalyzerSource(SemanalyzerErr),
-    SemanalyzerSchema(SemanalyzerErr),
+    Parser(ParserErr),
+    Semanalyzer(SemanalyzerErr),
     CsvDataParser(CsvDataParserErr),
     BindingsValidator(BindingsValidatorErr),
     DataBinder(DataBinderErr),

@@ -2,33 +2,19 @@
 //!
 //! This file is an entry point for the language when it's being run
 //! in CLI mode. You can think of it as a consumer of our program's
-//! interface that is expose by `lib.rs`.
+//! interface that is expose by `elise` crate.
 //!
 //! As a consumer, this file is responsible for:
 //!     1. Collecting CLI arguments
 //!     2. Building a configuration from those arguments
-//!        by using provided `Conf` struct
-//!     3. Reading source-code filies
-//!     4. Calling respective functions exposed by `lib.rs` in order
+//!     3. Reading source-code files
+//!     4. Calling respective functions exposed by `elise` crate in order
 //!        to run the program in a specific mode
 //!     5. Handling errors
 
 pub mod out;
-
-use elise::conf::{Conf, ModeBuildConf, ModeExecConf, ModeRunConf, ModeValidateConf};
-use elise::fsys::{read_file_bytes, read_file_string, write_file};
-use elise_shared_diagnostics::LangErr;
-use elise_shared_diagnostics::errors_config::ConfErr;
-use elise_shared_diagnostics::errors_fsys::FSysErr;
-
-use std::env;
-
-use crate::out::msg_fsys;
-use crate::out::msg_modes;
-use crate::out::msg_parser;
-use crate::out::utils::{panic_hook, print_bytecode};
-use crate::out::{msg_bindings_validator, msg_conf, msg_data_binder};
-use crate::out::{msg_csv_data_parser, msg_semanalyzer};
+pub mod conf;
+pub mod fsys;
 
 // NOTE: Not the best solution since some errors need only a subset
 // of these context values, so for now we just pass empty values

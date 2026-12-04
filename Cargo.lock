@@ -79,7 +79,6 @@ checksum = "48c757948c5ede0e46177b7add2e67155f70e33c07fea8284df6576da70b3719"
 name = "elise"
 version = "0.1.0"
 dependencies = [
- "colored",
  "elise-frontend-binder",
  "elise-frontend-data",
  "elise-frontend-parser",
@@ -89,6 +88,14 @@ dependencies = [
  "elise-shared-diagnostics",
  "elise-shared-types",
  "rayon",
+]
+
+[[package]]
+name = "elise-cli"
+version = "0.1.0"
+dependencies = [
+ "colored",
+ "elise",
  "serial_test",
 ]
 
