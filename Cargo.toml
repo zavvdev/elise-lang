@@ -5,6 +5,7 @@
 resolver = "2"
 
 members = [
+    "elise",
     "cli",
     "compiler",
     "frontend/binder",

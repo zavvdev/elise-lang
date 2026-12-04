@@ -1,5 +1,5 @@
 [package]
-name = "elise"
+name = "elise-cli"
 version = "0.1.0"
 edition = "2024"
 
@@ -9,18 +9,7 @@ edition = "2024"
 name = "elise"
 path = "src/main.rs"
 
-[lib]
-path = "src/lib.rs"
-
 [dependencies]
-elise-frontend-data = { path = "../frontend/data" }
-elise-frontend-parser = { path = "../frontend/parser" }
-elise-frontend-semanalyzer = { path = "../frontend/semanalyzer" }
-elise-frontend-binder = { path = "../frontend/binder" }
-elise-ir-bindings = { path = "../ir/bindings" }
-elise-ir-aast = { path = "../ir/aast" }
-elise-shared-diagnostics = { path = "../shared/diagnostics" }
-elise-shared-types = { path = "../shared/types" }
+elise = { path = "../elise" }
 colored.workspace = true
 serial_test.workspace = true
-rayon.workspace = true
