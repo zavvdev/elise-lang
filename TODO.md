@@ -43,6 +43,14 @@
         main.rs needs. This is the public facing api for the program. cli crate has only main.rs and
         other things related to cli and depends only on elise crate.
 
+        - [x] main.rs
+
+        - [ ] modules
+
+        - [ ] error_handling
+
+        - [ ] modes
+
   - [ ] Split mode functions in elise/lib.rs into separate files.
 
   - [ ] Using quotes in csv cells breaks the parser and shows wrong error source code. Cell example:

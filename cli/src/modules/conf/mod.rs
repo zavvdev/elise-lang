@@ -4,42 +4,14 @@
 //! that must include all necessary information
 //! for the program in order to start execution.
 
-pub mod config;
+pub mod arguments;
+pub mod types;
 
 use std::collections::HashMap;
 
-use config::{ArgName, ArgValue, BUILD_ARGS, EXEC_ARGS, RUN_ARGS, VALIDATE_ARGS};
-use elise_shared_diagnostics::errors_config::{ConfErr, InvalidArg};
-
-use crate::conf::config::{ArgType, get_modes_list};
-
-#[derive(Debug, PartialEq)]
-pub struct ModeRunConf {
-    pub source_code_path: String,
-    pub data_path: String,
-    pub data_schema_path: String,
-    pub print_bytecode: bool,
-    pub output_path: Option<String>,
-}
-
-#[derive(Debug, PartialEq)]
-pub struct ModeBuildConf {
-    pub source_code_path: String,
-    pub data_schema_path: String,
-    pub executable_output_path: String,
-}
-
-#[derive(Debug, PartialEq)]
-pub struct ModeExecConf {
-    pub executable_path: String,
-    pub data_path: String,
-}
-
-#[derive(Debug, PartialEq)]
-pub struct ModeValidateConf {
-    pub data_path: String,
-    pub data_schema_path: String,
-}
+use arguments::{ArgName, ArgValue, BUILD_ARGS, EXEC_ARGS, RUN_ARGS, VALIDATE_ARGS};
+use crate::modules::conf::arguments::{get_modes_list, ArgType};
+use crate::modules::conf::types::{ConfErr, InvalidArg, ModeBuildConf, ModeExecConf, ModeRunConf, ModeValidateConf};
 
 #[derive(Debug, PartialEq)]
 pub enum Conf {
@@ -52,8 +24,8 @@ pub enum Conf {
 impl Conf {
     // Validators. Must be used for argument validation in build_args function.
 
-    fn validate_source_file<'a>(path: &'a str, exts: &[&'_ str]) -> Result<&'a str, ConfErr> {
-        if !exts.iter().any(|e| path.ends_with(*e)) {
+    fn validate_source_file<'a>(path: &'a str, extensions: &[&'_ str]) -> Result<&'a str, ConfErr> {
+        if !extensions.iter().any(|e| path.ends_with(*e)) {
             return Err(ConfErr::ExtInvalid(path.to_string()));
         }
         Ok(path)
@@ -101,7 +73,7 @@ impl Conf {
     /// Conf::new was called, so we don't re-allocate but keeping
     /// original arguments alive until we construct Conf struct from them.
     /// This function should not perform any validation. It just
-    /// extract values from the input.
+    /// extracts values from the input.
     /// If value of some argument wasn't provided, an empty string
     /// has to be inserted as a value.
     fn parse_args(args: &[String]) -> HashMap<&str, &str> {
@@ -252,10 +224,9 @@ impl Conf {
 
 #[cfg(test)]
 mod tests {
-    use elise_shared_diagnostics::errors_config::{ConfErr, InvalidArg};
-
-    use crate::conf::config::{ArgName, get_modes_list};
-    use crate::conf::{Conf, ModeBuildConf, ModeExecConf, ModeRunConf, ModeValidateConf};
+    use crate::modules::conf::arguments::{get_modes_list, ArgName};
+    use crate::modules::conf::Conf;
+    use crate::modules::conf::types::{ConfErr, InvalidArg, ModeBuildConf, ModeExecConf, ModeRunConf, ModeValidateConf};
 
     #[test]
     fn should_require_mode_flag() {
