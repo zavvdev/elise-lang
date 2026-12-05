@@ -27,11 +27,11 @@ pub struct CsvDataRow {
 pub type ParsedCsv = Vec<CsvDataRow>;
 
 pub struct CsvDataParser<'a> {
-    data: &'a str,
+    data: &'a [u8],
 }
 
 impl<'a> CsvDataParser<'a> {
-    pub fn new(data: &'a str) -> Self {
+    pub fn new(data: &'a [u8]) -> Self {
         Self { data }
     }
 
@@ -94,7 +94,7 @@ impl<'a> CsvDataParser<'a> {
 
         let mut reader = ReaderBuilder::new()
             .has_headers(true)
-            .from_reader(self.data.as_bytes());
+            .from_reader(self.data);
 
         let headers = reader
             .headers()

@@ -2,23 +2,20 @@ use std::time::Instant;
 
 use elise_shared_diagnostics::LangErr;
 
-pub struct ValidateResultOk {
+pub struct ValidateOk {
     pub ms: u128,
 }
 
-pub struct ValidateResultErr {
+pub struct ValidateErr {
     lang_err: LangErr,
 }
 
-pub fn validate<'a>(
-    _data: &'a [u8],
-    _code_schema: &'a [u8],
-) -> Result<ValidateResultOk, ValidateResultErr> {
+pub fn validate<'a>(_data: &'a [u8], _code_schema: &'a [u8]) -> Result<ValidateOk, ValidateErr> {
     let start = Instant::now();
 
     println!("VALIDATE MODE");
 
-    Ok(ValidateResultOk {
+    Ok(ValidateOk {
         ms: start.elapsed().as_millis(),
     })
 }

@@ -2,24 +2,24 @@ use std::time::Instant;
 
 use elise_shared_diagnostics::LangErr;
 
-pub struct BuildResultOk {
+use crate::types::Code;
+
+pub struct BuildOk {
     pub ms: u128,
     pub bytecode: String,
 }
 
-pub struct BuildResultErr {
+pub struct BuildErr<'a> {
     lang_err: LangErr,
+    code: Code<'a>,
 }
 
-pub fn build<'a>(
-    _code_source: &'a [u8],
-    _code_schema: &'a [u8],
-) -> Result<BuildResultOk, BuildResultErr> {
+pub fn build<'a>(_code_source: &'a [u8], _code_schema: &'a [u8]) -> Result<BuildOk, BuildErr<'a>> {
     let start = Instant::now();
 
     println!("BUILD MODE");
 
-    Ok(BuildResultOk {
+    Ok(BuildOk {
         ms: start.elapsed().as_millis(),
         bytecode: String::from("CALL a [1] [0]"),
     })
