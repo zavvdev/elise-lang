@@ -23,7 +23,7 @@ fn handle_err(conf: &ModeRunConf, err: RunErr) -> ! {
     }
 }
 
-fn get_data<'a>(data_type: &ConfDataType, contents: &'a Vec<u8>) -> Data<'a> {
+fn get_data<'a>(data_type: &ConfDataType, contents: &'a [u8]) -> Data<'a> {
     match data_type {
         ConfDataType::Csv => Data::Csv(contents),
     }

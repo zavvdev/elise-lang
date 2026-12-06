@@ -1,4 +1,7 @@
-use crate::{modules::conf::types::ConfErr, out::{config::ErrCategory, utils}};
+use crate::{
+    modules::conf::types::ConfErr,
+    out::{config::ErrCategory, utils},
+};
 
 pub fn print_err(err: &ConfErr) {
     let (category, message) = match err {

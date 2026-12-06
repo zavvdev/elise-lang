@@ -203,12 +203,11 @@ impl Conf {
         // a default value. Or if some argument was required but not provided, this function must
         // return an error.
         let args = Self::build_valid_args(&parsed_args, mode)?;
-        let data_desc = Self::build_data_desc(Self::arg_str(args.get(ArgName::DATA)))?;
 
         match mode {
             ArgValue::MODE_RUN => Ok(Self::Run(ModeRunConf {
                 source_code_path: Self::arg_str(args.get(ArgName::SOURCE_CODE)),
-                data_desc,
+                data_desc: Self::build_data_desc(Self::arg_str(args.get(ArgName::DATA)))?,
                 data_schema_path: Self::arg_str(args.get(ArgName::DATA_SCHEMA)),
                 print_bytecode: Self::arg_bool(args.get(ArgName::PRINT_BYTECODE)),
                 output_path: Self::arg_any(args.get(ArgName::OUTPUT)),
@@ -222,11 +221,11 @@ impl Conf {
 
             ArgValue::MODE_EXEC => Ok(Self::Exec(ModeExecConf {
                 executable_path: Self::arg_str(args.get(ArgName::EXECUTABLE)),
-                data_desc,
+                data_desc: Self::build_data_desc(Self::arg_str(args.get(ArgName::DATA)))?,
             })),
 
             ArgValue::MODE_VALIDATE => Ok(Self::Validate(ModeValidateConf {
-                data_desc,
+                data_desc: Self::build_data_desc(Self::arg_str(args.get(ArgName::DATA)))?,
                 data_schema_path: Self::arg_str(args.get(ArgName::DATA_SCHEMA)),
             })),
 
@@ -250,7 +249,8 @@ mod tests {
     use crate::modules::conf::Conf;
     use crate::modules::conf::arguments::{ArgName, get_modes_list};
     use crate::modules::conf::types::{
-        ConfDataDesc, ConfDataType, ConfErr, InvalidArg, ModeBuildConf, ModeExecConf, ModeRunConf, ModeValidateConf,
+        ConfDataDesc, ConfDataType, ConfErr, InvalidArg, ModeBuildConf, ModeExecConf, ModeRunConf,
+        ModeValidateConf,
     };
 
     #[test]

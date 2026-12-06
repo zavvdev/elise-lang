@@ -43,12 +43,12 @@ pub fn print_err(parser_err: &ParserErr, source_code: Option<&[u8]>, filename: O
 
     utils::print_err(ErrCategory::SYNTAX, Some(parser_err.code()), message);
 
-    if source_code.is_some() {
-        if let Some(code) = &get_source_code_slice(source_code.unwrap(), info.pos) {
-            if let Some(filename) = filename {
-                print_err_source_code_pos(code.pos, filename);
-            }
-            print_source_code_slice(&code.slice, code.pos.col);
-        };
-    }
+    if source_code.is_some()
+        && let Some(code) = &get_source_code_slice(source_code.unwrap(), info.pos)
+    {
+        if let Some(filename) = filename {
+            print_err_source_code_pos(code.pos, filename);
+        }
+        print_source_code_slice(&code.slice, code.pos.col);
+    };
 }

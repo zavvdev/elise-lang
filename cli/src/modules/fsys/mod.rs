@@ -7,8 +7,8 @@
 
 pub mod types;
 
-use std::fs;
 use crate::modules::fsys::types::{FSysErr, FileDescriptor};
+use std::fs;
 
 pub fn read_file_bytes(path: &str) -> Result<FileDescriptor<Vec<u8>>, FSysErr> {
     match fs::read(path) {
@@ -44,11 +44,11 @@ mod tests {
     // We need to use this crate here in order to make these tests run in serial order.
     // If we run them in parallel, we might end up in a situation when our tests
     // that expect some file to not be created has already been created by another test.
+    use crate::modules::fsys;
+    use crate::modules::fsys::types::{FSysErr, FileDescriptor};
     use serial_test::serial;
     use std::fs;
     use std::path::Path;
-    use crate::modules::fsys;
-    use crate::modules::fsys::types::{FSysErr, FileDescriptor};
 
     #[test]
     #[serial]

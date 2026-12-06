@@ -1,12 +1,17 @@
+//! ELISE CLI
+//!
+//! This crate is an abstraction around `elise` crate that allows it
+//! to run in CLI environment.
+
 pub mod error_handling;
 pub mod modes;
 pub mod modules;
 
 use std::env;
 
+use error_handling::conf_err;
 use modes::{build, exec, run, validate};
 use modules::{conf::Conf, out};
-use error_handling::conf_err;
 
 fn main() {
     // Override default panic message.

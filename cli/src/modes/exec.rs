@@ -1,31 +1,36 @@
-use crate::modules::{conf::ModeExecConf, fsys, out};
+use elise::Data;
+
+use crate::{
+    error_handling::{fsys_err::handle_fs_err, lang_err::handle_lang_err},
+    modules::{
+        conf::{ModeExecConf, types::ConfDataType},
+        fsys, out,
+    },
+};
+
+fn get_data<'a>(data_type: &ConfDataType, contents: &'a [u8]) -> Data<'a> {
+    match data_type {
+        ConfDataType::Csv => Data::Csv(contents),
+    }
+}
 
 pub fn cli_exec(conf: &ModeExecConf) {
     match (
         fsys::read_file_bytes(&conf.executable_path),
-        fsys::read_file_bytes(&conf.data_path),
+        fsys::read_file_bytes(&conf.data_desc.path),
     ) {
         (Ok(executable_desc), Ok(data_desc)) => {
-            let exec_res = elise::exec(&executable_desc.contents, &data_desc.contents)
-                .unwrap_or_else(|e| {
-                    handle_lang_err(LangErrHandlerContext {
-                        lang_err: &e,
-                        source_code: &[],
-                        schema_source_code: &[],
-                        source_filename: "",
-                        schema_filename: "",
-                    })
-                });
+            let exec_res = elise::exec(
+                &executable_desc.contents,
+                get_data(&conf.data_desc.ty, &data_desc.contents),
+            )
+            .unwrap_or_else(|e| {
+                handle_lang_err(e.lang_err, None, None);
+            });
 
             out::msg_modes::print_run_result(&exec_res.output, exec_res.ms);
         }
-        (Err(executable_read_err), _) => handle_fs_err(FSysErr::R {
-            msg: executable_read_err.message,
-            path: executable_read_err.path,
-        }),
-        (_, Err(data_read_err)) => handle_fs_err(FSysErr::R {
-            msg: data_read_err.message,
-            path: data_read_err.path,
-        }),
+        (Err(err), _) => handle_fs_err(&err),
+        (_, Err(err)) => handle_fs_err(&err),
     };
 }

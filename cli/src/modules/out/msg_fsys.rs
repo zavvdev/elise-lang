@@ -1,4 +1,7 @@
-use crate::{modules::fsys::types::FSysErr, out::{config::ErrCategory, utils}};
+use crate::{
+    modules::fsys::types::FSysErr,
+    out::{config::ErrCategory, utils},
+};
 
 pub fn print_err(err: &FSysErr) {
     let message = match err {

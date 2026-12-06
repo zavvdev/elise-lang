@@ -60,9 +60,6 @@ pub fn run<'a>(
             code: Some(Code::Source(code_source)),
         })?;
 
-    // TODO: We must have some other way for determining data type. Maybe data arg must be Data
-    // struct with type enum Csv|Json
-
     match data {
         Data::Csv(csv_data) => {
             let parsed = CsvDataParser::new(csv_data).parse().map_err(|err| RunErr {
@@ -97,19 +94,17 @@ pub fn run<'a>(
                 for csv_aast_node in csv_aast {
                     if let AAstNode::Literal(data_node) = csv_aast_node {
                         let data_bindings =
-                            DataBinder::new(&data_node)
-                                .bind()
-                                .map_err(|err| RunErr {
-                                    lang_err: LangErr::DataBinder(err),
-                                    code: None,
-                                })?;
+                            DataBinder::new(&data_node).bind().map_err(|err| RunErr {
+                                lang_err: LangErr::DataBinder(err),
+                                code: None,
+                            })?;
 
-                        validate_bindings(&data_bindings, schema_binding).map_err(
-                            |err| RunErr {
+                        validate_bindings(&data_bindings, schema_binding).map_err(|err| {
+                            RunErr {
                                 lang_err: LangErr::BindingsValidator(err),
                                 code: None,
-                            },
-                        )?;
+                            }
+                        })?;
                     }
                 }
             }

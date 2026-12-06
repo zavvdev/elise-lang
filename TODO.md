@@ -39,26 +39,6 @@
   - [x] Exit code is 0 on file-system and argument errors. Only `handle_lang_err` calls `exit(1)`.
         `elise --mode=run --source-code=nope.eli …; echo $?` prints `0`.
 
-  - [ ] Add a new crate called `elise`. It must expose what our cli/lib.rs does + other things
-        main.rs needs. This is the public facing api for the program. cli crate has only main.rs and
-        other things related to cli and depends only on elise crate.
-
-        - [x] main.rs
-
-        - [x] modules
-
-        - [x] error_handling
-
-        - [ ] modes
-
-          - [x] run
-          
-          - [x] build
-          
-          - [ ] exec
-          
-          - [ ] validate
-
   - [ ] Using quotes in csv cells breaks the parser and shows wrong error source code. Cell example:
         `say "hi"`. The error report shows the wrong file and source code.
 
