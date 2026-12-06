@@ -1,6 +1,7 @@
-use elise_shared_diagnostics::errors_config::ConfErr;
-
-use crate::out::{config::ErrCategory, utils};
+use crate::{
+    modules::conf::types::ConfErr,
+    out::{config::ErrCategory, utils},
+};
 
 pub fn print_err(err: &ConfErr) {
     let (category, message) = match err {
@@ -47,5 +48,5 @@ pub fn print_err(err: &ConfErr) {
         ),
     };
 
-    utils::print_err(category, err.code(), message);
+    utils::print_err(category, None, message);
 }

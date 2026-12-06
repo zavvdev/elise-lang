@@ -1,12 +1,11 @@
-use elise_shared_diagnostics::errors_semanalyzer::SemanalyzerErr;
-use elise_shared_types::Span;
+use elise::{SemanalyzerErr, Span};
 
 use crate::out::{
     config::ErrCategory,
     utils::{self, get_source_code_slice, print_err_source_code_pos, print_source_code_slice},
 };
 
-pub fn print_err(sema_err: &SemanalyzerErr, source_code: &[u8], filename: &str) {
+pub fn print_err(sema_err: &SemanalyzerErr, source_code: Option<&[u8]>, filename: Option<&str>) {
     use SemanalyzerErr::*;
 
     let (category, message, span): (&str, &str, &Span) = match sema_err {
@@ -215,10 +214,14 @@ pub fn print_err(sema_err: &SemanalyzerErr, source_code: &[u8], filename: &str) 
         ),
     };
 
-    utils::print_err(category, sema_err.code(), message);
+    utils::print_err(category, Some(sema_err.code()), message);
 
-    if let Some(code) = get_source_code_slice(source_code, span.start) {
-        print_err_source_code_pos(code.pos, filename);
+    if source_code.is_some()
+        && let Some(code) = get_source_code_slice(source_code.unwrap(), span.start)
+    {
+        if let Some(filename) = filename {
+            print_err_source_code_pos(code.pos, filename);
+        }
         print_source_code_slice(&code.slice, code.pos.col);
     }
 }

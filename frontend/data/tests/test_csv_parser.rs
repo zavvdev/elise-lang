@@ -15,7 +15,7 @@ use elise_test_utils::test_utils;
 fn should_parse_int() {
     let row = vec!["42", "-42", "0", "-0", "9999999"];
     let csv = test_utils::csv::build(&vec![&row]);
-    let parser = CsvDataParser::new(&csv);
+    let parser = CsvDataParser::new(&csv.as_bytes());
 
     let result = CsvDataRow {
         cols: row
@@ -52,7 +52,7 @@ fn should_parse_float() {
     ];
 
     let csv = test_utils::csv::build(&vec![&row]);
-    let parser = CsvDataParser::new(&csv);
+    let parser = CsvDataParser::new(&csv.as_bytes());
 
     let result = CsvDataRow {
         cols: row
@@ -82,7 +82,7 @@ fn should_parse_float() {
 fn should_parse_bool() {
     let row = vec!["true", "True", "TRUE", "false", "False", "FALSE"];
     let csv = test_utils::csv::build(&vec![&row]);
-    let parser = CsvDataParser::new(&csv);
+    let parser = CsvDataParser::new(&csv.as_bytes());
 
     let result = CsvDataRow {
         cols: row
@@ -112,7 +112,7 @@ fn should_parse_bool() {
 fn should_parse_string() {
     let row = vec!["john", " ", "", "     "];
     let csv = test_utils::csv::build(&vec![&row]);
-    let parser = CsvDataParser::new(&csv);
+    let parser = CsvDataParser::new(&csv.as_bytes());
 
     assert_eq!(
         parser.parse(),
@@ -159,7 +159,7 @@ fn should_parse_string() {
 fn should_parse_null() {
     let row = vec!["null", "NULL", "Null"];
     let csv = test_utils::csv::build(&vec![&row]);
-    let parser = CsvDataParser::new(&csv);
+    let parser = CsvDataParser::new(&csv.as_bytes());
 
     let result = CsvDataRow {
         cols: row
@@ -180,7 +180,7 @@ fn should_parse_null() {
 #[test]
 fn should_parse_empty_csv() {
     let data = "name,age";
-    let parser = CsvDataParser::new(&data);
+    let parser = CsvDataParser::new(&data.as_bytes());
     assert_eq!(parser.parse(), Ok(vec![]));
 }
 
@@ -205,7 +205,7 @@ fn should_trim_values() {
     ];
 
     let csv = test_utils::csv::build(&vec![&row]);
-    let parser = CsvDataParser::new(&csv);
+    let parser = CsvDataParser::new(&csv.as_bytes());
 
     let result = CsvDataRow {
         cols: row
@@ -234,7 +234,7 @@ fn should_trim_values() {
 #[test]
 fn should_return_uneq_len_error() {
     let data = "name,age\n\"John\"\n\"Jane\",\"26\"";
-    let parser = CsvDataParser::new(&data);
+    let parser = CsvDataParser::new(&data.as_bytes());
 
     assert_eq!(
         parser.parse(),

@@ -1,4 +1,4 @@
-use elise_shared_diagnostics::errors_csv_data_parser::CsvDataParserErr;
+use elise::CsvDataParserErr;
 
 use crate::out::{config::ErrCategory, utils};
 
@@ -55,5 +55,5 @@ pub fn print_err(csv_parser_err: &CsvDataParserErr) {
         Unknown => (ErrCategory::DATA_FORMAT, "Unknown error"),
     };
 
-    utils::print_err(category, csv_parser_err.code(), message);
+    utils::print_err(category, Some(csv_parser_err.code()), message);
 }

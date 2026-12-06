@@ -6,6 +6,7 @@ pub struct Span {
     pub end: usize,
 }
 
+// TODO: Do we need this?
 #[derive(Debug, PartialEq, Clone, Copy)]
 pub struct TablePos {
     pub row: usize,
