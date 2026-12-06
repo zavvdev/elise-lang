@@ -59,14 +59,8 @@
           
           - [ ] validate
 
-  - [ ] Split mode functions in elise/lib.rs into separate files.
-
   - [ ] Using quotes in csv cells breaks the parser and shows wrong error source code. Cell example:
-        `say "hi"`. The error report shows the wrong file and source code. We need to add more context
-        to what kind of source code LangErr was reported from.
-
-        - [ ] each execution mode must return Result<RunOk, RunErr> where RunErr has LangErr +
-              additional information like source code which was the one we reported our error with.
+        `say "hi"`. The error report shows the wrong file and source code.
 
 - [ ] Compiler
 
