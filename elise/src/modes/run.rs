@@ -21,8 +21,8 @@ pub struct RunOk {
 }
 
 pub struct RunErr<'a> {
-    lang_err: LangErr,
-    code: Option<Code<'a>>,
+    pub lang_err: LangErr,
+    pub code: Option<Code<'a>>,
 }
 
 pub fn run<'a>(

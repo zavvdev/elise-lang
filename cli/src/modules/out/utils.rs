@@ -1,8 +1,7 @@
 use std::str::from_utf8;
 
 use colored::Colorize;
-use elise_shared_diagnostics::codes::DiagnosticCodeType;
-use elise_shared_types::TablePos;
+use elise::{DiagnosticCodeType, TablePos};
 
 pub struct SourceCodeSlice {
     pub slice: String,
@@ -107,10 +106,13 @@ pub fn print_bytecode(bytecode: &str) {
     println!("--- Bytecode start ---\n{}\n--- Bytecode end ---", bytecode);
 }
 
-pub fn print_err(category: &str, diag_code: DiagnosticCodeType, message: &str) {
-    // ex: Syntax Error E101: Something went wrong
-    let error = format!("{} E{}: {}", category, diag_code, message);
-    eprintln!("{}", error.red());
+pub fn print_err(category: &str, diag_code: Option<DiagnosticCodeType>, message: &str) {
+    let mut err_msg = format!("{}: {}", category, message);
+    if let Some(code) = diag_code {
+        // ex: Syntax Error E101: Something went wrong
+        err_msg = format!("{} E{}: {}", category, code, message);
+    }
+    eprintln!("{}", err_msg.red());
 }
 
 pub fn print_saved_to(path: &str) {

@@ -1,9 +1,10 @@
+use elise::ParserErr;
+
 use crate::out::config::ErrCategory;
 use crate::out::utils::{self, print_source_code_slice};
 use crate::out::utils::{get_source_code_slice, print_err_source_code_pos};
-use elise_shared_diagnostics::errors_parser::ParserErr;
 
-pub fn print_err(parser_err: &ParserErr, source_code: &[u8], filename: &str) {
+pub fn print_err(parser_err: &ParserErr, source_code: Option<&[u8]>, filename: Option<&str>) {
     use ParserErr::*;
 
     let (message, info) = match parser_err {
@@ -40,10 +41,14 @@ pub fn print_err(parser_err: &ParserErr, source_code: &[u8], filename: &str) {
         UntermDelim(err_info) => ("Unclosed delimiter", err_info),
     };
 
-    utils::print_err(ErrCategory::SYNTAX, parser_err.code(), message);
+    utils::print_err(ErrCategory::SYNTAX, Some(parser_err.code()), message);
 
-    if let Some(code) = &get_source_code_slice(source_code, info.pos) {
-        print_err_source_code_pos(code.pos, filename);
-        print_source_code_slice(&code.slice, code.pos.col);
-    };
+    if source_code.is_some() {
+        if let Some(code) = &get_source_code_slice(source_code.unwrap(), info.pos) {
+            if let Some(filename) = filename {
+                print_err_source_code_pos(code.pos, filename);
+            }
+            print_source_code_slice(&code.slice, code.pos.col);
+        };
+    }
 }

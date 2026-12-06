@@ -9,9 +9,14 @@ pub mod types;
 
 use std::collections::HashMap;
 
+pub use crate::modules::conf::types::{
+    ConfErr, InvalidArg, ModeBuildConf, ModeExecConf, ModeRunConf, ModeValidateConf,
+};
+use crate::modules::conf::{
+    arguments::{ArgType, FileExt, get_modes_list},
+    types::{ConfDataDesc, ConfDataType},
+};
 use arguments::{ArgName, ArgValue, BUILD_ARGS, EXEC_ARGS, RUN_ARGS, VALIDATE_ARGS};
-use crate::modules::conf::arguments::{get_modes_list, ArgType};
-use crate::modules::conf::types::{ConfErr, InvalidArg, ModeBuildConf, ModeExecConf, ModeRunConf, ModeValidateConf};
 
 #[derive(Debug, PartialEq)]
 pub enum Conf {
@@ -165,6 +170,23 @@ impl Conf {
         Ok(res)
     }
 
+    fn get_data_type_from_path(path: &str) -> Option<ConfDataType> {
+        if FileExt::is_csv(path) {
+            return Some(ConfDataType::Csv);
+        }
+        None
+    }
+
+    fn build_data_desc(data_path: String) -> Result<ConfDataDesc, ConfErr> {
+        let Some(data_type) = Self::get_data_type_from_path(&data_path) else {
+            return Err(ConfErr::ExtInvalid(data_path));
+        };
+        Ok(ConfDataDesc {
+            path: data_path,
+            ty: data_type,
+        })
+    }
+
     /// Takes a reference to the array of strings that are raw arguments.
     /// We don't own the data here, so the original owned data just reused and not
     /// copied.
@@ -181,11 +203,12 @@ impl Conf {
         // a default value. Or if some argument was required but not provided, this function must
         // return an error.
         let args = Self::build_valid_args(&parsed_args, mode)?;
+        let data_desc = Self::build_data_desc(Self::arg_str(args.get(ArgName::DATA)))?;
 
         match mode {
             ArgValue::MODE_RUN => Ok(Self::Run(ModeRunConf {
                 source_code_path: Self::arg_str(args.get(ArgName::SOURCE_CODE)),
-                data_path: Self::arg_str(args.get(ArgName::DATA)),
+                data_desc,
                 data_schema_path: Self::arg_str(args.get(ArgName::DATA_SCHEMA)),
                 print_bytecode: Self::arg_bool(args.get(ArgName::PRINT_BYTECODE)),
                 output_path: Self::arg_any(args.get(ArgName::OUTPUT)),
@@ -199,11 +222,11 @@ impl Conf {
 
             ArgValue::MODE_EXEC => Ok(Self::Exec(ModeExecConf {
                 executable_path: Self::arg_str(args.get(ArgName::EXECUTABLE)),
-                data_path: Self::arg_str(args.get(ArgName::DATA)),
+                data_desc,
             })),
 
             ArgValue::MODE_VALIDATE => Ok(Self::Validate(ModeValidateConf {
-                data_path: Self::arg_str(args.get(ArgName::DATA)),
+                data_desc,
                 data_schema_path: Self::arg_str(args.get(ArgName::DATA_SCHEMA)),
             })),
 
@@ -224,9 +247,11 @@ impl Conf {
 
 #[cfg(test)]
 mod tests {
-    use crate::modules::conf::arguments::{get_modes_list, ArgName};
     use crate::modules::conf::Conf;
-    use crate::modules::conf::types::{ConfErr, InvalidArg, ModeBuildConf, ModeExecConf, ModeRunConf, ModeValidateConf};
+    use crate::modules::conf::arguments::{ArgName, get_modes_list};
+    use crate::modules::conf::types::{
+        ConfDataDesc, ConfDataType, ConfErr, InvalidArg, ModeBuildConf, ModeExecConf, ModeRunConf, ModeValidateConf,
+    };
 
     #[test]
     fn should_require_mode_flag() {
@@ -309,7 +334,10 @@ mod tests {
             result,
             Ok(Conf::Run(ModeRunConf {
                 source_code_path: "sample.eli".to_string(),
-                data_path: "data.csv".to_string(),
+                data_desc: ConfDataDesc {
+                    path: "data.csv".to_string(),
+                    ty: ConfDataType::Csv,
+                },
                 data_schema_path: "data.elt".to_string(),
                 print_bytecode: false,
                 output_path: Some("res.txt".to_string()),
@@ -330,7 +358,10 @@ mod tests {
             result,
             Ok(Conf::Run(ModeRunConf {
                 source_code_path: "sample.eli".to_string(),
-                data_path: "data.csv".to_string(),
+                data_desc: ConfDataDesc {
+                    path: "data.csv".to_string(),
+                    ty: ConfDataType::Csv,
+                },
                 data_schema_path: "data.elt".to_string(),
                 print_bytecode: true,
                 output_path: None,
@@ -441,7 +472,10 @@ mod tests {
             result,
             Ok(Conf::Exec(ModeExecConf {
                 executable_path: "sample.elb".to_string(),
-                data_path: "data.csv".to_string(),
+                data_desc: ConfDataDesc {
+                    path: "data.csv".to_string(),
+                    ty: ConfDataType::Csv,
+                },
             }))
         );
     }
@@ -482,7 +516,10 @@ mod tests {
         assert_eq!(
             result,
             Ok(Conf::Validate(ModeValidateConf {
-                data_path: "data.csv".to_string(),
+                data_desc: ConfDataDesc {
+                    path: "data.csv".to_string(),
+                    ty: ConfDataType::Csv,
+                },
                 data_schema_path: "sample.elt".to_string(),
             }))
         );

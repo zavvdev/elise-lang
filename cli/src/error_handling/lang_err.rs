@@ -1,20 +1,18 @@
-pub fn handle_lang_err(ctx: LangErrHandlerContext) -> ! {
+use elise::LangErr;
+
+use crate::modules::out::{
+    msg_bindings_validator, msg_csv_data_parser, msg_data_binder, msg_parser, msg_semanalyzer,
+};
+
+pub fn handle_lang_err(lang_err: LangErr, source_code: Option<&[u8]>, filename: Option<&str>) -> ! {
     use LangErr::*;
 
-    match ctx.lang_err {
-        ParserSource(err) => msg_parser::print_err(err, ctx.source_code, ctx.source_filename),
-        ParserSchema(err) => {
-            msg_parser::print_err(err, ctx.schema_source_code, ctx.schema_filename)
-        }
-        SemanalyzerSource(err) => {
-            msg_semanalyzer::print_err(err, ctx.source_code, ctx.source_filename)
-        }
-        SemanalyzerSchema(err) => {
-            msg_semanalyzer::print_err(err, ctx.schema_source_code, ctx.schema_filename)
-        }
-        CsvDataParser(err) => msg_csv_data_parser::print_err(err),
-        BindingsValidator(err) => msg_bindings_validator::print_err(err),
-        DataBinder(err) => msg_data_binder::print_err(err),
+    match lang_err {
+        Parser(err) => msg_parser::print_err(&err, source_code, filename),
+        Semanalyzer(err) => msg_semanalyzer::print_err(&err, source_code, filename),
+        CsvDataParser(err) => msg_csv_data_parser::print_err(&err),
+        BindingsValidator(err) => msg_bindings_validator::print_err(&err),
+        DataBinder(err) => msg_data_binder::print_err(&err),
     }
 
     std::process::exit(1);

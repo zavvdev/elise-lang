@@ -1,4 +1,4 @@
-use elise_shared_diagnostics::errors_bindings_validator::BindingsValidatorErr;
+use elise::BindingsValidatorErr;
 
 use crate::out::{config::ErrCategory, utils};
 
@@ -30,5 +30,5 @@ pub fn print_err(err: &BindingsValidatorErr) {
         ),
     };
 
-    utils::print_err(category, err.code(), message);
+    utils::print_err(category, Some(err.code()), message);
 }

@@ -1,4 +1,4 @@
-use elise_shared_diagnostics::errors_data_binder::DataBinderErr;
+use elise::DataBinderErr;
 
 use crate::out::{
     config::ErrCategory,
@@ -15,5 +15,5 @@ pub fn print_err(err: &DataBinderErr) {
         ),
     };
 
-    utils::print_err(category, err.code(), message);
+    utils::print_err(category, Some(err.code()), message);
 }

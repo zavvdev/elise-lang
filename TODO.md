@@ -45,11 +45,19 @@
 
         - [x] main.rs
 
-        - [ ] modules
+        - [x] modules
 
-        - [ ] error_handling
+        - [x] error_handling
 
         - [ ] modes
+
+          - [x] run
+          
+          - [x] build
+          
+          - [ ] exec
+          
+          - [ ] validate
 
   - [ ] Split mode functions in elise/lib.rs into separate files.
 

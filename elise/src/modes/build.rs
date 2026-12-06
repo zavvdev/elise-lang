@@ -10,8 +10,8 @@ pub struct BuildOk {
 }
 
 pub struct BuildErr<'a> {
-    lang_err: LangErr,
-    code: Code<'a>,
+    pub lang_err: LangErr,
+    pub code: Code<'a>,
 }
 
 pub fn build<'a>(_code_source: &'a [u8], _code_schema: &'a [u8]) -> Result<BuildOk, BuildErr<'a>> {

@@ -1,15 +1,13 @@
-use crate::modules::{conf::ModeValidateConf, fsys, out};
+use crate::{
+    error_handling::fsys_err::handle_fs_err,
+    modules::{conf::ModeValidateConf, fsys, out},
+};
 use elise;
 
 pub fn cli_validate(conf: &ModeValidateConf) {
     let schema_source_code = match fsys::read_file_bytes(&conf.data_schema_path) {
         Ok(desc) => desc.contents,
-        Err(e) => {
-            handle_fs_err(FSysErr::R {
-                msg: e.message,
-                path: e.path,
-            });
-        }
+        Err(e) => handle_fs_err(e),
     };
 
     match fsys::read_file_bytes(&conf.data_path) {
@@ -27,9 +25,6 @@ pub fn cli_validate(conf: &ModeValidateConf) {
 
             out::msg_modes::print_validate_result(validate_res.ms);
         }
-        Err(data_read_err) => handle_fs_err(FSysErr::R {
-            msg: data_read_err.message,
-            path: data_read_err.path,
-        }),
+        Err(err) => handle_fs_err(err),
     };
 }
