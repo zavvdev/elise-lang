@@ -42,6 +42,13 @@
   - [x] Using quotes in csv cells breaks the parser and shows wrong error source code. Cell example:
         `say "hi"`. The error report shows the wrong file and source code.
 
+  - [ ] CsvDataParser recognizes bool and null by case insensivity, so True and true become valid
+        boolean expressions. But adapter does not transform them to lower case, so Prelude treats
+        `true` as bool and `True` as identifier. Transform null and bool values in adapter to lowercase.
+
+- [ ] Since we translate csv into elise source code, when parser or semanalyzer on that translated
+      source code emits errors, we don't have an information about error location.
+
 - [ ] Compiler
 
 - [ ] VM
