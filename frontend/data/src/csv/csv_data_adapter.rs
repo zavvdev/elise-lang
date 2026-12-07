@@ -52,6 +52,7 @@ impl CsvDataAdapter {
 
     fn translate_str_value(value: &str, source_code: &mut SourceCode) {
         source_code.push(CharCode::DOUBLE_QT);
+        let value = &value.replace('\\', "\\\\").replace('"', "\\\"");
         Self::translate_as_is_value(value, source_code);
         source_code.push(CharCode::DOUBLE_QT);
     }

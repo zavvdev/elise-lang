@@ -39,7 +39,7 @@
   - [x] Exit code is 0 on file-system and argument errors. Only `handle_lang_err` calls `exit(1)`.
         `elise --mode=run --source-code=nope.eli …; echo $?` prints `0`.
 
-  - [ ] Using quotes in csv cells breaks the parser and shows wrong error source code. Cell example:
+  - [x] Using quotes in csv cells breaks the parser and shows wrong error source code. Cell example:
         `say "hi"`. The error report shows the wrong file and source code.
 
 - [ ] Compiler
