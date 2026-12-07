@@ -46,6 +46,9 @@
         boolean expressions. But adapter does not transform them to lower case, so Prelude treats
         `true` as bool and `True` as identifier. Transform null and bool values in adapter to lowercase.
 
+  - [ ] +5 and 008 are valid Int numbers according to CsvDataParser, although Prelude rejects them.
+        We probably need to treat them as valid on the parser level and coerce to 5 and 8.
+
 - [ ] Since we translate csv into elise source code, when parser or semanalyzer on that translated
       source code emits errors, we don't have an information about error location.
 
