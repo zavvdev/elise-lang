@@ -48,7 +48,9 @@
 
   - [x] `.add` with no parens is accepted as a zero-argument call, because the call loop never requires a `(`
 
-  - [ ] Fix `make validate` errors
+  - [ ] `TypeBindingMap`, `DataBindingMap` and `AliasedTypeBindings` are `std::HashMap` with a random seed.
+         Anything the compiler iterates (`field_id` assignment, record emission) can differ between runs.
+         Use `IndexMap` (or `BTreeMap`), or store record fields as an ordered `Vec`.
 
 - [ ] Since we translate csv into elise source code, when parser or semanalyzer on that translated
       source code emits errors, we don't have an information about error location.
