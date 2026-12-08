@@ -73,3 +73,6 @@ doc:
 
 doc\:open:
 	cargo doc --open
+
+gp:
+	git add -A && git commit -m '$(m)' && git push
