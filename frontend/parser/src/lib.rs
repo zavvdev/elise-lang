@@ -673,13 +673,13 @@ impl<'a> Prelude<'a> {
             }
         }
 
-        let lexeme = from_utf8(&self.source_code[slot_name_start..self.tok_pos])
-            .unwrap()
-            .to_string();
+        let Ok(lexeme) = from_utf8(&self.source_code[slot_name_start..self.tok_pos]) else {
+            return Err(self.fail(ParserErr::UnexpTok, None));
+        };
 
-        if Self::identifier__is_valid(&lexeme) {
+        if Self::identifier__is_valid(lexeme) {
             Ok(Some(AstNode::Expr(AstNodeExpr::Slot(AstNodeExprPrim {
-                lexeme,
+                lexeme: lexeme.to_string(),
                 span: Span {
                     start,
                     end: self.tok_pos,
@@ -718,10 +718,11 @@ impl<'a> Prelude<'a> {
     fn type_annot__generic_check_end(&mut self, c: &u8) -> Result<bool, ()> {
         if *c == CharCode::MORE {
             let last_entry = self.depth_stack.pop();
-            if last_entry.is_none() || last_entry.unwrap().ch != CharCode::LESS {
+            if last_entry.is_none_or(|e| e.ch != CharCode::LESS) {
                 return Err(());
+            } else {
+                return Ok(true);
             }
-            return Ok(true);
         }
         Ok(false)
     }
