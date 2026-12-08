@@ -2,7 +2,7 @@
 # it defines a workspace rather than a package.
 
 [workspace]
-resolver = "2"
+resolver = "3"
 
 members = [
     "elise",
@@ -23,6 +23,11 @@ members = [
     "test-utils",
 ]
 
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95.0"
+
 [workspace.dependencies]
 colored = "3.1.1"
 serial_test = "3.4.0"
@@ -32,3 +37,10 @@ syn = "3.0.9"
 quote = "1.0.47"
 proc-macro2 = "1.0.107"
 getset = "=0.1.7"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"

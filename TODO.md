@@ -48,6 +48,8 @@
 
   - [x] `.add` with no parens is accepted as a zero-argument call, because the call loop never requires a `(`
 
+  - [ ] Fix `make validate` errors
+
 - [ ] Since we translate csv into elise source code, when parser or semanalyzer on that translated
       source code emits errors, we don't have an information about error location.
 

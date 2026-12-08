@@ -1,7 +1,11 @@
 [package]
 name = "elise-cli"
-version = "0.1.0"
-edition = "2024"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
 
 [[bin]]
 # name = name of the compiled executable.

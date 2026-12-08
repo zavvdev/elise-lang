@@ -1,6 +1,6 @@
 # Base image — starts from an official Rust image (Debian under the hood)
 # with rustc, cargo, and rustup pre-installed.
-FROM rust:latest
+FROM rust:1.95.0
 
 RUN rustup component add clippy rustfmt
 
