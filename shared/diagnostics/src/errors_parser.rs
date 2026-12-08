@@ -26,6 +26,8 @@ pub enum ParserErr {
 
     UntermStr(ParserErrInfo),
     UntermDelim(ParserErrInfo),
+
+    MissingCallParens(ParserErrInfo),
 }
 
 impl ParserErr {
@@ -47,6 +49,7 @@ impl ParserErr {
             Self::EmptyRecord(_) => DiagnosticCode::P114.code(),
             Self::UntermStr(_) => DiagnosticCode::P115.code(),
             Self::UntermDelim(_) => DiagnosticCode::P116.code(),
+            Self::MissingCallParens(_) => DiagnosticCode::P117.code(),
         }
     }
 }

@@ -13,7 +13,6 @@ pub fn get_source_code_slice(source_code: &[u8], byte_pos: usize) -> Option<Sour
     // The idea is to show a source code slice for the user with the
     // exact position that caused error. You can see an example below:
     //
-    // At 4:14
     //  .fn(allowance-predicate [row]
     //    .eq(.get(1row, "can-smoke")), true))
     //

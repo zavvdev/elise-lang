@@ -147,3 +147,11 @@ fn should_not_allow_missing_names() {
         Err(ParserErr::InvalFnName(ParserErrInfo { pos: 1 }))
     );
 }
+
+#[test]
+fn should_reject_missing_parens() {
+    assert_eq!(
+        Prelude::new(".add".as_bytes()).parse(),
+        Err(ParserErr::MissingCallParens(ParserErrInfo { pos: 3 }))
+    );
+}

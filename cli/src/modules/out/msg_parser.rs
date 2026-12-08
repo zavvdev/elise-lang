@@ -39,6 +39,7 @@ pub fn print_err(parser_err: &ParserErr, source_code: Option<&[u8]>, filename: O
 
         UntermStr(err_info) => ("Unclosed string", err_info),
         UntermDelim(err_info) => ("Unclosed delimiter", err_info),
+        MissingCallParens(err_info) => ("Missing parentheses in call expression", err_info),
     };
 
     utils::print_err(ErrCategory::SYNTAX, Some(parser_err.code()), message);

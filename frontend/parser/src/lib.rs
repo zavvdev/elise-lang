@@ -120,9 +120,13 @@ impl<'a> Prelude<'a> {
     }
 
     fn advance(&mut self) -> Option<u8> {
-        let tok = self.peek();
-        self.tok_pos += 1;
-        tok
+        if self.tok_pos >= self.source_code.len() {
+            None
+        } else {
+            let tok = self.peek();
+            self.tok_pos += 1;
+            tok
+        }
     }
 
     fn is_separator(c: &u8) -> bool {
@@ -578,6 +582,7 @@ impl<'a> Prelude<'a> {
         self.advance();
 
         let call_name_start = self.tok_pos;
+        let mut found_left_paren = false;
 
         while let Some(c) = self.peek() {
             if c == CharCode::LEFT_PAREN {
@@ -585,6 +590,7 @@ impl<'a> Prelude<'a> {
                     ch: CharCode::LEFT_PAREN,
                     tok_pos: self.tok_pos,
                 });
+                found_left_paren = true;
                 break;
             } else {
                 self.advance();
@@ -597,6 +603,10 @@ impl<'a> Prelude<'a> {
 
         // Go to the next char after the function name.
         self.advance();
+
+        if !found_left_paren {
+            return Err(self.fail(ParserErr::MissingCallParens, Some(self.tok_pos - 1)));
+        }
 
         let mut body: Vec<Box<AstNode>> = vec![];
 

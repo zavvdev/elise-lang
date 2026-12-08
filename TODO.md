@@ -46,6 +46,8 @@
         boolean expressions. But adapter does not transform them to lower case, so Prelude treats
         `true` as bool and `True` as identifier. Transform null and bool values in adapter to lowercase.
 
+  - [x] `.add` with no parens is accepted as a zero-argument call, because the call loop never requires a `(`
+
 - [ ] Since we translate csv into elise source code, when parser or semanalyzer on that translated
       source code emits errors, we don't have an information about error location.
 
