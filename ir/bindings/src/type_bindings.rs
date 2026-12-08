@@ -87,9 +87,10 @@ impl TypeBinding {
     }
 
     /// Gets a descriptor by Root segment and returns its data type.
-    pub fn as_data_type(&self) -> TypeBindingDataType {
-        let root = self.map.get(&BindingPath::new()).unwrap();
-        root.dtype.clone()
+    pub fn as_data_type(&self) -> Option<TypeBindingDataType> {
+        self.map
+            .get(&BindingPath::new())
+            .map(|root| root.dtype.clone())
     }
 }
 

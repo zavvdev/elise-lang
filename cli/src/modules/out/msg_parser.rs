@@ -20,7 +20,10 @@ pub fn print_err(parser_err: &ParserErr, source_code: Option<&[u8]>, filename: O
         ),
 
         InvalNum(err_info) => ("Invalid number", err_info),
-        InvalStr(err_info) => ("Invalid string", err_info),
+        InvalStr(err_info) => (
+            "Invalid string. String must be a valid UTF-8 character sequence",
+            err_info,
+        ),
         InvalDictPair(err_info) => ("Invalid dictionary key-value pair", err_info),
         InvalFnName(err_info) => (
             "Invalid function name. Function names must start with a letter and may only contain letters, digits, '-', '?', '!' and '_'",

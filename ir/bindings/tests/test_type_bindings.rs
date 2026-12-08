@@ -113,7 +113,7 @@ fn is_should_return_data_type_of_the_root_segment() {
     assert_eq!(
         TypeBinding::new_single_binding(TypeBindingDataType::Int, test_utils::span())
             .as_data_type(),
-        TypeBindingDataType::Int
+        Some(TypeBindingDataType::Int)
     );
 }
 

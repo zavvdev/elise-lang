@@ -367,17 +367,22 @@ impl<'a> Harmony<'a> {
     // ==================================================================
 
     fn call_typedef(&mut self, call: &AstNodeExprCall) -> Result<AAstNode, SemanalyzerErr> {
+        let arity_mismatch = || SemanalyzerErr::ArityMismatch {
+            fn_name: builtins::fns::typedef::NAME,
+            found: call.body.len(),
+            span: call.span(),
+            kind: ArityMismatchKind::Eq(builtins::fns::typedef::ARGS_LEN),
+        };
+
         if call.body.len() != builtins::fns::typedef::ARGS_LEN {
-            return Err(SemanalyzerErr::ArityMismatch {
-                fn_name: builtins::fns::typedef::NAME,
-                found: call.body.len(),
-                span: call.span(),
-                kind: ArityMismatchKind::Eq(builtins::fns::typedef::ARGS_LEN),
-            });
+            return Err(arity_mismatch());
         }
 
-        let first_arg = &**call.body.first().unwrap();
-        let second_arg = &**call.body.last().unwrap();
+        let (Some(first), Some(second)) = (call.body.first(), call.body.last()) else {
+            return Err(arity_mismatch());
+        };
+        let first_arg = &**first;
+        let second_arg = &**second;
 
         let identifier = expect_identifier_ast_node(first_arg)?;
 
@@ -550,18 +555,23 @@ impl<'a> Harmony<'a> {
     // ==================================================================
 
     fn call_get(&mut self, call: &AstNodeExprCall) -> Result<AAstNode, SemanalyzerErr> {
+        let arity_mismatch = || SemanalyzerErr::ArityMismatch {
+            fn_name: builtins::fns::get::NAME,
+            found: call.body.len(),
+            span: call.span(),
+            kind: ArityMismatchKind::MoreEq(builtins::fns::get::ARGS_LEN_MIN),
+        };
+
         if call.body.len() < builtins::fns::get::ARGS_LEN_MIN {
-            return Err(SemanalyzerErr::ArityMismatch {
-                fn_name: builtins::fns::get::NAME,
-                found: call.body.len(),
-                span: call.span(),
-                kind: ArityMismatchKind::MoreEq(builtins::fns::get::ARGS_LEN_MIN),
-            });
+            return Err(arity_mismatch());
         }
 
         // `data` here implies the first argument that represents data
         // being accessed.
-        let data_as_first_arg = self.annotate_node(call.body.first().unwrap())?;
+        let Some(first) = call.body.first() else {
+            return Err(arity_mismatch());
+        };
+        let data_as_first_arg = self.annotate_node(first)?;
         let inferred_type_binding_from_data = self.infer_type_binding(&data_as_first_arg)?;
 
         // Skip the first element because it's a data being accessed
@@ -675,7 +685,12 @@ impl<'a> Harmony<'a> {
             .collect::<Result<Vec<_>, _>>()?;
 
         for arg in &arguments {
-            let inferred_type = self.infer_type_binding(arg)?.as_data_type();
+            let Some(inferred_type) = self.infer_type_binding(arg)?.as_data_type() else {
+                return Err(SemanalyzerErr::CannotInferType {
+                    span: arg.span(),
+                    name: arg.name(),
+                });
+            };
             if inferred_type != TypeBindingDataType::Int {
                 return Err(SemanalyzerErr::UnexpType {
                     span: arg.span(),

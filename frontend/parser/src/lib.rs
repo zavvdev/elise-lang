@@ -62,8 +62,7 @@ impl<'a> Prelude<'a> {
             }
         }
 
-        if !self.depth_stack.is_empty() {
-            let last_entry = self.depth_stack.last().unwrap();
+        if let Some(last_entry) = self.depth_stack.last() {
             return Err(self.fail(ParserErr::UntermDelim, Some(last_entry.tok_pos)));
         }
 
@@ -218,14 +217,14 @@ impl<'a> Prelude<'a> {
         }
 
         let tok_end = self.tok_pos;
-        let value = from_utf8(&self.source_code[tok_start..tok_end]);
 
-        if value.is_err() {
+        // We use std from_utf8 here because we need a different error for numbers.
+        let Ok(value) = from_utf8(&self.source_code[tok_start..tok_end]) else {
             return Err(self.fail(ParserErr::InvalNum, None));
-        }
+        };
 
         let primitive = AstNodeExprPrim {
-            lexeme: value.unwrap().to_string(),
+            lexeme: value.to_string(),
             span: Span {
                 start: tok_start,
                 end: tok_end,
@@ -261,6 +260,12 @@ impl<'a> Prelude<'a> {
 
     fn string__is_forbidden_char(char: &u8) -> bool {
         *char == b'\n' || *char == b'\r'
+    }
+
+    fn string__from_utf8(&self, s: &'a [u8]) -> Result<String, ParserErr> {
+        from_utf8(s)
+            .map(|s| s.to_string())
+            .map_err(|_| self.fail(ParserErr::InvalStr, None))
     }
 
     fn string__is_escape(char: &u8) -> bool {
@@ -321,12 +326,8 @@ impl<'a> Prelude<'a> {
 
         let end = self.tok_pos;
 
-        // Preserve UTF-8 encoding for string.
-        let value =
-            std::str::from_utf8(&slice).map_err(|_| self.fail(ParserErr::InvalStr, None))?;
-
         Ok(Some(AstNode::Expr(AstNodeExpr::Str(AstNodeExprPrim {
-            lexeme: value.to_owned(),
+            lexeme: self.string__from_utf8(&slice)?,
             span: Span { start, end },
         }))))
     }
@@ -370,12 +371,8 @@ impl<'a> Prelude<'a> {
             }
         }
 
-        let lexeme = from_utf8(&self.source_code[start..self.tok_pos])
-            .unwrap()
-            .to_string();
-
         let primitive = AstNodeExprPrim {
-            lexeme,
+            lexeme: self.string__from_utf8(&self.source_code[start..self.tok_pos])?,
             span: Span {
                 start,
                 end: self.tok_pos,
@@ -418,7 +415,7 @@ impl<'a> Prelude<'a> {
     fn list__check_end(&mut self, c: &u8) -> Result<bool, ()> {
         if *c == CharCode::RIGHT_SQR_BRACKET {
             let last_entry = self.depth_stack.pop();
-            if last_entry.is_none() || last_entry.unwrap().ch != CharCode::LEFT_SQR_BRACKET {
+            if last_entry.is_none_or(|e| e.ch != CharCode::LEFT_SQR_BRACKET) {
                 return Err(());
             }
             return Ok(true);
@@ -479,7 +476,7 @@ impl<'a> Prelude<'a> {
     fn dict__check_end(&mut self, c: &u8) -> Result<bool, ()> {
         if *c == CharCode::RIGHT_CUR_BRACKET {
             let last_entry = self.depth_stack.pop();
-            if last_entry.is_none() || last_entry.unwrap().ch != CharCode::LEFT_CUR_BRACKET {
+            if last_entry.is_none_or(|e| e.ch != CharCode::LEFT_CUR_BRACKET) {
                 return Err(());
             }
             return Ok(true);
@@ -597,7 +594,8 @@ impl<'a> Prelude<'a> {
             }
         }
 
-        let call_name = from_utf8(&self.source_code[call_name_start..self.tok_pos]).unwrap();
+        let call_name = self.string__from_utf8(&self.source_code[call_name_start..self.tok_pos])?;
+
         // Allow separators at the end for user preferences.
         let call_name = self.call__validate_name(call_name.trim_end(), call_name_start)?;
 
@@ -614,7 +612,7 @@ impl<'a> Prelude<'a> {
         while let Some(c) = self.peek() {
             if Self::call__is_end(&c) {
                 let last_entry = self.depth_stack.pop();
-                if last_entry.is_none() || last_entry.unwrap().ch != CharCode::LEFT_PAREN {
+                if last_entry.is_none_or(|e| e.ch != CharCode::LEFT_PAREN) {
                     return Err(self.fail(ParserErr::UnexpEoFn, None));
                 }
                 self.advance();
@@ -673,11 +671,9 @@ impl<'a> Prelude<'a> {
             }
         }
 
-        let Ok(lexeme) = from_utf8(&self.source_code[slot_name_start..self.tok_pos]) else {
-            return Err(self.fail(ParserErr::UnexpTok, None));
-        };
+        let lexeme = self.string__from_utf8(&self.source_code[slot_name_start..self.tok_pos])?;
 
-        if Self::identifier__is_valid(lexeme) {
+        if Self::identifier__is_valid(&lexeme) {
             Ok(Some(AstNode::Expr(AstNodeExpr::Slot(AstNodeExprPrim {
                 lexeme: lexeme.to_string(),
                 span: Span {
