@@ -41,6 +41,18 @@ fn should_not_allow_more_than_one_minus_token() {
 }
 
 #[test]
+fn should_not_allow_leading_plus() {
+    let forbidded_tokens = vec![("+1", 0), ("+1.2", 0)];
+
+    for (token, pos) in forbidded_tokens {
+        assert_eq!(
+            Prelude::new(token.as_bytes()).parse(),
+            Err(ParserErr::UnexpTok(ParserErrInfo { pos }))
+        );
+    }
+}
+
+#[test]
 fn should_not_allow_more_than_one_period_token() {
     let forbidded_tokens = vec![("0.2.3", 3), ("0.3.", 3)];
 
