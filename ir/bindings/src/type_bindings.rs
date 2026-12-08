@@ -82,8 +82,6 @@ impl TypeBinding {
         for (key, value) in &self.map {
             if let Some(next_key) = key.strip(binding_path_prefix) {
                 new_map.insert(next_key, value.clone());
-            } else {
-                continue;
             }
         }
 

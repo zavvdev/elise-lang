@@ -58,7 +58,7 @@ impl<'a> Prelude<'a> {
         let mut ast: Vec<AstNode> = vec![];
 
         while let Some(c) = self.peek() {
-            if let Some(node) = self.get_node_from_char(&c)? {
+            if let Some(node) = self.get_node_from_char(c)? {
                 ast.push(node);
             }
         }
@@ -80,7 +80,7 @@ impl<'a> Prelude<'a> {
 
     /// This function was decomposed from parse function in order
     /// to be able to handle `AstNode` differently in some cases.
-    fn get_node_from_char(&mut self, c: &u8) -> Result<Option<AstNode>, ParserErr> {
+    fn get_node_from_char(&mut self, c: u8) -> Result<Option<AstNode>, ParserErr> {
         if Self::is_separator(c) {
             self.advance();
             Ok(None)
@@ -129,17 +129,17 @@ impl<'a> Prelude<'a> {
         }
     }
 
-    fn is_separator(c: &u8) -> bool {
-        matches!(c, &CharCode::SPACE_SEPARATOR | b'\n' | b'\t' | b'\r') || *c == CharCode::COMMA
+    fn is_separator(c: u8) -> bool {
+        matches!(c, CharCode::SPACE_SEPARATOR | b'\n' | b'\t' | b'\r') || c == CharCode::COMMA
     }
 
-    fn is_tok_end(c: &u8) -> bool {
+    fn is_tok_end(c: u8) -> bool {
         Self::is_separator(c)
-            || *c == CharCode::RIGHT_PAREN
-            || *c == CharCode::RIGHT_SQR_BRACKET
-            || *c == CharCode::LESS
-            || *c == CharCode::MORE
-            || *c == CharCode::RIGHT_CUR_BRACKET
+            || c == CharCode::RIGHT_PAREN
+            || c == CharCode::RIGHT_SQR_BRACKET
+            || c == CharCode::LESS
+            || c == CharCode::MORE
+            || c == CharCode::RIGHT_CUR_BRACKET
     }
 
     // ==================================================================
@@ -150,15 +150,15 @@ impl<'a> Prelude<'a> {
     // NUMBER START
     // ==================================================================
 
-    fn number__is_digit(c: &u8) -> bool {
+    fn number__is_digit(c: u8) -> bool {
         c.is_ascii_digit()
     }
 
-    fn number__is_start(c: &u8) -> bool {
-        Self::number__is_digit(c) || *c == CharCode::MINUS
+    fn number__is_start(c: u8) -> bool {
+        Self::number__is_digit(c) || c == CharCode::MINUS
     }
 
-    fn number__is_end(c: &u8) -> bool {
+    fn number__is_end(c: u8) -> bool {
         Self::is_tok_end(c)
     }
 
@@ -178,11 +178,7 @@ impl<'a> Prelude<'a> {
                     self.advance();
                     Zero
                 }
-                (Sign | Start, b'1'..=b'9') => {
-                    self.advance();
-                    Int
-                }
-                (Int, b'0'..=b'9') => {
+                (Sign | Start, b'1'..=b'9') | (Int, b'0'..=b'9') => {
                     self.advance();
                     Int
                 }
@@ -198,7 +194,7 @@ impl<'a> Prelude<'a> {
                     self.advance();
                     Expon
                 }
-                (Expon, b'0'..=b'9') => {
+                (Expon | ScientMinus | Scient, b'0'..=b'9') => {
                     self.advance();
                     Scient
                 }
@@ -206,11 +202,7 @@ impl<'a> Prelude<'a> {
                     self.advance();
                     ScientMinus
                 }
-                (ScientMinus | Scient, b'0'..=b'9') => {
-                    self.advance();
-                    Scient
-                }
-                (_, c) if Self::number__is_end(&c) => break,
+                (_, c) if Self::number__is_end(c) => break,
                 _ => {
                     return Err(self.fail(ParserErr::InvalNum, None));
                 }
@@ -251,16 +243,16 @@ impl<'a> Prelude<'a> {
     // STRING START
     // ==================================================================
 
-    fn string__is_start(char: &u8) -> bool {
-        *char == CharCode::DOUBLE_QT
+    fn string__is_start(c: u8) -> bool {
+        c == CharCode::DOUBLE_QT
     }
 
-    fn string__is_end(char: &u8) -> bool {
-        *char == CharCode::DOUBLE_QT
+    fn string__is_end(c: u8) -> bool {
+        c == CharCode::DOUBLE_QT
     }
 
-    fn string__is_forbidden_char(char: &u8) -> bool {
-        *char == b'\n' || *char == b'\r'
+    fn string__is_forbidden_char(c: u8) -> bool {
+        c == b'\n' || c == b'\r'
     }
 
     fn string__from_utf8(&self, s: &'a [u8]) -> Result<String, ParserErr> {
@@ -269,8 +261,8 @@ impl<'a> Prelude<'a> {
             .map_err(|_| self.fail(ParserErr::InvalStr, None))
     }
 
-    fn string__is_escape(char: &u8) -> bool {
-        *char == b'\\'
+    fn string__is_escape(c: u8) -> bool {
+        c == b'\\'
     }
 
     fn string__decode_escape(char: Option<u8>) -> Option<u8> {
@@ -302,15 +294,15 @@ impl<'a> Prelude<'a> {
         while let Some(c) = self.peek() {
             let mut next_byte = c;
 
-            if Self::string__is_end(&c) {
+            if Self::string__is_end(c) {
                 closed = true;
                 self.advance();
                 break;
             }
-            if Self::string__is_forbidden_char(&c) {
+            if Self::string__is_forbidden_char(c) {
                 return Err(self.fail(ParserErr::InvalStr, None));
             }
-            if Self::string__is_escape(&c) {
+            if Self::string__is_escape(c) {
                 // Skip escaping back slash.
                 self.advance();
                 if let Some(esc) = Self::string__decode_escape(self.peek()) {
@@ -341,11 +333,11 @@ impl<'a> Prelude<'a> {
     // IDENTIFIER START
     // ==================================================================
 
-    fn identifier__is_start(c: &u8) -> bool {
+    fn identifier__is_start(c: u8) -> bool {
         c.is_ascii_lowercase() || c.is_ascii_uppercase()
     }
 
-    fn identifier__is_end(c: &u8) -> bool {
+    fn identifier__is_end(c: u8) -> bool {
         Self::is_tok_end(c)
     }
 
@@ -365,7 +357,7 @@ impl<'a> Prelude<'a> {
         let start = self.tok_pos;
 
         while let Some(c) = self.peek() {
-            if Self::identifier__is_end(&c) {
+            if Self::identifier__is_end(c) {
                 break;
             }
             self.advance();
@@ -401,8 +393,8 @@ impl<'a> Prelude<'a> {
     // LIST START
     // ==================================================================
 
-    fn list__is_start(&mut self, c: &u8) -> bool {
-        if *c == CharCode::LEFT_SQR_BRACKET {
+    fn list__is_start(&mut self, c: u8) -> bool {
+        if c == CharCode::LEFT_SQR_BRACKET {
             self.depth_stack.push(DepthStackEntry {
                 ch: CharCode::LEFT_SQR_BRACKET,
                 tok_pos: self.tok_pos,
@@ -412,8 +404,8 @@ impl<'a> Prelude<'a> {
         false
     }
 
-    fn list__check_end(&mut self, c: &u8) -> Result<bool, ()> {
-        if *c == CharCode::RIGHT_SQR_BRACKET {
+    fn list__check_end(&mut self, c: u8) -> Result<bool, ()> {
+        if c == CharCode::RIGHT_SQR_BRACKET {
             let last_entry = self.depth_stack.pop();
             if last_entry.is_none_or(|e| e.ch != CharCode::LEFT_SQR_BRACKET) {
                 return Err(());
@@ -429,18 +421,20 @@ impl<'a> Prelude<'a> {
         let mut items: Vec<Box<AstNodeExpr>> = vec![];
 
         while let Some(c) = self.peek() {
-            let Ok(is_end) = self.list__check_end(&c) else {
+            let Ok(is_end) = self.list__check_end(c) else {
                 return Err(self.fail(ParserErr::UnexpEoList, None));
             };
             if is_end {
                 self.advance();
                 break;
             }
-            if let Some(node) = self.get_node_from_char(&c)? {
+            if let Some(node) = self.get_node_from_char(c)? {
                 match node {
                     // List items must contain only expression nodes.
                     AstNode::Expr(expr) => items.push(Box::new(expr)),
-                    _ => return Err(self.fail(ParserErr::UnexpListItem, Some(node.span().start))),
+                    AstNode::TypeAnnot(_) => {
+                        return Err(self.fail(ParserErr::UnexpListItem, Some(node.span().start)));
+                    }
                 }
             }
         }
@@ -462,8 +456,8 @@ impl<'a> Prelude<'a> {
     // DICT START
     // ==================================================================
 
-    fn dict__is_start(&mut self, c: &u8) -> bool {
-        if *c == CharCode::LEFT_CUR_BRACKET {
+    fn dict__is_start(&mut self, c: u8) -> bool {
+        if c == CharCode::LEFT_CUR_BRACKET {
             self.depth_stack.push(DepthStackEntry {
                 ch: CharCode::LEFT_CUR_BRACKET,
                 tok_pos: self.tok_pos,
@@ -473,8 +467,8 @@ impl<'a> Prelude<'a> {
         false
     }
 
-    fn dict__check_end(&mut self, c: &u8) -> Result<bool, ()> {
-        if *c == CharCode::RIGHT_CUR_BRACKET {
+    fn dict__check_end(&mut self, c: u8) -> Result<bool, ()> {
+        if c == CharCode::RIGHT_CUR_BRACKET {
             let last_entry = self.depth_stack.pop();
             if last_entry.is_none_or(|e| e.ch != CharCode::LEFT_CUR_BRACKET) {
                 return Err(());
@@ -494,7 +488,7 @@ impl<'a> Prelude<'a> {
 
         while let Some(c) = self.peek() {
             let is_end = self
-                .dict__check_end(&c)
+                .dict__check_end(c)
                 .map_err(|()| self.fail(ParserErr::UnexpEoDict, None))?;
 
             if is_end {
@@ -508,7 +502,7 @@ impl<'a> Prelude<'a> {
                 break;
             }
 
-            let Some(node) = self.get_node_from_char(&c)? else {
+            let Some(node) = self.get_node_from_char(c)? else {
                 continue;
             };
 
@@ -553,15 +547,15 @@ impl<'a> Prelude<'a> {
     // CALL START
     // ==================================================================
 
-    fn call__is_start(&self, char: &u8) -> bool {
+    fn call__is_start(&self, c: u8) -> bool {
         if let Some(next_char) = self.peek() {
-            return *char == CharCode::CALL_PREFIX && !Self::is_separator(&next_char);
+            return c == CharCode::CALL_PREFIX && !Self::is_separator(next_char);
         }
         false
     }
 
-    fn call__is_end(char: &u8) -> bool {
-        *char == CharCode::RIGHT_PAREN
+    fn call__is_end(c: u8) -> bool {
+        c == CharCode::RIGHT_PAREN
     }
 
     fn call__validate_name(&self, name: &str, start_pos: usize) -> Result<String, ParserErr> {
@@ -609,7 +603,7 @@ impl<'a> Prelude<'a> {
 
         // Consume function arguments.
         while let Some(c) = self.peek() {
-            if Self::call__is_end(&c) {
+            if Self::call__is_end(c) {
                 let last_entry = self.depth_stack.pop();
                 if last_entry.is_none_or(|e| e.ch != CharCode::LEFT_PAREN) {
                     return Err(self.fail(ParserErr::UnexpEoFn, None));
@@ -618,7 +612,7 @@ impl<'a> Prelude<'a> {
                 break;
             }
 
-            if let Some(node) = self.get_node_from_char(&c)? {
+            if let Some(node) = self.get_node_from_char(c)? {
                 body.push(Box::new(node));
             }
         }
@@ -643,14 +637,14 @@ impl<'a> Prelude<'a> {
     // SLOT START
     // ==================================================================
 
-    fn slot__is_start(&self, char: &u8) -> bool {
+    fn slot__is_start(&self, c: u8) -> bool {
         if let Some(next_char) = self.peek() {
-            return *char == CharCode::SLOT_PREFIX && !Self::is_separator(&next_char);
+            return c == CharCode::SLOT_PREFIX && !Self::is_separator(next_char);
         }
         false
     }
 
-    fn slot__is_end(c: &u8) -> bool {
+    fn slot__is_end(c: u8) -> bool {
         Self::is_tok_end(c)
     }
 
@@ -663,7 +657,7 @@ impl<'a> Prelude<'a> {
         let slot_name_start = self.tok_pos;
 
         while let Some(c) = self.peek() {
-            if Self::slot__is_end(&c) {
+            if Self::slot__is_end(c) {
                 break;
             }
             self.advance();
@@ -692,8 +686,8 @@ impl<'a> Prelude<'a> {
     // TYPE ANNOTATIONS START
     // ==================================================================
 
-    fn type_annot__is_start(char: &u8) -> bool {
-        *char == CharCode::COLON
+    fn type_annot__is_start(c: u8) -> bool {
+        c == CharCode::COLON
     }
 
     fn type_annot__generic_is_start(&mut self) -> bool {
@@ -709,8 +703,8 @@ impl<'a> Prelude<'a> {
         false
     }
 
-    fn type_annot__generic_check_end(&mut self, c: &u8) -> Result<bool, ()> {
-        if *c == CharCode::MORE {
+    fn type_annot__generic_check_end(&mut self, c: u8) -> Result<bool, ()> {
+        if c == CharCode::MORE {
             let last_entry = self.depth_stack.pop();
             if last_entry.is_none_or(|e| e.ch != CharCode::LESS) {
                 return Err(());
@@ -731,7 +725,7 @@ impl<'a> Prelude<'a> {
 
         while let Some(c) = self.peek() {
             let is_end = self
-                .dict__check_end(&c)
+                .dict__check_end(c)
                 .map_err(|()| self.fail(ParserErr::UnexpEoDict, None))?;
 
             if is_end {
@@ -745,7 +739,7 @@ impl<'a> Prelude<'a> {
                 break;
             }
 
-            let Some(node) = self.get_node_from_char(&c)? else {
+            let Some(node) = self.get_node_from_char(c)? else {
                 continue;
             };
 
@@ -800,7 +794,7 @@ impl<'a> Prelude<'a> {
         self.advance();
 
         while let Some(c) = self.peek() {
-            let Ok(is_end) = self.type_annot__generic_check_end(&c) else {
+            let Ok(is_end) = self.type_annot__generic_check_end(c) else {
                 return Err(self.fail(ParserErr::UnexpEoGeneric, None));
             };
             if is_end {
@@ -815,7 +809,7 @@ impl<'a> Prelude<'a> {
                 return Err(self.fail(ParserErr::UnexpTok, None));
             }
 
-            if self.dict__is_start(&c) {
+            if self.dict__is_start(c) {
                 let record = self.type_annot__record_consume()?;
                 generic = Some(AstNodeTypeAnnotGeneric::Record(
                     AstNodeTypeAnnotGenericRecord {
@@ -826,7 +820,7 @@ impl<'a> Prelude<'a> {
                         },
                     },
                 ));
-            } else if let Some(node) = self.get_node_from_char(&c)? {
+            } else if let Some(node) = self.get_node_from_char(c)? {
                 match node {
                     AstNode::TypeAnnot(typedef) => {
                         generic = Some(AstNodeTypeAnnotGeneric::Single(
@@ -839,7 +833,7 @@ impl<'a> Prelude<'a> {
                             },
                         ));
                     }
-                    _ => {
+                    AstNode::Expr(_) => {
                         return Err(
                             self.fail(ParserErr::InvalGenericTypeAnnot, Some(node.span().start))
                         );
@@ -856,7 +850,7 @@ impl<'a> Prelude<'a> {
         self.advance();
 
         if let Some(c) = self.peek()
-            && Self::identifier__is_start(&c)
+            && Self::identifier__is_start(c)
         {
             let lexeme = self.type_annot__consume_lexeme()?;
             let generic = self.type_annot__consume_generic()?;

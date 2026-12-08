@@ -131,9 +131,9 @@ impl<'a> Harmony<'a> {
     fn annotate_node_expr(&mut self, ast_node: &AstNodeExpr) -> Result<AAstNode, SemanalyzerErr> {
         match ast_node {
             AstNodeExpr::Call(call) => self.call(call),
-            AstNodeExpr::Slot(prim) => self.slot(prim),
-            AstNodeExpr::Int(prim) => self.prim(prim, AAstNodeLiteral::Int),
-            AstNodeExpr::Str(prim) => self.prim(prim, AAstNodeLiteral::Str),
+            AstNodeExpr::Slot(prim) => Self::slot(prim),
+            AstNodeExpr::Int(prim) => Ok(Self::prim(prim, AAstNodeLiteral::Int)),
+            AstNodeExpr::Str(prim) => Ok(Self::prim(prim, AAstNodeLiteral::Str)),
             AstNodeExpr::List(list) => self.list(list),
             AstNodeExpr::Dict(dict) => self.dict(dict),
             expr => Err(SemanalyzerErr::UnexpExpr {
@@ -216,7 +216,7 @@ impl<'a> Harmony<'a> {
     // SLOT START
     // ==================================================================
 
-    fn slot(&mut self, prim: &AstNodeExprPrim) -> Result<AAstNode, SemanalyzerErr> {
+    fn slot(prim: &AstNodeExprPrim) -> Result<AAstNode, SemanalyzerErr> {
         match prim.lexeme.as_str() {
             Name::SLOT__DATA => Ok(AAstNode::SlotData(AAstNodeSlot { span: prim.span() })),
             name => Err(SemanalyzerErr::UnknSlot {
@@ -238,14 +238,13 @@ impl<'a> Harmony<'a> {
     // ==================================================================
 
     fn prim(
-        &mut self,
         prim: &AstNodeExprPrim,
         variant: fn(AAstNodeLiteralPrim) -> AAstNodeLiteral,
-    ) -> Result<AAstNode, SemanalyzerErr> {
-        Ok(AAstNode::Literal(variant(AAstNodeLiteralPrim {
+    ) -> AAstNode {
+        AAstNode::Literal(variant(AAstNodeLiteralPrim {
             span: prim.span(),
             lexeme: prim.lexeme(),
-        })))
+        }))
     }
 
     // ==================================================================
