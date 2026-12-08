@@ -57,13 +57,13 @@ check:
 	cargo check
 
 format\:check:
-	cargo fmt -- --check && cargo clippy -- -D warnings
+	cargo fmt -- --check && cargo clippy --all-targets -- -D warnings
 
 format:
-	cargo fmt && cargo clippy --fix
+	cargo fmt && cargo clippy --all-targets --fix
 
 format\:force:
-	cargo fmt && cargo clippy --fix --allow-dirty
+	cargo fmt && cargo clippy --all-targets --fix --allow-dirty
 
 validate:
 	make check && make format:check && make test

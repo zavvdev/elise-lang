@@ -144,7 +144,7 @@ fn should_return_true_for_valid_paths() {
     ];
 
     for valid_path in valid_paths {
-        assert_eq!(BindingPath::is_valid(&valid_path), true);
+        assert!(BindingPath::is_valid(&valid_path));
     }
 }
 
@@ -164,7 +164,7 @@ fn should_return_false_for_invalid_paths() {
     ];
 
     for invalid_path in invalid_paths {
-        assert_eq!(BindingPath::is_valid(&invalid_path), false);
+        assert!(!BindingPath::is_valid(&invalid_path));
     }
 }
 

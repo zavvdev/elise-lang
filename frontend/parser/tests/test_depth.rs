@@ -5,6 +5,7 @@ mod common;
 
 #[test]
 fn should_reject_invalid() {
+    #[allow(clippy::type_complexity)]
     let depth_cases: Vec<(&str, usize, fn(ParserErrInfo) -> ParserErr)> = vec![
         (".a())", 4, ParserErr::UnexpTok),
         (".a(()", 3, ParserErr::UnexpTok),

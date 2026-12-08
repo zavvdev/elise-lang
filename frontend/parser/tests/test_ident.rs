@@ -7,6 +7,7 @@ mod common;
 
 #[test]
 fn should_reject_invalid_names() {
+    #[allow(clippy::type_complexity)]
     let identifiers: Vec<(&str, usize, fn(ParserErrInfo) -> ParserErr)> = vec![
         ("1asd", 1, ParserErr::InvalNum),
         ("!asd", 0, ParserErr::UnexpTok),

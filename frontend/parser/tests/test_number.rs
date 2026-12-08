@@ -80,7 +80,7 @@ fn should_not_allow_start_with_zero_if_not_float() {
 fn should_not_allow_start_from_minus_if_nothing_follows() {
     let code = "-".to_string();
     assert_eq!(
-        Prelude::new(&code.as_bytes()).parse(),
+        Prelude::new(code.as_bytes()).parse(),
         Err(ParserErr::InvalNum(ParserErrInfo { pos: 1 }))
     );
 }

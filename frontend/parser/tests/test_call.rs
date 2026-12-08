@@ -125,7 +125,7 @@ fn should_reject_invalid_names() {
     ];
     for (identifier, pos) in identifiers {
         assert_eq!(
-            Prelude::new(&format!(".{}()", identifier).as_bytes()).parse(),
+            Prelude::new(format!(".{}()", identifier).as_bytes()).parse(),
             Err(ParserErr::InvalFnName(ParserErrInfo { pos }))
         );
     }

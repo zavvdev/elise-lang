@@ -210,6 +210,7 @@ fn should_not_allow_invalid_key() {
 
 #[test]
 fn should_not_allow_non_closed() {
+    #[allow(clippy::type_complexity)]
     let inputs: Vec<(&str, usize, fn(ParserErrInfo) -> ParserErr)> = vec![
         (r##"{ "a" 1 }}"##, 9, ParserErr::UnexpTok),
         (r##"{{ "1" "2" }"##, 12, ParserErr::UnexpDictKey),
