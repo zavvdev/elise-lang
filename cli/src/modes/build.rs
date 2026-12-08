@@ -31,7 +31,7 @@ pub fn cli_build(conf: &ModeBuildConf) {
         elise::build(&source_code, &schema_source_code).unwrap_or_else(|e| handle_err(conf, e));
 
     match fsys::write_file(&conf.executable_output_path, &build_res.bytecode) {
-        Ok(_) => out::msg_modes::print_build_result(&conf.executable_output_path, build_res.ms),
+        Ok(()) => out::msg_modes::print_build_result(&conf.executable_output_path, build_res.ms),
         Err(err) => handle_fs_err(&err),
     }
 }

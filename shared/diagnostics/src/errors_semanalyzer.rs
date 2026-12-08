@@ -11,9 +11,10 @@ pub enum ArityMismatchKind {
     Range((usize, usize)),
 }
 impl ArityMismatchKind {
+    #[must_use]
     pub fn as_string(&self) -> String {
         match self {
-            ArityMismatchKind::Eq(n) => format!("{}", n),
+            ArityMismatchKind::Eq(n) => format!("{n}"),
             ArityMismatchKind::MoreEq(n) => format!(">={n}"),
             ArityMismatchKind::LessEq(n) => format!("<={n}"),
             ArityMismatchKind::More(n) => format!(">{n}"),
@@ -131,6 +132,7 @@ pub enum SemanalyzerErr {
 }
 
 impl SemanalyzerErr {
+    #[must_use]
     pub fn code(&self) -> DiagnosticCodeType {
         match self {
             Self::UnknFnCall { .. } => DiagnosticCode::H201.code(),

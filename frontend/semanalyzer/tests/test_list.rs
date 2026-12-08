@@ -19,7 +19,7 @@ mod common;
 #[test]
 fn should_fail_if_item_types_differ() {
     let mut type_bindings_map = HashMap::new();
-    let result = semanalyze(r##"[1, "2"]"##, &mut type_bindings_map, false);
+    let result = semanalyze(r#"[1, "2"]"#, &mut type_bindings_map, false);
     assert_eq!(
         result,
         Err(SemanalyzerErr::InconsistentListItems {
@@ -31,7 +31,7 @@ fn should_fail_if_item_types_differ() {
 #[test]
 fn should_fail_for_unsupported_items() {
     let mut type_bindings_map = HashMap::new();
-    let result = semanalyze(r##"[.typedef(Some :Int)]"##, &mut type_bindings_map, false);
+    let result = semanalyze(r"[.typedef(Some :Int)]", &mut type_bindings_map, false);
     assert_eq!(
         result,
         Err(SemanalyzerErr::UnexpExpr {
@@ -57,7 +57,7 @@ fn should_fail_for_unsupported_items() {
 #[test]
 fn should_analyze_list() {
     let mut type_bindings_map = HashMap::new();
-    let result = semanalyze(r##"[42, 43]"##, &mut type_bindings_map, false);
+    let result = semanalyze(r"[42, 43]", &mut type_bindings_map, false);
     assert_eq!(
         result,
         Ok(vec![AAstNode::Literal(AAstNodeLiteral::List(
@@ -81,7 +81,7 @@ fn should_analyze_list() {
 #[test]
 fn should_analyze_nested_list() {
     let mut type_bindings_map = HashMap::new();
-    let result = semanalyze(r##"[[1, 2]]"##, &mut type_bindings_map, false);
+    let result = semanalyze(r"[[1, 2]]", &mut type_bindings_map, false);
 
     let expected_result = Ok(vec![AAstNode::Literal(AAstNodeLiteral::List(
         AAstNodeLiteralList {
@@ -108,7 +108,7 @@ fn should_analyze_nested_list() {
 #[test]
 fn should_analyze_nested_list_where_each_has_diff_item_types() {
     let mut type_bindings_map = HashMap::new();
-    let result = semanalyze(r##"[[1], ["2"]]"##, &mut type_bindings_map, false);
+    let result = semanalyze(r#"[[1], ["2"]]"#, &mut type_bindings_map, false);
 
     let expected_result = Ok(vec![AAstNode::Literal(AAstNodeLiteral::List(
         AAstNodeLiteralList {

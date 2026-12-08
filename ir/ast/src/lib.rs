@@ -21,6 +21,7 @@ pub enum AstNode {
 }
 
 impl AstNode {
+    #[must_use]
     pub fn name(&self) -> String {
         match self {
             Self::Expr(_) => Name::NODE__EXPR.to_string(),
@@ -53,6 +54,7 @@ pub enum AstNodeExpr {
 }
 
 impl AstNodeExpr {
+    #[must_use]
     pub fn name(&self) -> String {
         match self {
             Self::Call(_) => Name::EXPR__CALL.to_string(),

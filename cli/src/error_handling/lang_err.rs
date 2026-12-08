@@ -5,7 +5,7 @@ use crate::modules::out::{
 };
 
 pub fn handle_lang_err(lang_err: LangErr, source_code: Option<&[u8]>, filename: Option<&str>) -> ! {
-    use LangErr::*;
+    use LangErr::{BindingsValidator, CsvDataParser, DataBinder, Parser, Semanalyzer};
 
     match lang_err {
         Parser(err) => msg_parser::print_err(&err, source_code, filename),

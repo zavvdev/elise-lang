@@ -32,5 +32,5 @@ pub fn cli_validate(conf: &ModeValidateConf) {
             out::msg_modes::print_validate_result(validate_res.ms);
         }
         Err(err) => handle_fs_err(&err),
-    };
+    }
 }

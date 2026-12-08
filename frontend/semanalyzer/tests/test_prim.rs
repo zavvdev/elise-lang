@@ -27,7 +27,7 @@ fn should_analyze_int() {
 #[test]
 fn should_analyze_str() {
     let mut type_bindings_map = HashMap::new();
-    let result = semanalyze(r##""elise""##, &mut type_bindings_map, false);
+    let result = semanalyze(r#""elise""#, &mut type_bindings_map, false);
     assert_eq!(
         result,
         Ok(vec![AAstNode::Literal(AAstNodeLiteral::Str(

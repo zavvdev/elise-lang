@@ -7,7 +7,7 @@ pub fn print_err(err: &ConfErr) {
     let (category, message) = match err {
         ConfErr::ExtInvalid(path) => (
             ErrCategory::ARGUMENT,
-            &format!("Invalid extension: '{}'.", path),
+            &format!("Invalid extension: '{path}'."),
         ),
 
         ConfErr::ArgInvalid(arg) => match arg.expected.as_slice() {
@@ -38,7 +38,7 @@ pub fn print_err(err: &ConfErr) {
 
         ConfErr::ArgRequired(arg) => (
             ErrCategory::ARGUMENT,
-            &format!("Argument required: '{}'.", arg),
+            &format!("Argument required: '{arg}'."),
         ),
     };
 

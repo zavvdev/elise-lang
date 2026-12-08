@@ -155,9 +155,9 @@ impl<'a> Harmony<'a> {
     // TYPE INFERENCE START
     // ==================================================================
 
-    /// Takes AAstNode, filters out everything we cannot use for
+    /// Takes `AAstNode`, filters out everything we cannot use for
     /// type inference (any entity that does not resolve into a data)
-    /// and returns back TypeBinding.
+    /// and returns back `TypeBinding`.
     fn infer_type_binding(&self, aast_node: &AAstNode) -> Result<TypeBinding, SemanalyzerErr> {
         match aast_node {
             // ========== SLOTS TYPE INFERENCE START ==========
@@ -264,14 +264,13 @@ impl<'a> Harmony<'a> {
         // will be rejected since we have no possibility to express
         // list item as a union type.
         let mut item_type: Option<&Box<AstNodeExpr>> = None;
-        for item in list.items.iter() {
+        for item in &list.items {
             if let Some(ty) = item_type
                 && discriminant(&**item) != discriminant(ty)
             {
                 return Err(SemanalyzerErr::InconsistentListItems { span: item.span() });
-            } else {
-                item_type = Some(item);
             }
+            item_type = Some(item);
         }
 
         // NOTE: We allow only data nodes inside list items for now in order
@@ -283,7 +282,7 @@ impl<'a> Harmony<'a> {
         // evaluation of this expression first in order to derive its value
         // into the list. This will be covered in the future.
         let mut aast_items = vec![];
-        for item in list.items.iter() {
+        for item in &list.items {
             let AAstNode::Literal(data_node) = self.annotate_node_expr(item)? else {
                 return Err(SemanalyzerErr::UnexpExpr {
                     span: item.span(),
@@ -313,7 +312,7 @@ impl<'a> Harmony<'a> {
     fn dict(&mut self, dict: &AstNodeExprDict) -> Result<AAstNode, SemanalyzerErr> {
         let mut entries = vec![];
 
-        for entry in dict.entries.iter() {
+        for entry in &dict.entries {
             let AAstNode::Literal(data_node) = self.annotate_node_expr(&entry.1)? else {
                 return Err(SemanalyzerErr::UnexpExpr {
                     span: entry.1.span(),
@@ -590,7 +589,7 @@ impl<'a> Harmony<'a> {
                 span: data_as_first_arg.span(),
                 path: data_access_path.as_string(),
             });
-        };
+        }
 
         let return_type_binding =
             inferred_type_binding_from_data.strip_binding_paths_by_prefix(&type_access_path);
@@ -627,7 +626,7 @@ impl<'a> Harmony<'a> {
     ) -> Result<BindingPath, SemanalyzerErr> {
         let mut binding_path = BindingPath::new();
 
-        for ast_node in ast_nodes.iter() {
+        for ast_node in ast_nodes {
             let AstNode::Expr(expr) = ast_node else {
                 return Err(SemanalyzerErr::UnexpNode {
                     span: ast_node.span(),

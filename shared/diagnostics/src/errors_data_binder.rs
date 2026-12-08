@@ -6,6 +6,7 @@ pub enum DataBinderErr {
 }
 
 impl DataBinderErr {
+    #[must_use]
     pub fn code(&self) -> DiagnosticCodeType {
         match self {
             Self::UnresolvablePath { .. } => DiagnosticCode::DB501.code(),

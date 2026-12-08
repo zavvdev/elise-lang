@@ -172,7 +172,7 @@ fn should_parse_with_nested_single_generics() {
 
 #[test]
 fn should_parse_with_record_generic() {
-    let input = r##":Dict<{ "id" :Int, "name" :Str }>"##.as_bytes();
+    let input = r#":Dict<{ "id" :Int, "name" :Str }>"#.as_bytes();
     let result = Prelude::new(input).parse();
 
     let record = vec![
@@ -216,7 +216,7 @@ fn should_parse_with_record_generic() {
 
 #[test]
 fn should_parse_with_record_generic_compact() {
-    let input = r##":Dict<{"id":Int,"name":Str}>"##.as_bytes();
+    let input = r#":Dict<{"id":Int,"name":Str}>"#.as_bytes();
     let result = Prelude::new(input).parse();
 
     let record = vec![
@@ -260,7 +260,7 @@ fn should_parse_with_record_generic_compact() {
 
 #[test]
 fn should_reject_unclosed_record() {
-    let input = r##":Dict<{{ "a" :Int }>"##.as_bytes();
+    let input = r#":Dict<{{ "a" :Int }>"#.as_bytes();
     let result = Prelude::new(input).parse();
     let expected_result = Err(ParserErr::UnexpDictKey(ParserErrInfo { pos: 17 }));
     assert_eq!(result, expected_result);
@@ -268,7 +268,7 @@ fn should_reject_unclosed_record() {
 
 #[test]
 fn should_reject_unopened_record() {
-    let input = r##":Dict<{ "a" :Int }}>"##.as_bytes();
+    let input = r#":Dict<{ "a" :Int }}>"#.as_bytes();
     let result = Prelude::new(input).parse();
     let expected_result = Err(ParserErr::UnexpTok(ParserErrInfo { pos: 18 }));
     assert_eq!(result, expected_result);
@@ -284,7 +284,7 @@ fn should_reject_empty_record_generic() {
 
 #[test]
 fn should_reject_more_than_one_record_in_generic() {
-    let input = r##":List<{ "id" :Int } { "name" :Str }>"##.as_bytes();
+    let input = r#":List<{ "id" :Int } { "name" :Str }>"#.as_bytes();
     let result = Prelude::new(input).parse();
     let expected_result = Err(ParserErr::UnexpTok(ParserErrInfo { pos: 19 }));
     assert_eq!(result, expected_result);
@@ -292,7 +292,7 @@ fn should_reject_more_than_one_record_in_generic() {
 
 #[test]
 fn should_parse_with_nested_record_generics() {
-    let input = r##":Dict<{ "id" :Int, "address" :Dict<{ "street" :Str }> }>"##.as_bytes();
+    let input = r#":Dict<{ "id" :Int, "address" :Dict<{ "street" :Str }> }>"#.as_bytes();
     let result = Prelude::new(input).parse();
 
     let record_street = vec![(

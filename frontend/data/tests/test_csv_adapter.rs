@@ -17,7 +17,7 @@ fn should_translate_csv_into_source_code() {
 
 #[test]
 fn should_escape_special_chars() {
-    let row1 = vec![r##"hello "world""##, r##"\"hello\""##];
+    let row1 = vec![r#"hello "world""#, r#"\"hello\""#];
     let csv = test_utils::csv::build(&vec![&row1]);
     let parsed = CsvDataParser::new(csv.as_bytes()).parse().unwrap();
     let adapted = CsvDataAdapter::translate(&parsed);

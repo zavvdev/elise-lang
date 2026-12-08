@@ -1,10 +1,10 @@
 //! Data Binder
 //!
-//! This data structure allows us to transform AAst node
+//! This data structure allows us to transform `AAst` node
 //! that represents a data like { "id" 123, "name" "John" }
-//! into a flat data structure called DataBinding (see ir/bindings).
+//! into a flat data structure called `DataBinding` (see ir/bindings).
 //!
-//! Data AAst node itself is a nested data structure which needs to be
+//! Data `AAst` node itself is a nested data structure which needs to be
 //! flattened in order to simplify data validation and data accessing.
 
 use elise_ir_aast::aast_node_literal::{
@@ -25,6 +25,7 @@ pub struct DataBinder<'a> {
 }
 
 impl<'a> DataBinder<'a> {
+    #[must_use]
     pub fn new(aast_data_node: &'a AAstNodeLiteral) -> Self {
         Self {
             // Data node itself that needs to be flattened.

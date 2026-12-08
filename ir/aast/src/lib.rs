@@ -48,6 +48,7 @@ pub enum AAstNode {
     SlotData(AAstNodeSlot),
 }
 impl AAstNode {
+    #[must_use]
     pub fn name(&self) -> String {
         match self {
             Self::Call(_) => Name::EXPR__CALL.to_string(),

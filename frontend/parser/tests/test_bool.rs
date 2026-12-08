@@ -13,7 +13,7 @@ fn should_parse_true() {
             lexeme: "true".to_string(),
             span: Span { start: 0, end: 4 }
         }))])
-    )
+    );
 }
 
 #[test]
@@ -25,5 +25,5 @@ fn should_parse_false() {
             lexeme: "false".to_string(),
             span: Span { start: 0, end: 5 }
         }))])
-    )
+    );
 }

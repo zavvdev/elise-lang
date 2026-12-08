@@ -30,6 +30,7 @@ pub enum CsvDataParserErr {
 }
 
 impl CsvDataParserErr {
+    #[must_use]
     pub fn code(&self) -> DiagnosticCodeType {
         match self {
             Self::UneqLen { .. } => DiagnosticCode::CDP301.code(),

@@ -5,7 +5,11 @@ use crate::out::utils::{self, print_source_code_slice};
 use crate::out::utils::{get_source_code_slice, print_err_source_code_pos};
 
 pub fn print_err(parser_err: &ParserErr, source_code: Option<&[u8]>, filename: Option<&str>) {
-    use ParserErr::*;
+    use ParserErr::{
+        EmptyGeneric, EmptyRecord, InvalDictPair, InvalFnName, InvalGenericTypeAnnot, InvalNum,
+        InvalStr, MissingCallParens, UnexpDictKey, UnexpEoDict, UnexpEoFn, UnexpEoGeneric,
+        UnexpEoList, UnexpListItem, UnexpTok, UntermDelim, UntermStr,
+    };
 
     let (message, info) = match parser_err {
         UnexpTok(err_info) => ("Unexpected token", err_info),
@@ -30,7 +34,7 @@ pub fn print_err(parser_err: &ParserErr, source_code: Option<&[u8]>, filename: O
             err_info,
         ),
         InvalGenericTypeAnnot(err_info) => (
-            r##"Invalid generic type annotation. Generic can only contain either a type alias (:List<:Int>), or a record type literal (:Record<{ "id" :Int }>"##,
+            r#"Invalid generic type annotation. Generic can only contain either a type alias (:List<:Int>), or a record type literal (:Record<{ "id" :Int }>"#,
             err_info,
         ),
 
@@ -54,5 +58,5 @@ pub fn print_err(parser_err: &ParserErr, source_code: Option<&[u8]>, filename: O
             print_err_source_code_pos(code.pos, filename);
         }
         print_source_code_slice(&code.slice, code.pos.col);
-    };
+    }
 }

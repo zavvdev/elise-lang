@@ -6,6 +6,7 @@ impl FileExt {
     pub const CSV: &str = ".csv";
     pub const DATA: &[&str] = &[Self::CSV];
 
+    #[must_use]
     pub fn is_csv(path: &str) -> bool {
         path.to_lowercase().ends_with(Self::CSV)
     }

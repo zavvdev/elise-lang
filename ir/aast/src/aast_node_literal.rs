@@ -1,7 +1,7 @@
 //! Notes that represent literal static data such as:
 //! Int, Str, Dict and List.
 //!
-//! Nodes inside AAstNodeLiteral are intended to be static
+//! Nodes inside `AAstNodeLiteral` are intended to be static
 //! literals, not computed values.
 
 use elise_shared_proc_macros::EnumDelegate;

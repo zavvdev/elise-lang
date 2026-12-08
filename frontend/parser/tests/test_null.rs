@@ -13,5 +13,5 @@ fn should_parse() {
             lexeme: "null".to_string(),
             span: Span { start: 0, end: 4 }
         }))])
-    )
+    );
 }

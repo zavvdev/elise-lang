@@ -22,7 +22,7 @@ fn should_parse_empty() {
 #[test]
 fn should_parse_non_empty() {
     let ast = Prelude::new(
-        r##"{
+        r#"{
                     "a" 1,
                     "b" 2.3,
                     "c" false,
@@ -30,7 +30,7 @@ fn should_parse_non_empty() {
                     "e" [1],
                     "f" { "a2"  some-value }
                     "g" {"a" 2}
-                }"##
+                }"#
         .as_bytes(),
     )
     .parse();
@@ -183,7 +183,7 @@ fn should_parse_non_empty() {
 
 #[test]
 fn should_not_allow_invalid_pair() {
-    let code = r##"{ "a" 1, "b" }"##;
+    let code = r#"{ "a" 1, "b" }"#;
     assert_eq!(
         Prelude::new(code.as_bytes()).parse(),
         Err(ParserErr::InvalDictPair(ParserErrInfo { pos: 9 }))
@@ -194,10 +194,10 @@ fn should_not_allow_invalid_pair() {
 fn should_not_allow_invalid_key() {
     let inputs = vec![
         ("{ a 1 }", 3),
-        (r##"{ 1 "2" }"##, 3),
+        (r#"{ 1 "2" }"#, 3),
         ("{ null false }", 6),
         ("{ false true }", 7),
-        (r##"{ [] "`" }"##, 4),
+        (r#"{ [] "`" }"#, 4),
         ("{ {} a }", 4),
     ];
     for (input, pos) in inputs {
@@ -212,8 +212,8 @@ fn should_not_allow_invalid_key() {
 fn should_not_allow_non_closed() {
     #[allow(clippy::type_complexity)]
     let inputs: Vec<(&str, usize, fn(ParserErrInfo) -> ParserErr)> = vec![
-        (r##"{ "a" 1 }}"##, 9, ParserErr::UnexpTok),
-        (r##"{{ "1" "2" }"##, 12, ParserErr::UnexpDictKey),
+        (r#"{ "a" 1 }}"#, 9, ParserErr::UnexpTok),
+        (r#"{{ "1" "2" }"#, 12, ParserErr::UnexpDictKey),
     ];
     for (input, pos, err) in inputs {
         assert_eq!(

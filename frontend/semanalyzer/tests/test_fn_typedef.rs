@@ -262,7 +262,7 @@ fn should_fail_if_list_has_no_generic() {
 fn should_fail_if_list_has_invalid_generic() {
     let mut type_bindings_map = HashMap::new();
     let result = semanalyze(
-        r##".typedef(Age :List<{ "id" :Int }>)"##,
+        r#".typedef(Age :List<{ "id" :Int }>)"#,
         &mut type_bindings_map,
         TYPEDEF_MODE,
     );
@@ -285,7 +285,7 @@ fn should_fail_if_list_has_invalid_generic() {
 fn should_analyze_record_aliasing() {
     let mut type_bindings_map = HashMap::new();
     let aast = semanalyze(
-        r##".typedef (User :Record<{ "id" :Int }>)"##,
+        r#".typedef (User :Record<{ "id" :Int }>)"#,
         &mut type_bindings_map,
         TYPEDEF_MODE,
     )
@@ -400,7 +400,7 @@ fn should_fail_if_custom_aliasing_itself() {
 fn should_fail_if_custom_aliasing_itself_deep() {
     let mut type_bindings_map = HashMap::new();
     let result = semanalyze(
-        r##".typedef(Age :Record<{ "some" :Age }>)"##,
+        r#".typedef(Age :Record<{ "some" :Age }>)"#,
         &mut type_bindings_map,
         TYPEDEF_MODE,
     );
@@ -411,10 +411,10 @@ fn should_fail_if_custom_aliasing_itself_deep() {
 fn should_analyze_correctly_when_we_have_following_primitive_after_custom() {
     let mut type_bindings_map = HashMap::new();
     let aast = semanalyze(
-        r##"
+        r#"
         .typedef (Address :Record<{ "city" :Str }>)
         .typedef (Row :Record<{ "addr" :Address, "id" :Int }>)
-        "##,
+        "#,
         &mut type_bindings_map,
         TYPEDEF_MODE,
     )

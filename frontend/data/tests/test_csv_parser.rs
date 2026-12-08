@@ -126,19 +126,19 @@ fn should_parse_string() {
                 },
                 CsvDataCol {
                     name: test_utils::csv::build_header(1),
-                    value: "".to_string(),
+                    value: String::new(),
                     dtype: CsvDataParserDataType::Str,
                     pos: TablePos { row: 0, col: 1 },
                 },
                 CsvDataCol {
                     name: test_utils::csv::build_header(2),
-                    value: "".to_string(),
+                    value: String::new(),
                     dtype: CsvDataParserDataType::Str,
                     pos: TablePos { row: 0, col: 2 },
                 },
                 CsvDataCol {
                     name: test_utils::csv::build_header(3),
-                    value: "".to_string(),
+                    value: String::new(),
                     dtype: CsvDataParserDataType::Str,
                     pos: TablePos { row: 0, col: 3 },
                 }

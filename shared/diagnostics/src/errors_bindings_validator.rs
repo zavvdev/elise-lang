@@ -15,6 +15,7 @@ pub enum BindingsValidatorErr {
 }
 
 impl BindingsValidatorErr {
+    #[must_use]
     pub fn code(&self) -> DiagnosticCodeType {
         match self {
             Self::TypeMismatch { .. } => DiagnosticCode::BV401.code(),

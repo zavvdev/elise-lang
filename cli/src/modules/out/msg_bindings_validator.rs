@@ -3,7 +3,7 @@ use elise::BindingsValidatorErr;
 use crate::out::{config::ErrCategory, utils};
 
 pub fn print_err(err: &BindingsValidatorErr) {
-    use BindingsValidatorErr::*;
+    use BindingsValidatorErr::{MissingTypeDeclaration, TypeMismatch};
 
     let (category, message) = match err {
         TypeMismatch {
@@ -12,10 +12,7 @@ pub fn print_err(err: &BindingsValidatorErr) {
             found,
         } => (
             ErrCategory::TYPE,
-            &format!(
-                "Expected to have {} type, got {} on {}",
-                expected, found, data_path_info,
-            ),
+            &format!("Expected to have {expected} type, got {found} on {data_path_info}"),
         ),
 
         MissingTypeDeclaration {
@@ -24,8 +21,7 @@ pub fn print_err(err: &BindingsValidatorErr) {
         } => (
             ErrCategory::VALIDATION,
             &format!(
-                "Missing type declaration for data defined on {} that has type {}",
-                data_path_info, data_type_info,
+                "Missing type declaration for data defined on {data_path_info} that has type {data_type_info}",
             ),
         ),
     };

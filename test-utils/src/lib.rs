@@ -18,10 +18,11 @@ pub mod test_utils {
     //
     // ==================================================================
 
+    #[must_use]
     pub fn parse(source_code: &str) -> Vec<AstNode> {
         match Prelude::new(source_code.as_bytes()).parse() {
             Ok(ast) => ast,
-            Err(err) => panic!("Prelude returned an error: {:#?}", err),
+            Err(err) => panic!("Prelude returned an error: {err:#?}"),
         }
     }
 
@@ -44,7 +45,7 @@ pub mod test_utils {
     ) -> Result<Vec<AAstNode>, SemanalyzerErr> {
         match Prelude::new(source_code.as_bytes()).parse() {
             Ok(ast) => Harmony::new(&ast, global_type_bindings, typedef_mode).annotate(),
-            Err(err) => panic!("Prelude returned an error: {:#?}", err),
+            Err(err) => panic!("Prelude returned an error: {err:#?}"),
         }
     }
 
@@ -61,9 +62,10 @@ pub mod test_utils {
     // ==================================================================
 
     /// Creates a test bindings map with three values:
-    /// SingleType, RecordType and ListType. We can reference
+    /// `SingleType`, `RecordType` and `ListType`. We can reference
     /// these aliases in tests and pass the result into
-    /// Harmony or TypeBinder globals.
+    /// Harmony or `TypeBinder` globals.
+    #[must_use]
     pub fn type_bindings_map() -> AliasedTypeBindings {
         let mut map: AliasedTypeBindings = HashMap::new();
 
@@ -174,8 +176,9 @@ pub mod test_utils {
     // ==================================================================
 
     pub mod csv {
+        #[must_use]
         pub fn build_header(index: usize) -> String {
-            format!("n{}", index)
+            format!("n{index}")
         }
 
         pub fn build(rows: &Vec<&Vec<&str>>) -> String {
@@ -200,6 +203,7 @@ pub mod test_utils {
     //
     // ==================================================================
 
+    #[must_use]
     pub fn span() -> Span {
         Span { start: 0, end: 0 }
     }

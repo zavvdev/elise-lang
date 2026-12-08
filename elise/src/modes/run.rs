@@ -67,7 +67,7 @@ pub fn run<'a>(
                 code: None,
             })?;
 
-            println!("parsed csv: {:#?}", parsed);
+            println!("parsed csv: {parsed:#?}");
 
             let csv_source_code = CsvDataAdapter::translate(&parsed);
 
@@ -80,7 +80,7 @@ pub fn run<'a>(
                     code: None,
                 })?;
 
-            println!("csv ast: {:#?}", csv_ast);
+            println!("csv ast: {csv_ast:#?}");
 
             let mut csv_type_bindings = HashMap::new();
             let csv_aast = Harmony::new(&csv_ast, &mut csv_type_bindings, false)

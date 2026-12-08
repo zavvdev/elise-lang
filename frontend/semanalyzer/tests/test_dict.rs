@@ -22,7 +22,7 @@ mod common;
 fn should_fail_for_unsupported_items() {
     let mut type_bindings_map = HashMap::new();
     let result = semanalyze(
-        r##"{ "a" .typedef(Some :Int) }"##,
+        r#"{ "a" .typedef(Some :Int) }"#,
         &mut type_bindings_map,
         false,
     );
@@ -51,11 +51,7 @@ fn should_fail_for_unsupported_items() {
 #[test]
 fn should_analyze_dict() {
     let mut type_bindings_map = HashMap::new();
-    let result = semanalyze(
-        r##"{ "a" 42, "b" "hello" }"##,
-        &mut type_bindings_map,
-        false,
-    );
+    let result = semanalyze(r#"{ "a" 42, "b" "hello" }"#, &mut type_bindings_map, false);
 
     let expected = AAstNode::Literal(AAstNodeLiteral::Dict(AAstNodeLiteralDict {
         span: Span { start: 0, end: 23 },
@@ -90,7 +86,7 @@ fn should_analyze_dict() {
 fn should_analyze_nested_dict() {
     let mut type_bindings_map = HashMap::new();
     let result = semanalyze(
-        r##"{ "a" 42, "b" { "c" "hello" } }"##,
+        r#"{ "a" 42, "b" { "c" "hello" } }"#,
         &mut type_bindings_map,
         false,
     );

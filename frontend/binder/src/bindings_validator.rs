@@ -45,7 +45,7 @@ pub fn validate_bindings(
     data_binding: &DataBinding,
     type_binding: &TypeBinding,
 ) -> Result<(), BindingsValidatorErr> {
-    for (data_binding_path, data_descriptor) in data_binding.map.iter() {
+    for (data_binding_path, data_descriptor) in &data_binding.map {
         // Replace Index segments with AbstractIndex segments, if any,
         // so type information can be looked up in type_binding.
         let abstract_path = data_binding_path.indexes_into_abstract();

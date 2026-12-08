@@ -6,7 +6,12 @@ use crate::out::{
 };
 
 pub fn print_err(sema_err: &SemanalyzerErr, source_code: Option<&[u8]>, filename: Option<&str>) {
-    use SemanalyzerErr::*;
+    use SemanalyzerErr::{
+        ArityMismatch, CannotInferType, InconsistentListItems, InvalGeneric, InvalListIndex,
+        MissingGeneric, MissingTypeDefinition, NumberOverflow, TypedefContextViolation,
+        UnableToCoalesceType, UndefinedDataAccess, UnexpExpr, UnexpNode, UnexpType, UnknFnCall,
+        UnknSlot, UnknType, UnresolvableTypePath,
+    };
 
     let (category, message, span): (&str, &str, &Span) = match sema_err {
         ArityMismatch {
@@ -27,19 +32,19 @@ pub fn print_err(sema_err: &SemanalyzerErr, source_code: Option<&[u8]>, filename
 
         UnknFnCall { span, name } => (
             ErrCategory::REFERENCE,
-            &format!(r##"Cannot find function named "{}""##, name),
+            &format!(r#"Cannot find function named "{name}""#),
             span,
         ),
 
         UnknSlot { span, name } => (
             ErrCategory::REFERENCE,
-            &format!(r##"Cannot find slot named "{}""##, name),
+            &format!(r#"Cannot find slot named "{name}""#),
             span,
         ),
 
         UnknType { span, name } => (
             ErrCategory::REFERENCE,
-            &format!(r##"Cannot find type definition named "{}""##, name),
+            &format!(r#"Cannot find type definition named "{name}""#),
             span,
         ),
 
@@ -48,14 +53,10 @@ pub fn print_err(sema_err: &SemanalyzerErr, source_code: Option<&[u8]>, filename
             expected,
             found,
         } => match expected.as_slice() {
-            [] => (
-                ErrCategory::SEMANTIC,
-                &format!("Unexpected {}", found),
-                span,
-            ),
+            [] => (ErrCategory::SEMANTIC, &format!("Unexpected {found}"), span),
             [only] => (
                 ErrCategory::SEMANTIC,
-                &format!("Unexpected node. Expected {}, found {}", only, found),
+                &format!("Unexpected node. Expected {only}, found {found}"),
                 span,
             ),
             _ => (
@@ -74,14 +75,10 @@ pub fn print_err(sema_err: &SemanalyzerErr, source_code: Option<&[u8]>, filename
             found,
             expected,
         } => match expected.as_slice() {
-            [] => (
-                ErrCategory::SEMANTIC,
-                &format!("Unexpected {}", found),
-                span,
-            ),
+            [] => (ErrCategory::SEMANTIC, &format!("Unexpected {found}"), span),
             [only] => (
                 ErrCategory::SEMANTIC,
-                &format!("Unexpected expression. Expected {}, found {}", only, found),
+                &format!("Unexpected expression. Expected {only}, found {found}"),
                 span,
             ),
             _ => (
@@ -100,14 +97,10 @@ pub fn print_err(sema_err: &SemanalyzerErr, source_code: Option<&[u8]>, filename
             expected,
             found,
         } => match expected.as_slice() {
-            [] => (
-                ErrCategory::TYPE,
-                &format!("Unexpected type {}", found),
-                span,
-            ),
+            [] => (ErrCategory::TYPE, &format!("Unexpected type {found}"), span),
             [only] => (
                 ErrCategory::TYPE,
-                &format!("Unexpected type. Expected {}, found {}", only, found),
+                &format!("Unexpected type. Expected {only}, found {found}"),
                 span,
             ),
             _ => (
@@ -123,39 +116,36 @@ pub fn print_err(sema_err: &SemanalyzerErr, source_code: Option<&[u8]>, filename
 
         MissingGeneric { span, type_annot } => (
             ErrCategory::TYPE,
-            &format!("Missing generic for {} type", type_annot),
+            &format!("Missing generic for {type_annot} type"),
             span,
         ),
 
         MissingTypeDefinition { span, for_name } => (
             ErrCategory::TYPE,
-            &format!("Missing type definition for {}", for_name),
+            &format!("Missing type definition for {for_name}"),
             span,
         ),
 
         InvalGeneric { span, type_annot } => (
             ErrCategory::TYPE,
-            &format!("Invalid generic for {}", type_annot),
+            &format!("Invalid generic for {type_annot}"),
             span,
         ),
         InvalListIndex { span, found } => (
             ErrCategory::SEMANTIC,
-            &format!(
-                "Invalid list index. Expected unsigned integer, found {}",
-                found,
-            ),
+            &format!("Invalid list index. Expected unsigned integer, found {found}"),
             span,
         ),
 
         UnresolvableTypePath { path, span } => (
             ErrCategory::REFERENCE,
-            &format!("Unable to resolve type definition following {}", path),
+            &format!("Unable to resolve type definition following {path}"),
             span,
         ),
 
         UnableToCoalesceType { name, span } => (
             ErrCategory::TYPE,
-            &format!("Unable to coalesce {} type", name),
+            &format!("Unable to coalesce {name} type"),
             span,
         ),
 
@@ -173,13 +163,13 @@ pub fn print_err(sema_err: &SemanalyzerErr, source_code: Option<&[u8]>, filename
 
         CannotInferType { span, name } => (
             ErrCategory::TYPE,
-            &format!("Unable to infer type from {}", name),
+            &format!("Unable to infer type from {name}"),
             span,
         ),
 
         UndefinedDataAccess { span, path } => (
             ErrCategory::REFERENCE,
-            &format!("Nothing exists by following this data access path {}", path),
+            &format!("Nothing exists by following this data access path {path}"),
             span,
         ),
 

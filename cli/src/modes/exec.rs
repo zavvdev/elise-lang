@@ -30,7 +30,6 @@ pub fn cli_exec(conf: &ModeExecConf) {
 
             out::msg_modes::print_run_result(&exec_res.output, exec_res.ms);
         }
-        (Err(err), _) => handle_fs_err(&err),
-        (_, Err(err)) => handle_fs_err(&err),
-    };
+        (_, Err(err)) | (Err(err), _) => handle_fs_err(&err),
+    }
 }

@@ -82,6 +82,7 @@ pub enum DiagnosticCode {
 }
 
 impl DiagnosticCode {
+    #[must_use]
     pub const fn code(self) -> DiagnosticCodeType {
         self as u16
     }

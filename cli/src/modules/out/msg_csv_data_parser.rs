@@ -3,7 +3,7 @@ use elise::CsvDataParserErr;
 use crate::out::{config::ErrCategory, utils};
 
 pub fn print_err(csv_parser_err: &CsvDataParserErr) {
-    use CsvDataParserErr::*;
+    use CsvDataParserErr::{InvalidUtf8, Io, MissingHeader, UneqLen, Unknown};
 
     let (category, message): (&str, &str) = match csv_parser_err {
         UneqLen {
@@ -24,10 +24,7 @@ pub fn print_err(csv_parser_err: &CsvDataParserErr) {
             } else {
                 (
                     ErrCategory::DATA_FORMAT,
-                    &format!(
-                        "Unequal length. Expected {}, got {}.",
-                        expected_len, actual_len
-                    ),
+                    &format!("Unequal length. Expected {expected_len}, got {actual_len}."),
                 )
             }
         }
@@ -40,17 +37,17 @@ pub fn print_err(csv_parser_err: &CsvDataParserErr) {
             } else {
                 (
                     ErrCategory::DATA_FORMAT,
-                    &format!("Invalid utf-8.\nDetails: {}.", detail),
+                    &format!("Invalid utf-8.\nDetails: {detail}."),
                 )
             }
         }
         Io { kind, detail } => (
             ErrCategory::FS,
-            &format!("Unable to read.\n{}, {}.", kind, detail),
+            &format!("Unable to read.\n{kind}, {detail}."),
         ),
         MissingHeader { col } => (
             ErrCategory::DATA_FORMAT,
-            &format!("Missing header at col: {}", col),
+            &format!("Missing header at col: {col}"),
         ),
         Unknown => (ErrCategory::DATA_FORMAT, "Unknown error"),
     };

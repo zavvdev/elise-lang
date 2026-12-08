@@ -15,12 +15,12 @@ pub type DataBindingMap = HashMap<BindingPath, DataBindingDesc>;
 /// { "id" 123, "name" "John" }
 ///
 /// Instead of representing it as dict with nested nodes, like we do
-/// for Ast and AAst nodes, we flatten it into a HashMap where each key
-/// is a path to the data descriptor (see DataBindingMap type above).
+/// for Ast and `AAst` nodes, we flatten it into a `HashMap` where each key
+/// is a path to the data descriptor (see `DataBindingMap` type above).
 ///
 /// So in this case our dict will look like this:
 ///
-/// HashMap {
+/// `HashMap` {
 ///     [Root] => Record
 ///     [Root, Field("id")] => 123
 ///     [Root, Field("name")] => "John"
@@ -28,7 +28,7 @@ pub type DataBindingMap = HashMap<BindingPath, DataBindingDesc>;
 ///
 /// This gives us a better way of type validation, and data access because
 /// we don't need to recurse into the nested nodes. For example, anyone who
-/// has a BindingPath, can try to get a data by accessing it from this HashMap.
+/// has a `BindingPath`, can try to get a data by accessing it from this `HashMap`.
 #[derive(Debug, PartialEq, Clone)]
 pub struct DataBinding {
     pub map: DataBindingMap,
@@ -41,6 +41,7 @@ impl Default for DataBinding {
 }
 
 impl DataBinding {
+    #[must_use]
     pub fn new() -> Self {
         Self {
             map: HashMap::new(),
@@ -75,6 +76,7 @@ pub enum DataBindingDesc {
     // something in between in order to avoid circular deps.
 }
 impl DataBindingDesc {
+    #[must_use]
     pub fn name(&self) -> String {
         match self {
             Self::Int(_) => Name::TYPE_ANNOT__INT.to_string(),

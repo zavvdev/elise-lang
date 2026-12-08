@@ -31,6 +31,7 @@ pub enum ParserErr {
 }
 
 impl ParserErr {
+    #[must_use]
     pub fn code(&self) -> DiagnosticCodeType {
         match self {
             Self::UnexpTok(_) => DiagnosticCode::P101.code(),

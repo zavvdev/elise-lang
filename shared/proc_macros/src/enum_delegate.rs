@@ -73,7 +73,7 @@ pub(crate) fn derive(input: TokenStream) -> TokenStream {
 
     // This does the real work and returns syn::Result<TokenStream2>. On success we get the
     // generated impl block. On error, we turn it into a TokenStream of compiler error.
-    let expanded = match expand(input) {
+    let expanded = match expand(&input) {
         Ok(tokens) => tokens,
         Err(err) => err.into_compile_error(),
     };
@@ -82,7 +82,7 @@ pub(crate) fn derive(input: TokenStream) -> TokenStream {
     TokenStream::from(expanded)
 }
 
-fn expand(input: DeriveInput) -> syn::Result<TokenStream2> {
+fn expand(input: &DeriveInput) -> syn::Result<TokenStream2> {
     // `input` is a set of tokens that represent an enum that we used
     // our derive macro on. Ex:
     //
@@ -113,14 +113,11 @@ fn expand(input: DeriveInput) -> syn::Result<TokenStream2> {
     // }
     //
     // So here we need to match that it's an enum.
-    let data = match &input.data {
-        Data::Enum(data) => data,
-        _ => {
-            return Err(syn::Error::new_spanned(
-                name,
-                "EnumDelegate can only be derived for enums",
-            ));
-        }
+    let Data::Enum(data) = &input.data else {
+        return Err(syn::Error::new_spanned(
+            name,
+            "EnumDelegate can only be derived for enums",
+        ));
     };
 
     // Collect methods from every #[enum_delegate(...)] attribute.

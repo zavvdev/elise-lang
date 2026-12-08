@@ -46,7 +46,7 @@ fn should_parse() {
             ast,
             Ok(vec![AstNode::Expr(AstNodeExpr::Str(AstNodeExprPrim {
                 lexeme: string
-                    .split("\"")
+                    .split('"')
                     .collect::<Vec<&str>>()
                     .get(1)
                     .unwrap()

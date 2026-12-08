@@ -43,10 +43,10 @@ impl CsvDataAdapter {
     fn translate_value(dtype: &CsvDataParserDataType, value: &str, source_code: &mut SourceCode) {
         match dtype {
             CsvDataParserDataType::Int | CsvDataParserDataType::Float => {
-                Self::translate_as_is_value(value, source_code)
+                Self::translate_as_is_value(value, source_code);
             }
             CsvDataParserDataType::Bool | CsvDataParserDataType::Null => {
-                Self::translate_as_is_value(&value.to_lowercase(), source_code)
+                Self::translate_as_is_value(&value.to_lowercase(), source_code);
             }
             CsvDataParserDataType::Str => Self::translate_str_value(value, source_code),
         }

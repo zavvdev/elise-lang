@@ -19,12 +19,13 @@ pub enum BindingPathSegment {
     Field(String),
 }
 impl BindingPathSegment {
+    #[must_use]
     pub fn as_string(&self) -> String {
         match self {
             BindingPathSegment::Root => "Root".to_string(),
             BindingPathSegment::AbstractIndex => "AbstractIndex".to_string(),
-            BindingPathSegment::Field(name) => format!("Field(\"{}\")", name),
-            BindingPathSegment::Index(idx) => format!("Index(\"{}\")", idx),
+            BindingPathSegment::Field(name) => format!("Field(\"{name}\")"),
+            BindingPathSegment::Index(idx) => format!("Index(\"{idx}\")"),
         }
     }
 }
@@ -69,6 +70,7 @@ impl Default for BindingPath {
 
 impl BindingPath {
     // Root must always be the first segment.
+    #[must_use]
     pub fn new() -> Self {
         Self(vec![BindingPathSegment::Root])
     }
@@ -80,7 +82,8 @@ impl BindingPath {
         Self(new)
     }
 
-    /// Allows to create a new BindingPath with initial segments.
+    /// Allows to create a new `BindingPath` with initial segments.
+    #[must_use]
     pub fn with_segments(segments: Vec<BindingPathSegment>) -> Self {
         let Some(len) = segments.len().checked_add(1) else {
             let mut new = Self::new();
@@ -118,6 +121,7 @@ impl BindingPath {
 
     /// Path is considered valid if it's not empty,
     /// and has only one Root segment at the beginning.
+    #[must_use]
     pub fn is_valid(binding_path: &Self) -> bool {
         let root_indexes: Vec<_> = binding_path
             .iter()
@@ -129,14 +133,14 @@ impl BindingPath {
         matches!(root_indexes.as_slice(), [0])
     }
 
-    /// Merges two paths into a new one. All segments from prepend_path go
-    /// to the very beginning, and the rest of the to_path except the Root
+    /// Merges two paths into a new one. All segments from `prepend_path` go
+    /// to the very beginning, and the rest of the `to_path` except the Root
     /// segment goes after.
     ///
     /// Ex:
-    /// prepend_path: [Root, AbstractIndex]
-    /// to_path: [Root, Field("id")]
-    /// result: [Root, AbstractIndex, Field("id")]
+    /// `prepend_path`: [Root, `AbstractIndex`]
+    /// `to_path`: [Root, Field("id")]
+    /// result: [Root, `AbstractIndex`, Field("id")]
     ///
     /// We use it for building a new binding paths when we need to merge
     /// type definitions like:
@@ -144,6 +148,7 @@ impl BindingPath {
     /// .typedef (Data :List<User>)
     /// So in this case Data type must include User type binding
     /// as well.
+    #[must_use]
     pub fn prepend(prepend_path: &Self, to_path: &Self) -> Option<Self> {
         if !Self::is_valid(to_path) || !Self::is_valid(prepend_path) {
             return None;
@@ -171,8 +176,8 @@ impl BindingPath {
     /// Removes `prefix_path` from itself.
     ///
     /// Ex:
-    /// self: [Root, AbstractIndex, Field("id")]
-    /// prefix: [Root, AbstractIndex]
+    /// self: [Root, `AbstractIndex`, Field("id")]
+    /// prefix: [Root, `AbstractIndex`]
     /// result: [Root, Field("id")]
     ///
     /// We use it for narrowing down binding paths
@@ -182,7 +187,8 @@ impl BindingPath {
     /// Ex:
     /// .get(@data, 0)
     /// After this data access, we return a new binding
-    /// that have its root shifted to AbstractIndex.
+    /// that have its root shifted to `AbstractIndex`.
+    #[must_use]
     pub fn strip(&self, prefix_path: &Self) -> Option<Self> {
         if !Self::is_valid(prefix_path) {
             return None;
@@ -193,11 +199,12 @@ impl BindingPath {
         None
     }
 
-    /// Searches for all BindingPathSegment::Index(n) variants
-    /// and replaces them with BindingPathSegment::AbstractIndex.
+    /// Searches for all `BindingPathSegment::Index(n)` variants
+    /// and replaces them with `BindingPathSegment::AbstractIndex`.
     /// We use it for validating data against schema.
     /// Returns None if the path doesn't have any Index variants
     /// so there is nothing to replace.
+    #[must_use]
     pub fn indexes_into_abstract(&self) -> Option<Self> {
         // Get all positions of Index variants.
         let indices: Vec<usize> = self
@@ -228,12 +235,13 @@ impl BindingPath {
         Some(Self(next_path))
     }
 
+    #[must_use]
     pub fn as_string(&self) -> String {
         format!(
             "[{}]",
             self.0
                 .iter()
-                .map(|seg| seg.as_string())
+                .map(BindingPathSegment::as_string)
                 .collect::<Vec<_>>()
                 .join(", ")
         )

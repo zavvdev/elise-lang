@@ -6,12 +6,12 @@ use crate::out::{
 };
 
 pub fn print_err(err: &DataBinderErr) {
-    use DataBinderErr::*;
+    use DataBinderErr::UnresolvablePath;
 
     let (category, message) = match err {
         UnresolvablePath { path } => (
             ErrCategory::REFERENCE,
-            &format!("Unresolvable path: {}", path),
+            &format!("Unresolvable path: {path}"),
         ),
     };
 

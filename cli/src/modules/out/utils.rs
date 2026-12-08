@@ -9,6 +9,7 @@ pub struct SourceCodeSlice {
 }
 
 /// Slices the source code in order to preview an error at `byte_pos`.
+#[must_use]
 pub fn get_source_code_slice(source_code: &[u8], byte_pos: usize) -> Option<SourceCodeSlice> {
     // The idea is to show a source code slice for the user with the
     // exact position that caused error. You can see an example below:
@@ -89,7 +90,7 @@ pub fn print_err_source_code_pos(table_pos: TablePos, file_name: &str) {
 
 pub fn print_source_code_slice(source_code_slice: &str, col: usize) {
     if !source_code_slice.is_empty() {
-        eprintln!("{}", source_code_slice);
+        eprintln!("{source_code_slice}");
         let arrow = "-".repeat(col) + "^";
         eprintln!("{}\n", arrow.red());
     }
@@ -102,18 +103,18 @@ pub fn panic_hook(info: &std::panic::PanicHookInfo) {
 }
 
 pub fn print_bytecode(bytecode: &str) {
-    println!("--- Bytecode start ---\n{}\n--- Bytecode end ---", bytecode);
+    println!("--- Bytecode start ---\n{bytecode}\n--- Bytecode end ---");
 }
 
 pub fn print_err(category: &str, diag_code: Option<DiagnosticCodeType>, message: &str) {
-    let mut err_msg = format!("{}: {}", category, message);
+    let mut err_msg = format!("{category}: {message}");
     if let Some(code) = diag_code {
         // ex: Syntax Error E101: Something went wrong
-        err_msg = format!("{} E{}: {}", category, code, message);
+        err_msg = format!("{category} E{code}: {message}");
     }
     eprintln!("{}", err_msg.red());
 }
 
 pub fn print_saved_to(path: &str) {
-    println!("Saved to: {}", path);
+    println!("Saved to: {path}");
 }

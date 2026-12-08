@@ -57,7 +57,7 @@ pub fn cli_run(conf: &ModeRunConf) {
 
             if let Some(path) = conf.output_path.as_ref() {
                 match fsys::write_file(path, &run_res.output) {
-                    Ok(_) => out::utils::print_saved_to(path),
+                    Ok(()) => out::utils::print_saved_to(path),
                     Err(err) => handle_fs_err(&err),
                 }
             }

@@ -1,10 +1,10 @@
 //! Type Binder
 //!
-//! This data structure allows us to transform AAst node
+//! This data structure allows us to transform `AAst` node
 //! that represents a type annotation like :List<:User>
-//! into a flat data structure called TypeBinding (see ir/bindings).
+//! into a flat data structure called `TypeBinding` (see ir/bindings).
 //!
-//! Type annotation AAst node itself is a nested data structure
+//! Type annotation `AAst` node itself is a nested data structure
 //! which needs to be flattened in order to simplify type validation
 //! and type accessing.
 
@@ -28,6 +28,7 @@ pub struct TypeBinder<'a> {
 }
 
 impl<'a> TypeBinder<'a> {
+    #[must_use]
     pub fn new(aast_type_annot: &'a AAstNodeTypeAnnot, globals: &'a AliasedTypeBindings) -> Self {
         Self {
             // Type annotation itself that needs to be flattened.
@@ -222,7 +223,7 @@ impl<'a> TypeBinder<'a> {
             });
         };
 
-        for (global_binding_path, global_binding) in global_bindings.map.iter() {
+        for (global_binding_path, global_binding) in &global_bindings.map {
             let Some(next_path) = BindingPath::prepend(&self.current_path, global_binding_path)
             else {
                 return Err(TypeBinderErr::UnableToCoalesce {

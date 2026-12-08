@@ -31,6 +31,7 @@ pub struct CsvDataParser<'a> {
 }
 
 impl<'a> CsvDataParser<'a> {
+    #[must_use]
     pub fn new(data: &'a [u8]) -> Self {
         Self { data }
     }
@@ -47,7 +48,7 @@ impl<'a> CsvDataParser<'a> {
                 actual_len: *len,
             },
             csv::ErrorKind::Utf8 { pos, err } => CsvDataParserErr::InvalidUtf8 {
-                line: pos.as_ref().map(|p| p.line()),
+                line: pos.as_ref().map(csv::Position::line),
                 detail: err.to_string(),
             },
             csv::ErrorKind::Io(io_err) => CsvDataParserErr::Io {

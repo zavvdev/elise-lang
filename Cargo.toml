@@ -42,5 +42,6 @@ getset = "=0.1.7"
 unsafe_code = "forbid"
 
 [workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
 unwrap_used = "warn"
 expect_used = "warn"

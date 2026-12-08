@@ -59,7 +59,7 @@ impl Conf {
         if let Some(some_value) = value {
             some_value.to_string()
         } else {
-            "".to_string()
+            String::new()
         }
     }
 
@@ -75,7 +75,7 @@ impl Conf {
     /// Takes a reference to the list of original argument strings
     /// and returns a hash-map of parsed data. Lifetimes tied to the
     /// original owned array of arguments that was created when
-    /// Conf::new was called, so we don't re-allocate but keeping
+    /// `Conf::new` was called, so we don't re-allocate but keeping
     /// original arguments alive until we construct Conf struct from them.
     /// This function should not perform any validation. It just
     /// extracts values from the input.
@@ -97,11 +97,11 @@ impl Conf {
         res
     }
 
-    /// Takes a reference to the hash-map created by parse_args
+    /// Takes a reference to the hash-map created by `parse_args`
     /// and returns a new hash-map. Both hash-maps are tied to the
     /// lifetime of the original vector of strings that is owned by
-    /// the Conf::new caller.
-    /// This must build the final HashMap of arguments that must
+    /// the `Conf::new` caller.
+    /// This must build the final `HashMap` of arguments that must
     /// contain all possible arguments as key-value pairs with valid values.
     ///
     /// If any argument is required but not provided, this function must return an error.

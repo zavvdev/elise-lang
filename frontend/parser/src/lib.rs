@@ -42,6 +42,7 @@ pub struct Prelude<'a> {
 
 // Top-Down, Leftmost, Non-backtracking, Recursive
 impl<'a> Prelude<'a> {
+    #[must_use]
     pub fn new(source_code: &'a [u8]) -> Self {
         Self {
             source_code,
@@ -78,7 +79,7 @@ impl<'a> Prelude<'a> {
     }
 
     /// This function was decomposed from parse function in order
-    /// to be able to handle AstNode differently in some cases.
+    /// to be able to handle `AstNode` differently in some cases.
     fn get_node_from_char(&mut self, c: &u8) -> Result<Option<AstNode>, ParserErr> {
         if Self::is_separator(c) {
             self.advance();
@@ -166,7 +167,7 @@ impl<'a> Prelude<'a> {
         let tok_start = self.tok_pos;
 
         while let Some(c) = self.peek() {
-            use DfaNumState::*;
+            use DfaNumState::{Dot, Expon, Frac, Int, Scient, ScientMinus, Sign, Start, Zero};
 
             state = match (&state, c) {
                 (Start, CharCode::MINUS) => {
@@ -264,7 +265,7 @@ impl<'a> Prelude<'a> {
 
     fn string__from_utf8(&self, s: &'a [u8]) -> Result<String, ParserErr> {
         from_utf8(s)
-            .map(|s| s.to_string())
+            .map(std::string::ToString::to_string)
             .map_err(|_| self.fail(ParserErr::InvalStr, None))
     }
 
@@ -366,9 +367,8 @@ impl<'a> Prelude<'a> {
         while let Some(c) = self.peek() {
             if Self::identifier__is_end(&c) {
                 break;
-            } else {
-                self.advance();
             }
+            self.advance();
         }
 
         let primitive = AstNodeExprPrim {
@@ -495,7 +495,7 @@ impl<'a> Prelude<'a> {
         while let Some(c) = self.peek() {
             let is_end = self
                 .dict__check_end(&c)
-                .map_err(|_| self.fail(ParserErr::UnexpEoDict, None))?;
+                .map_err(|()| self.fail(ParserErr::UnexpEoDict, None))?;
 
             if is_end {
                 // If we ended up in the end of the dict but we still
@@ -589,9 +589,8 @@ impl<'a> Prelude<'a> {
                 });
                 found_left_paren = true;
                 break;
-            } else {
-                self.advance();
             }
+            self.advance();
         }
 
         let call_name = self.string__from_utf8(&self.source_code[call_name_start..self.tok_pos])?;
@@ -666,16 +665,15 @@ impl<'a> Prelude<'a> {
         while let Some(c) = self.peek() {
             if Self::slot__is_end(&c) {
                 break;
-            } else {
-                self.advance();
             }
+            self.advance();
         }
 
         let lexeme = self.string__from_utf8(&self.source_code[slot_name_start..self.tok_pos])?;
 
         if Self::identifier__is_valid(&lexeme) {
             Ok(Some(AstNode::Expr(AstNodeExpr::Slot(AstNodeExprPrim {
-                lexeme: lexeme.to_string(),
+                lexeme: lexeme.clone(),
                 span: Span {
                     start,
                     end: self.tok_pos,
@@ -716,9 +714,8 @@ impl<'a> Prelude<'a> {
             let last_entry = self.depth_stack.pop();
             if last_entry.is_none_or(|e| e.ch != CharCode::LESS) {
                 return Err(());
-            } else {
-                return Ok(true);
             }
+            return Ok(true);
         }
         Ok(false)
     }
@@ -735,7 +732,7 @@ impl<'a> Prelude<'a> {
         while let Some(c) = self.peek() {
             let is_end = self
                 .dict__check_end(&c)
-                .map_err(|_| self.fail(ParserErr::UnexpEoDict, None))?;
+                .map_err(|()| self.fail(ParserErr::UnexpEoDict, None))?;
 
             if is_end {
                 // If we ended up in the end of the record but we still
