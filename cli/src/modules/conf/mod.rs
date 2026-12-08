@@ -52,7 +52,7 @@ impl Conf {
     // in order to construct Conf structs.
 
     fn arg_bool(value: Option<&&str>) -> bool {
-        value.is_some() && *value.unwrap() == ArgValue::BOOL_TRUE
+        value.is_some_and(|v| *v == ArgValue::BOOL_TRUE)
     }
 
     fn arg_str(value: Option<&&str>) -> String {
@@ -129,8 +129,7 @@ impl Conf {
         for arg in args {
             let mut user_arg: Option<&str> = None;
 
-            if user_args.contains_key(arg.name) {
-                let value = user_args.get(arg.name).unwrap();
+            if let Some(value) = user_args.get(arg.name) {
                 user_arg = Some(value);
             }
 

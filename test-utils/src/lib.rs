@@ -19,7 +19,10 @@ pub mod test_utils {
     // ==================================================================
 
     pub fn parse(source_code: &str) -> Vec<AstNode> {
-        Prelude::new(source_code.as_bytes()).parse().unwrap()
+        match Prelude::new(source_code.as_bytes()).parse() {
+            Ok(ast) => ast,
+            Err(err) => panic!("Prelude returned an error: {:#?}", err),
+        }
     }
 
     // ==================================================================
@@ -39,8 +42,10 @@ pub mod test_utils {
         global_type_bindings: &mut AliasedTypeBindings,
         typedef_mode: bool,
     ) -> Result<Vec<AAstNode>, SemanalyzerErr> {
-        let ast = Prelude::new(source_code.as_bytes()).parse().unwrap();
-        Harmony::new(&ast, global_type_bindings, typedef_mode).annotate()
+        match Prelude::new(source_code.as_bytes()).parse() {
+            Ok(ast) => Harmony::new(&ast, global_type_bindings, typedef_mode).annotate(),
+            Err(err) => panic!("Prelude returned an error: {:#?}", err),
+        }
     }
 
     // ==================================================================

@@ -47,103 +47,79 @@ pub fn print_err(sema_err: &SemanalyzerErr, source_code: Option<&[u8]>, filename
             span,
             expected,
             found,
-        } => {
-            if expected.is_empty() {
-                (
-                    ErrCategory::SEMANTIC,
-                    &format!("Unexpected {}", found),
-                    span,
-                )
-            } else if expected.len() == 1 {
-                (
-                    ErrCategory::SEMANTIC,
-                    &format!(
-                        "Unexpected node. Expected {}, found {}",
-                        expected.first().unwrap(),
-                        found
-                    ),
-                    span,
-                )
-            } else {
-                (
-                    ErrCategory::SEMANTIC,
-                    &format!(
-                        "Unexpected node. Expected one of [{}], found {}",
-                        expected.join(", "),
-                        found
-                    ),
-                    span,
-                )
-            }
-        }
+        } => match expected.as_slice() {
+            [] => (
+                ErrCategory::SEMANTIC,
+                &format!("Unexpected {}", found),
+                span,
+            ),
+            [only] => (
+                ErrCategory::SEMANTIC,
+                &format!("Unexpected node. Expected {}, found {}", only, found),
+                span,
+            ),
+            _ => (
+                ErrCategory::SEMANTIC,
+                &format!(
+                    "Unexpected node. Expected one of [{}], found {}",
+                    expected.join(", "),
+                    found
+                ),
+                span,
+            ),
+        },
 
         UnexpExpr {
             span,
             found,
             expected,
-        } => {
-            if expected.is_empty() {
-                (
-                    ErrCategory::SEMANTIC,
-                    &format!("Unexpected {}", found),
-                    span,
-                )
-            } else if expected.len() == 1 {
-                (
-                    ErrCategory::SEMANTIC,
-                    &format!(
-                        "Unexpected expression. Expected {}, found {}",
-                        expected.first().unwrap(),
-                        found
-                    ),
-                    span,
-                )
-            } else {
-                (
-                    ErrCategory::SEMANTIC,
-                    &format!(
-                        "Unexpected expression. Expected one of [{}], found {}",
-                        expected.join(", "),
-                        found
-                    ),
-                    span,
-                )
-            }
-        }
+        } => match expected.as_slice() {
+            [] => (
+                ErrCategory::SEMANTIC,
+                &format!("Unexpected {}", found),
+                span,
+            ),
+            [only] => (
+                ErrCategory::SEMANTIC,
+                &format!("Unexpected expression. Expected {}, found {}", only, found),
+                span,
+            ),
+            _ => (
+                ErrCategory::SEMANTIC,
+                &format!(
+                    "Unexpected expression. Expected one of [{}], found {}",
+                    expected.join(", "),
+                    found
+                ),
+                span,
+            ),
+        },
 
         UnexpType {
             span,
             expected,
             found,
-        } => {
-            if expected.is_empty() {
-                (
-                    ErrCategory::TYPE,
-                    &format!("Unexpected type {}", found),
-                    span,
-                )
-            } else if expected.len() == 1 {
-                (
-                    ErrCategory::TYPE,
-                    &format!(
-                        "Unexpected type. Expected {}, found {}",
-                        expected.first().unwrap(),
-                        found
-                    ),
-                    span,
-                )
-            } else {
-                (
-                    ErrCategory::TYPE,
-                    &format!(
-                        "Unexpected type. Expected one of [{}], found {}",
-                        expected.join(", "),
-                        found
-                    ),
-                    span,
-                )
-            }
-        }
+        } => match expected.as_slice() {
+            [] => (
+                ErrCategory::TYPE,
+                &format!("Unexpected type {}", found),
+                span,
+            ),
+            [only] => (
+                ErrCategory::TYPE,
+                &format!("Unexpected type. Expected {}, found {}", only, found),
+                span,
+            ),
+            _ => (
+                ErrCategory::TYPE,
+                &format!(
+                    "Unexpected type. Expected one of [{}], found {}",
+                    expected.join(", "),
+                    found
+                ),
+                span,
+            ),
+        },
 
         MissingGeneric { span, type_annot } => (
             ErrCategory::TYPE,
@@ -216,8 +192,8 @@ pub fn print_err(sema_err: &SemanalyzerErr, source_code: Option<&[u8]>, filename
 
     utils::print_err(category, Some(sema_err.code()), message);
 
-    if source_code.is_some()
-        && let Some(code) = get_source_code_slice(source_code.unwrap(), span.start)
+    if let Some(source_code) = source_code
+        && let Some(code) = get_source_code_slice(source_code, span.start)
     {
         if let Some(filename) = filename {
             print_err_source_code_pos(code.pos, filename);
