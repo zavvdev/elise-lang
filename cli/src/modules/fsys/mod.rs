@@ -10,6 +10,9 @@ pub mod types;
 use crate::modules::fsys::types::{FSysErr, FileDescriptor};
 use std::fs;
 
+/// # Errors
+///
+/// Will return `FSysErr` if unable to read a file on `path`.
 pub fn read_file_bytes(path: &str) -> Result<FileDescriptor<Vec<u8>>, FSysErr> {
     match fs::read(path) {
         Ok(contents) => Ok(FileDescriptor {
@@ -23,6 +26,10 @@ pub fn read_file_bytes(path: &str) -> Result<FileDescriptor<Vec<u8>>, FSysErr> {
     }
 }
 
+/// # Errors
+///
+/// Will return `FSysErr` if unable to write `contents` to the file
+/// on `path`.
 pub fn write_file(path: &str, contents: &str) -> Result<(), FSysErr> {
     match fs::write(path, contents) {
         Err(err) => Err(FSysErr::W {

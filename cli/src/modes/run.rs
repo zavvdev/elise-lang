@@ -43,7 +43,7 @@ pub fn cli_run(conf: &ModeRunConf) {
     match fsys::read_file_bytes(&conf.data_desc.path) {
         Ok(file_desc) => {
             let run_res = elise::run(
-                get_data(&conf.data_desc.ty, &file_desc.contents),
+                &get_data(&conf.data_desc.ty, &file_desc.contents),
                 &source_code,
                 &schema_source_code,
             )

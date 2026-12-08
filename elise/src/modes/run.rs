@@ -26,7 +26,7 @@ pub struct RunErr<'a> {
 }
 
 pub fn run<'a>(
-    data: Data<'a>,
+    data: &Data<'a>,
     code_source: &'a [u8],
     code_schema: &'a [u8],
 ) -> Result<RunOk, RunErr<'a>> {
@@ -83,7 +83,8 @@ pub fn run<'a>(
             println!("csv ast: {csv_ast:#?}");
 
             let mut csv_type_bindings = HashMap::new();
-            let csv_aast = Harmony::new(&csv_ast, &mut csv_type_bindings, false)
+
+            let csv_analyzed_ast = Harmony::new(&csv_ast, &mut csv_type_bindings, false)
                 .annotate()
                 .map_err(|err| RunErr {
                     lang_err: LangErr::Semanalyzer(err),
@@ -91,7 +92,7 @@ pub fn run<'a>(
                 })?;
 
             if let Some(schema_binding) = schema_type_bindings.get(Name::TYPE_ANNOT__SLOT_DATA) {
-                for csv_aast_node in csv_aast {
+                for csv_aast_node in csv_analyzed_ast {
                     if let AAstNode::Literal(data_node) = csv_aast_node {
                         let data_bindings =
                             DataBinder::new(&data_node).bind().map_err(|err| RunErr {

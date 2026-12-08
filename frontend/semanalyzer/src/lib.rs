@@ -108,7 +108,7 @@ impl<'a> Harmony<'a> {
     fn annotate_node(&mut self, ast_node: &AstNode) -> Result<AAstNode, SemanalyzerErr> {
         match ast_node {
             AstNode::Expr(expr) => self.annotate_node_expr(expr),
-            _ => Err(SemanalyzerErr::UnexpNode {
+            AstNode::TypeAnnot(_) => Err(SemanalyzerErr::UnexpNode {
                 span: ast_node.span(),
                 found: ast_node.name(),
                 expected: vec![Name::NODE__EXPR.to_string()],
@@ -389,14 +389,14 @@ impl<'a> Harmony<'a> {
         let ast_type_annot = expect_type_annot_ast_node(second_arg)?;
 
         // Analyze the whole type definition.
-        let aast_type_annot = self.call_typedef__type_annot(ast_type_annot)?;
+        let analyzed_type_annot = self.call_typedef__type_annot(ast_type_annot)?;
 
         // Save newly resolved type into a global scope.
-        self.call_typedef__type_annot_capture(&identifier.lexeme, &aast_type_annot)?;
+        self.call_typedef__type_annot_capture(&identifier.lexeme, &analyzed_type_annot)?;
 
         Ok(AAstNode::Call(AAstNodeCall::Typedef(AAstNodeCallTypedef {
             alias: identifier.lexeme(),
-            annot: aast_type_annot,
+            annot: analyzed_type_annot,
             span: call.span(),
         })))
     }

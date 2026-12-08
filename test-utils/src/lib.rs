@@ -18,6 +18,9 @@ pub mod test_utils {
     //
     // ==================================================================
 
+    /// # Panics
+    ///
+    /// Will panic if `Prelude.parse` returns `Err` case.
     #[must_use]
     pub fn parse(source_code: &str) -> Vec<AstNode> {
         match Prelude::new(source_code.as_bytes()).parse() {
@@ -38,6 +41,9 @@ pub mod test_utils {
     //
     // ==================================================================
 
+    /// # Panics
+    ///
+    /// Will panic if `Prelude.parse` returns `Err` case.
     pub fn semanalyze(
         source_code: &str,
         global_type_bindings: &mut AliasedTypeBindings,
