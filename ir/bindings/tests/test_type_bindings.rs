@@ -1,12 +1,11 @@
 mod common;
 
-use std::collections::HashMap;
-
 use elise_ir_bindings::{
     binding_path::{BindingPath, BindingPathSegment},
     type_bindings::{TypeBinding, TypeBindingDataType, TypeBindingDesc},
 };
 use elise_test_utils::test_utils;
+use indexmap::IndexMap;
 
 // ==================================================================
 //
@@ -83,7 +82,7 @@ fn should_strip_binding_paths_by_prefix() {
 fn should_create_new_single_binding() {
     let result = TypeBinding::new_single_binding(TypeBindingDataType::Int, test_utils::span());
 
-    let mut expected_result_map = HashMap::new();
+    let mut expected_result_map = IndexMap::new();
     expected_result_map.insert(
         BindingPath::new(),
         TypeBindingDesc {

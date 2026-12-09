@@ -1,12 +1,15 @@
-use std::collections::HashMap;
-
 use elise_shared_proc_macros::EnumDelegate;
 use elise_shared_types::{Name, Span};
 use getset::CopyGetters;
+use indexmap::IndexMap;
 
 use crate::binding_path::BindingPath;
 
-pub type DataBindingMap = HashMap<BindingPath, DataBindingDesc>;
+// We use `IndexMap` here in order to preserve insertion order since this
+// map is used for data validation where we iterate over each entry.
+// So using `HashMap` would give us undeterministic errors (if any) between
+// runs because data order changes.
+pub type DataBindingMap = IndexMap<BindingPath, DataBindingDesc>;
 
 /// This data structure is a flat representation of a data.
 ///
@@ -15,12 +18,12 @@ pub type DataBindingMap = HashMap<BindingPath, DataBindingDesc>;
 /// { "id" 123, "name" "John" }
 ///
 /// Instead of representing it as dict with nested nodes, like we do
-/// for Ast and `AAst` nodes, we flatten it into a `HashMap` where each key
+/// for Ast and `AAst` nodes, we flatten it into an `IndexMap` where each key
 /// is a path to the data descriptor (see `DataBindingMap` type above).
 ///
 /// So in this case our dict will look like this:
 ///
-/// `HashMap` {
+/// `IndexMap` {
 ///     [Root] => Record
 ///     [Root, Field("id")] => 123
 ///     [Root, Field("name")] => "John"
@@ -28,7 +31,7 @@ pub type DataBindingMap = HashMap<BindingPath, DataBindingDesc>;
 ///
 /// This gives us a better way of type validation, and data access because
 /// we don't need to recurse into the nested nodes. For example, anyone who
-/// has a `BindingPath`, can try to get a data by accessing it from this `HashMap`.
+/// has a `BindingPath`, can try to get a data by accessing it from this `IndexMap`.
 #[derive(Debug, PartialEq, Clone)]
 pub struct DataBinding {
     pub map: DataBindingMap,
@@ -44,7 +47,7 @@ impl DataBinding {
     #[must_use]
     pub fn new() -> Self {
         Self {
-            map: HashMap::new(),
+            map: IndexMap::new(),
         }
     }
 }

@@ -147,6 +147,7 @@ dependencies = [
  "elise-shared-diagnostics",
  "elise-shared-types",
  "elise-test-utils",
+ "indexmap",
 ]
 
 [[package]]
@@ -176,6 +177,7 @@ dependencies = [
  "elise-shared-types",
  "elise-test-utils",
  "getset",
+ "indexmap",
 ]
 
 [[package]]
@@ -221,7 +223,14 @@ dependencies = [
  "elise-ir-bindings",
  "elise-shared-diagnostics",
  "elise-shared-types",
+ "indexmap",
 ]
+
+[[package]]
+name = "equivalent"
+version = "1.0.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
 
 [[package]]
 name = "futures-core"
@@ -267,6 +276,22 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.117",
+]
+
+[[package]]
+name = "hashbrown"
+version = "0.17.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
+
+[[package]]
+name = "indexmap"
+version = "2.14.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855"
+dependencies = [
+ "equivalent",
+ "hashbrown",
 ]
 
 [[package]]

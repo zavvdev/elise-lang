@@ -52,6 +52,9 @@
          Anything the compiler iterates (`field_id` assignment, record emission) can differ between runs.
          Use `IndexMap` (or `BTreeMap`), or store record fields as an ordered `Vec`.
 
+         - [ ] Create a wrapper struct around `TypeBindingMap`, `DataBindingMap` and
+           `AliasedTypeBindings` in order to not expose IndexMap internal implementation.
+
 - [ ] Since we translate csv into elise source code, when parser or semanalyzer on that translated
       source code emits errors, we don't have an information about error location.
 

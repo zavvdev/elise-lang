@@ -11,6 +11,7 @@ pub mod test_utils {
     };
     use elise_shared_diagnostics::errors_semanalyzer::SemanalyzerErr;
     use elise_shared_types::Span;
+    use indexmap::IndexMap;
 
     // ==================================================================
     //
@@ -75,7 +76,7 @@ pub mod test_utils {
     pub fn type_bindings_map() -> AliasedTypeBindings {
         let mut map: AliasedTypeBindings = HashMap::new();
 
-        let mut single_type_bindings = HashMap::new();
+        let mut single_type_bindings = IndexMap::new();
         single_type_bindings.insert(
             BindingPath::new(),
             TypeBindingDesc {
@@ -84,7 +85,7 @@ pub mod test_utils {
             },
         );
 
-        let mut record_type_bindings = HashMap::new();
+        let mut record_type_bindings = IndexMap::new();
         record_type_bindings.insert(
             BindingPath::new(),
             TypeBindingDesc {
@@ -100,7 +101,7 @@ pub mod test_utils {
             },
         );
 
-        let mut list_type_bindings = HashMap::new();
+        let mut list_type_bindings = IndexMap::new();
         list_type_bindings.insert(
             BindingPath::new(),
             TypeBindingDesc {
@@ -116,7 +117,7 @@ pub mod test_utils {
             },
         );
 
-        let mut data_slot_bindings = HashMap::new();
+        let mut data_slot_bindings = IndexMap::new();
         data_slot_bindings.insert(
             BindingPath::new(),
             TypeBindingDesc {

@@ -19,3 +19,4 @@ elise-frontend-parser = { path = "../frontend/parser" }
 elise-frontend-semanalyzer = { path = "../frontend/semanalyzer" }
 elise-shared-diagnostics = { path = "../shared/diagnostics" }
 elise-shared-types = { path = "../shared/types" }
+indexmap.workspace = true

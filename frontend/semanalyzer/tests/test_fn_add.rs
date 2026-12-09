@@ -12,6 +12,7 @@ use elise_ir_bindings::{
 use elise_shared_diagnostics::errors_semanalyzer::SemanalyzerErr;
 use elise_shared_types::Span;
 use elise_test_utils::test_utils::{semanalyze, type_bindings_map};
+use indexmap::IndexMap;
 
 mod common;
 
@@ -145,7 +146,7 @@ fn should_allow_get_call_if_accessing_numbers() {
         TYPEDEF_MODE,
     );
 
-    let mut return_type_binding = HashMap::new();
+    let mut return_type_binding = IndexMap::new();
     return_type_binding.insert(
         BindingPath::new(),
         TypeBindingDesc {

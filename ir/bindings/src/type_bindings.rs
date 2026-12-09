@@ -1,11 +1,13 @@
 use std::collections::HashMap;
 
+use indexmap::IndexMap;
+
 use elise_shared_types::{Name, Span};
 use getset::CopyGetters;
 
 use crate::binding_path::BindingPath;
 
-pub type TypeBindingMap = HashMap<BindingPath, TypeBindingDesc>;
+pub type TypeBindingMap = IndexMap<BindingPath, TypeBindingDesc>;
 
 /// This data structure is a flat representation of a type annotation.
 ///
@@ -16,14 +18,14 @@ pub type TypeBindingMap = HashMap<BindingPath, TypeBindingDesc>;
 ///                         name :Str}>)
 ///
 /// Instead of representing User type as struct with nested nodes,
-/// like we do for Ast and `AAst` nodes, we flatten it into a `HashMap`
+/// like we do for Ast and `AAst` nodes, we flatten it into an `IndexMap`
 /// where each key is a path to the type descriptor
 /// (see `TypeBindingMap` type above).
 ///
 /// So in this case our User type alias will be associated with the
 /// next `TypeBinding`:
 ///
-/// `HashMap` {
+/// `IndexMap` {
 ///     [Root] => Record
 ///     [Root, Field("id")] => Int
 ///     [Root, Field("name")] => Str
@@ -32,7 +34,7 @@ pub type TypeBindingMap = HashMap<BindingPath, TypeBindingDesc>;
 /// This gives us a better way of type validation, because we don't need
 /// to recurse into the nested nodes, and it also simplifies type access.
 /// For example, anyone who has a `BindingPath`, can try to resolve the type
-/// by accessing it from this `HashMap`.
+/// by accessing it from this `IndexMap`.
 #[derive(Debug, PartialEq, Clone)]
 pub struct TypeBinding {
     pub map: TypeBindingMap,
@@ -48,7 +50,7 @@ impl TypeBinding {
     #[must_use]
     pub fn new() -> Self {
         Self {
-            map: HashMap::new(),
+            map: IndexMap::new(),
         }
     }
 
@@ -62,7 +64,7 @@ impl TypeBinding {
     /// [Root] => Int
     #[must_use]
     pub fn new_single_binding(dtype: TypeBindingDataType, span: Span) -> Self {
-        let mut map = HashMap::new();
+        let mut map = IndexMap::new();
         map.insert(BindingPath::new(), TypeBindingDesc { dtype, span });
         Self { map }
     }
@@ -77,7 +79,7 @@ impl TypeBinding {
     /// type must be a type binding where Root segment is in place of 0.
     #[must_use]
     pub fn strip_binding_paths_by_prefix(&self, binding_path_prefix: &BindingPath) -> Self {
-        let mut new_map = HashMap::new();
+        let mut new_map = IndexMap::new();
 
         for (key, value) in &self.map {
             if let Some(next_key) = key.strip(binding_path_prefix) {

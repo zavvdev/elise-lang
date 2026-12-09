@@ -12,6 +12,7 @@ use elise_ir_bindings::{
 use elise_shared_diagnostics::errors_semanalyzer::SemanalyzerErr;
 use elise_shared_types::{Name, Span};
 use elise_test_utils::test_utils::{semanalyze, type_bindings_map};
+use indexmap::IndexMap;
 
 mod common;
 
@@ -148,7 +149,7 @@ fn should_fail_if_list_index_is_int_overflow() {
 fn should_accept_a_single_data_arg() {
     let mut type_bindings_map: AliasedTypeBindings = HashMap::new();
 
-    let mut data_slot_bindings = HashMap::new();
+    let mut data_slot_bindings = IndexMap::new();
     data_slot_bindings.insert(
         BindingPath::new(),
         TypeBindingDesc {
@@ -183,7 +184,7 @@ fn should_access_data_by_int() {
     let mut type_bindings_map = type_bindings_map();
     let result = semanalyze(".get(@data, 0)", &mut type_bindings_map, TYPEDEF_MODE);
 
-    let mut return_type_binding = HashMap::new();
+    let mut return_type_binding = IndexMap::new();
     return_type_binding.insert(
         BindingPath::new(),
         TypeBindingDesc {
@@ -228,7 +229,7 @@ fn should_access_data_by_int() {
 #[test]
 fn should_access_data_by_str() {
     let mut type_bindings_map: AliasedTypeBindings = HashMap::new();
-    let mut data_slot_bindings = HashMap::new();
+    let mut data_slot_bindings = IndexMap::new();
     data_slot_bindings.insert(
         BindingPath::new(),
         TypeBindingDesc {
@@ -253,7 +254,7 @@ fn should_access_data_by_str() {
         TYPEDEF_MODE,
     );
 
-    let mut return_type_binding = HashMap::new();
+    let mut return_type_binding = IndexMap::new();
     return_type_binding.insert(
         BindingPath::new(),
         TypeBindingDesc {
@@ -294,7 +295,7 @@ fn should_access_data_by_int_and_str() {
         TYPEDEF_MODE,
     );
 
-    let mut return_type_binding = HashMap::new();
+    let mut return_type_binding = IndexMap::new();
     return_type_binding.insert(
         BindingPath::new(),
         TypeBindingDesc {

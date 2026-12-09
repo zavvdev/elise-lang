@@ -21,3 +21,4 @@ elise-frontend-parser = { path = "../parser" }
 
 [dev-dependencies]
 elise-test-utils = { path = "../../test-utils" }
+indexmap.workspace = true
