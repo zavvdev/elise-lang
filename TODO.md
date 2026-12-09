@@ -48,12 +48,12 @@
 
   - [x] `.add` with no parens is accepted as a zero-argument call, because the call loop never requires a `(`
 
-  - [ ] `TypeBindingMap`, `DataBindingMap` and `AliasedTypeBindings` are `std::HashMap` with a random seed.
+  - [x] `TypeBindingMap`, `DataBindingMap` and `AliasedTypeBindings` are `std::HashMap` with a random seed.
          Anything the compiler iterates (`field_id` assignment, record emission) can differ between runs.
          Use `IndexMap` (or `BTreeMap`), or store record fields as an ordered `Vec`.
 
-         - [ ] Create a wrapper struct around `TypeBindingMap`, `DataBindingMap` and
-           `AliasedTypeBindings` in order to not expose IndexMap internal implementation.
+  - [ ] `infer_type_binding` clones a whole `TypeBinding` for every `@data` and `.get`, and `AAstNodeCallGet`
+        stores a stripped copy per call. Share it with `Rc<TypeBinding>`?
 
 - [ ] Since we translate csv into elise source code, when parser or semanalyzer on that translated
       source code emits errors, we don't have an information about error location.
