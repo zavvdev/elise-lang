@@ -52,12 +52,6 @@
          Anything the compiler iterates (`field_id` assignment, record emission) can differ between runs.
          Use `IndexMap` (or `BTreeMap`), or store record fields as an ordered `Vec`.
 
-  - [ ] `infer_type_binding` clones a whole `TypeBinding` for every `@data` and `.get`, and `AAstNodeCallGet`
-        stores a stripped copy per call. Share it with `Rc<TypeBinding>`?
-
-- [ ] Since we translate csv into elise source code, when parser or semanalyzer on that translated
-      source code emits errors, we don't have an information about error location.
-
 - [ ] Compiler
 
 - [ ] VM
@@ -70,3 +64,11 @@
 
     - [ ] Maybe we don't want to store literal values in code structs like tokens etc
           but instead store Span and slice the source code on demand.
+    
+    - [ ] Get rid of `clone` calls    
+
+        - [ ] `infer_type_binding` clones a whole `TypeBinding` for every `@data` and `.get`, and `AAstNodeCallGet`
+                stores a stripped copy per call. Share it with `Rc<TypeBinding>`?
+      
+    - [ ] Since we translate csv into elise source code, when parser or semanalyzer on that translated
+          source code emits errors, we don't have an information about error location.
