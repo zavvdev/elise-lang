@@ -15,6 +15,7 @@ use modules::{conf::Conf, out};
 
 fn main() {
     // Override default panic message.
+    #[cfg(not(debug_assertions))]
     std::panic::set_hook(Box::new(|info| {
         out::utils::panic_hook(info);
     }));
