@@ -9,7 +9,7 @@ pub fn expect_type_annot_ast_node(ast_node: &AstNode) -> Result<&AstNodeTypeAnno
     let AstNode::TypeAnnot(annot) = ast_node else {
         return Err(SemanalyzerErr::UnexpNode {
             span: ast_node.span(),
-            expected: vec![Name::NODE__TYPE_ANNOT.to_string()],
+            expected: &[Name::NODE__TYPE_ANNOT],
             found: ast_node.name(),
         });
     };
@@ -21,7 +21,7 @@ pub fn expect_identifier_ast_node(ast_node: &AstNode) -> Result<&AstNodeExprPrim
         return Err(SemanalyzerErr::UnexpNode {
             span: ast_node.span(),
             found: ast_node.name(),
-            expected: vec![Name::EXPR__IDENTIFIER.to_string()],
+            expected: &[Name::EXPR__IDENTIFIER],
         });
     };
     Ok(identifier)

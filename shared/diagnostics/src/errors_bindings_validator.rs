@@ -4,13 +4,13 @@ use crate::codes::{DiagnosticCode, DiagnosticCodeType};
 pub enum BindingsValidatorErr {
     TypeMismatch {
         data_path_info: String,
-        expected: String,
-        found: String,
+        expected: &'static str,
+        found: &'static str,
     },
 
     MissingTypeDeclaration {
         data_path_info: String,
-        data_type_info: String,
+        data_type_info: &'static str,
     },
 }
 

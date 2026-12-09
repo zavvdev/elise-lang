@@ -39,8 +39,8 @@ fn should_fail_for_invalid_arg() {
         result,
         Err(SemanalyzerErr::UnexpNode {
             span: Span { start: 5, end: 9 },
-            found: Name::NODE__TYPE_ANNOT.to_string(),
-            expected: vec![Name::NODE__EXPR.to_string()],
+            found: Name::NODE__TYPE_ANNOT,
+            expected: &[Name::NODE__EXPR],
         })
     );
 }
@@ -77,8 +77,8 @@ fn should_fail_for_type_annot_in_path() {
         result,
         Err(SemanalyzerErr::UnexpNode {
             span: Span { start: 12, end: 16 },
-            expected: vec![Name::NODE__EXPR.to_string()],
-            found: Name::NODE__TYPE_ANNOT.to_string(),
+            expected: &[Name::NODE__EXPR],
+            found: Name::NODE__TYPE_ANNOT,
         })
     );
 }
@@ -95,8 +95,8 @@ fn should_fail_for_other_than_int_or_str_in_path() {
         result,
         Err(SemanalyzerErr::UnexpExpr {
             span: Span { start: 12, end: 21 },
-            expected: vec![Name::EXPR__INT.to_string(), Name::EXPR__STR.to_string()],
-            found: Name::EXPR__LIST.to_string(),
+            expected: &[Name::EXPR__INT, Name::EXPR__STR],
+            found: Name::EXPR__LIST,
         })
     );
 }

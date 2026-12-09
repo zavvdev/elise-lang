@@ -25,7 +25,7 @@ impl BindingPathSegment {
             BindingPathSegment::Root => "Root".to_string(),
             BindingPathSegment::AbstractIndex => "AbstractIndex".to_string(),
             BindingPathSegment::Field(name) => format!("Field(\"{name}\")"),
-            BindingPathSegment::Index(idx) => format!("Index(\"{idx}\")"),
+            BindingPathSegment::Index(idx) => format!("Index({idx})"),
         }
     }
 }

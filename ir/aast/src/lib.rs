@@ -33,7 +33,7 @@ pub mod aast_type_annot;
 )]
 pub enum AAstNode {
     // Call variant represents a set of known function calls
-    // where each of them contains it's own properties.
+    // where each of them contains its own properties.
     Call(AAstNodeCall),
 
     // Literal variant represents a set of nodes that act as a
@@ -49,11 +49,11 @@ pub enum AAstNode {
 }
 impl AAstNode {
     #[must_use]
-    pub fn name(&self) -> String {
+    pub fn name(&self) -> &'static str {
         match self {
-            Self::Call(_) => Name::EXPR__CALL.to_string(),
-            Self::Literal(_) => Name::EXPR__LITERAL.to_string(),
-            Self::SlotData(_) => Name::EXPR__SLOT.to_string(),
+            Self::Call(_) => Name::EXPR__CALL,
+            Self::Literal(_) => Name::EXPR__LITERAL,
+            Self::SlotData(_) => Name::EXPR__SLOT,
         }
     }
 }

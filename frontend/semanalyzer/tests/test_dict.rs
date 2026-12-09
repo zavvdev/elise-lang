@@ -30,8 +30,8 @@ fn should_fail_for_unsupported_items() {
         result,
         Err(SemanalyzerErr::UnexpExpr {
             span: Span { start: 6, end: 25 },
-            found: Name::EXPR__CALL.to_string(),
-            expected: vec![Name::EXPR__LITERAL.to_string()],
+            found: Name::EXPR__CALL,
+            expected: &[Name::EXPR__LITERAL],
         })
     );
 }

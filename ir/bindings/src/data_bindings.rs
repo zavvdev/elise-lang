@@ -80,12 +80,12 @@ pub enum DataBindingDesc {
 }
 impl DataBindingDesc {
     #[must_use]
-    pub fn name(&self) -> String {
+    pub fn name(&self) -> &'static str {
         match self {
-            Self::Int(_) => Name::TYPE_ANNOT__INT.to_string(),
-            Self::Str(_) => Name::TYPE_ANNOT__STR.to_string(),
-            Self::List(_) => Name::TYPE_ANNOT__LIST.to_string(),
-            Self::Dict(_) => Name::TYPE_ANNOT__RECORD.to_string(),
+            Self::Int(_) => Name::TYPE_ANNOT__INT,
+            Self::Str(_) => Name::TYPE_ANNOT__STR,
+            Self::List(_) => Name::TYPE_ANNOT__LIST,
+            Self::Dict(_) => Name::TYPE_ANNOT__RECORD,
         }
     }
 }

@@ -50,18 +50,18 @@ pub enum SemanalyzerErr {
     // =================================
     UnexpNode {
         span: Span,
-        expected: Vec<String>,
-        found: String,
+        expected: &'static [&'static str],
+        found: &'static str,
     },
     UnexpExpr {
         span: Span,
-        found: String,
-        expected: Vec<String>,
+        found: &'static str,
+        expected: &'static [&'static str],
     },
     UnexpType {
         span: Span,
-        expected: Vec<String>,
-        found: String,
+        expected: &'static [&'static str],
+        found: &'static str,
     },
     // =================================
     // UNEXPECTED END
@@ -118,7 +118,7 @@ pub enum SemanalyzerErr {
 
     CannotInferType {
         span: Span,
-        name: String,
+        name: &'static str,
     },
 
     UndefinedDataAccess {

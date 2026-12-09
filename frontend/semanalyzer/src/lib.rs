@@ -111,7 +111,7 @@ impl<'a> Harmony<'a> {
             AstNode::TypeAnnot(_) => Err(SemanalyzerErr::UnexpNode {
                 span: ast_node.span(),
                 found: ast_node.name(),
-                expected: vec![Name::NODE__EXPR.to_string()],
+                expected: &[Name::NODE__EXPR],
             }),
         }
     }
@@ -139,13 +139,13 @@ impl<'a> Harmony<'a> {
             expr => Err(SemanalyzerErr::UnexpExpr {
                 span: ast_node.span(),
                 found: expr.name(),
-                expected: vec![
-                    Name::EXPR__CALL.to_string(),
-                    Name::EXPR__SLOT.to_string(),
-                    Name::EXPR__INT.to_string(),
-                    Name::EXPR__STR.to_string(),
-                    Name::EXPR__LIST.to_string(),
-                    Name::EXPR__DICT.to_string(),
+                expected: &[
+                    Name::EXPR__CALL,
+                    Name::EXPR__SLOT,
+                    Name::EXPR__INT,
+                    Name::EXPR__STR,
+                    Name::EXPR__LIST,
+                    Name::EXPR__DICT,
                 ],
             }),
         }
@@ -285,7 +285,7 @@ impl<'a> Harmony<'a> {
             let AAstNode::Literal(data_node) = self.annotate_node_expr(item)? else {
                 return Err(SemanalyzerErr::UnexpExpr {
                     span: item.span(),
-                    expected: vec![Name::EXPR__LITERAL.to_string()],
+                    expected: &[Name::EXPR__LITERAL],
                     found: item.name(),
                 });
             };
@@ -316,7 +316,7 @@ impl<'a> Harmony<'a> {
                 return Err(SemanalyzerErr::UnexpExpr {
                     span: entry.1.span(),
                     found: entry.1.name(),
-                    expected: vec![Name::EXPR__LITERAL.to_string()],
+                    expected: &[Name::EXPR__LITERAL],
                 });
             };
             entries.push((
@@ -447,8 +447,8 @@ impl<'a> Harmony<'a> {
         if let Some(generic) = annot.generic.as_ref() {
             return Err(SemanalyzerErr::UnexpNode {
                 span: generic.span(),
-                found: Name::NODE__GENERIC.to_string(),
-                expected: vec![],
+                found: Name::NODE__GENERIC,
+                expected: &[],
             });
         }
         Ok(prim_variant(AAstNodeTypeAnnotPrim { span: annot.span() }))
@@ -520,8 +520,8 @@ impl<'a> Harmony<'a> {
         if let Some(generic) = annot.generic.as_ref() {
             return Err(SemanalyzerErr::UnexpNode {
                 span: generic.span(),
-                found: Name::NODE__GENERIC.to_string(),
-                expected: vec![],
+                found: Name::NODE__GENERIC,
+                expected: &[],
             });
         }
 
@@ -629,7 +629,7 @@ impl<'a> Harmony<'a> {
             let AstNode::Expr(expr) = ast_node else {
                 return Err(SemanalyzerErr::UnexpNode {
                     span: ast_node.span(),
-                    expected: vec![Name::NODE__EXPR.to_string()],
+                    expected: &[Name::NODE__EXPR],
                     found: ast_node.name(),
                 });
             };
@@ -649,7 +649,7 @@ impl<'a> Harmony<'a> {
                     return Err(SemanalyzerErr::UnexpExpr {
                         span: ast_node.span(),
                         found: expr.name(),
-                        expected: vec![Name::EXPR__INT.to_string(), Name::EXPR__STR.to_string()],
+                        expected: &[Name::EXPR__INT, Name::EXPR__STR],
                     });
                 }
             }
@@ -692,7 +692,7 @@ impl<'a> Harmony<'a> {
             if inferred_type != TypeBindingDataType::Int {
                 return Err(SemanalyzerErr::UnexpType {
                     span: arg.span(),
-                    expected: vec![Name::TYPE_ANNOT__INT.to_string()],
+                    expected: &[Name::TYPE_ANNOT__INT],
                     found: inferred_type.name(),
                 });
             }

@@ -111,12 +111,12 @@ pub enum TypeBindingDataType {
 }
 impl TypeBindingDataType {
     #[must_use]
-    pub fn name(&self) -> String {
+    pub fn name(&self) -> &'static str {
         match self {
-            Self::Int => Name::TYPE_ANNOT__INT.to_string(),
-            Self::Str => Name::TYPE_ANNOT__STR.to_string(),
-            Self::List => Name::TYPE_ANNOT__LIST.to_string(),
-            Self::Record => Name::TYPE_ANNOT__RECORD.to_string(),
+            Self::Int => Name::TYPE_ANNOT__INT,
+            Self::Str => Name::TYPE_ANNOT__STR,
+            Self::List => Name::TYPE_ANNOT__LIST,
+            Self::Record => Name::TYPE_ANNOT__RECORD,
         }
     }
 }

@@ -52,7 +52,7 @@ pub fn print_err(sema_err: &SemanalyzerErr, source_code: Option<&[u8]>, filename
             span,
             expected,
             found,
-        } => match expected.as_slice() {
+        } => match expected {
             [] => (ErrCategory::SEMANTIC, &format!("Unexpected {found}"), span),
             [only] => (
                 ErrCategory::SEMANTIC,
@@ -74,7 +74,7 @@ pub fn print_err(sema_err: &SemanalyzerErr, source_code: Option<&[u8]>, filename
             span,
             found,
             expected,
-        } => match expected.as_slice() {
+        } => match expected {
             [] => (ErrCategory::SEMANTIC, &format!("Unexpected {found}"), span),
             [only] => (
                 ErrCategory::SEMANTIC,
@@ -96,7 +96,7 @@ pub fn print_err(sema_err: &SemanalyzerErr, source_code: Option<&[u8]>, filename
             span,
             expected,
             found,
-        } => match expected.as_slice() {
+        } => match expected {
             [] => (ErrCategory::TYPE, &format!("Unexpected type {found}"), span),
             [only] => (
                 ErrCategory::TYPE,
