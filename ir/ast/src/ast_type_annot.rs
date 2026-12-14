@@ -36,7 +36,7 @@ pub struct AstNodeTypeAnnotGenericSingle {
 
 #[derive(Debug, PartialEq, Clone, CopyGetters)]
 pub struct AstNodeTypeAnnotGenericRecord {
-    pub entries: Vec<(AstNodeTypeAnnotRecordKey, Box<AstNodeTypeAnnot>)>,
+    pub entries: Vec<(AstNodeTypeAnnotRecordKey, AstNodeTypeAnnot)>,
 
     #[getset(get_copy = "pub")]
     pub span: Span,

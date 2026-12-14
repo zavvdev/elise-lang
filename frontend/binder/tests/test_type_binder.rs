@@ -171,9 +171,9 @@ fn should_bind_list_with_record_generic() {
             span: test_utils::span(),
             entries: vec![(
                 "id".to_string(),
-                Box::new(AAstNodeTypeAnnot::Int(AAstNodeTypeAnnotPrim {
+                AAstNodeTypeAnnot::Int(AAstNodeTypeAnnotPrim {
                     span: test_utils::span(),
-                })),
+                }),
             )],
         })),
     });
@@ -272,9 +272,9 @@ fn should_bind_record_with_primitive_values() {
         span: test_utils::span(),
         entries: vec![(
             "id".to_string(),
-            Box::new(AAstNodeTypeAnnot::Int(AAstNodeTypeAnnotPrim {
+            AAstNodeTypeAnnot::Int(AAstNodeTypeAnnotPrim {
                 span: test_utils::span(),
-            })),
+            }),
         )],
     });
 
@@ -307,12 +307,12 @@ fn should_bind_record_with_list_values() {
         span: test_utils::span(),
         entries: vec![(
             "scores".to_string(),
-            Box::new(AAstNodeTypeAnnot::List(AAstNodeTypeAnnotList {
+            AAstNodeTypeAnnot::List(AAstNodeTypeAnnotList {
                 span: test_utils::span(),
                 item_type: Box::new(AAstNodeTypeAnnot::Int(AAstNodeTypeAnnotPrim {
                     span: test_utils::span(),
                 })),
-            })),
+            }),
         )],
     });
 
@@ -355,15 +355,15 @@ fn should_bind_record_with_record_values() {
         span: test_utils::span(),
         entries: vec![(
             "user".to_string(),
-            Box::new(AAstNodeTypeAnnot::Record(AAstNodeTypeAnnotRecord {
+            AAstNodeTypeAnnot::Record(AAstNodeTypeAnnotRecord {
                 span: test_utils::span(),
                 entries: vec![(
                     "id".to_string(),
-                    Box::new(AAstNodeTypeAnnot::Int(AAstNodeTypeAnnotPrim {
+                    AAstNodeTypeAnnot::Int(AAstNodeTypeAnnotPrim {
                         span: test_utils::span(),
-                    })),
+                    }),
                 )],
-            })),
+            }),
         )],
     });
 
@@ -406,10 +406,10 @@ fn should_bind_record_with_custom_type_values() {
         span: test_utils::span(),
         entries: vec![(
             "test".to_string(),
-            Box::new(AAstNodeTypeAnnot::Custom(AAstNodeTypeAnnotCustom {
+            AAstNodeTypeAnnot::Custom(AAstNodeTypeAnnotCustom {
                 alias: "RecordType".to_string(),
                 span: test_utils::span(),
-            })),
+            }),
         )],
     });
 

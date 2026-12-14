@@ -710,11 +710,11 @@ impl<'a> Prelude<'a> {
 
     fn type_annot__record_consume(
         &mut self,
-    ) -> Result<Vec<(AstNodeTypeAnnotRecordKey, Box<AstNodeTypeAnnot>)>, ParserErr> {
+    ) -> Result<Vec<(AstNodeTypeAnnotRecordKey, AstNodeTypeAnnot)>, ParserErr> {
         let record_start_pos = self.tok_pos;
         self.advance();
 
-        let mut entries: Vec<(AstNodeTypeAnnotRecordKey, Box<AstNodeTypeAnnot>)> = vec![];
+        let mut entries: Vec<(AstNodeTypeAnnotRecordKey, AstNodeTypeAnnot)> = vec![];
         let mut key: Option<AstNodeTypeAnnotRecordKey> = None;
 
         while let Some(c) = self.peek() {
@@ -755,7 +755,7 @@ impl<'a> Prelude<'a> {
                     let AstNode::TypeAnnot(typedef) = node else {
                         return Err(self.fail(ParserErr::UnexpDictKey, None));
                     };
-                    entries.push((k, Box::new(typedef)));
+                    entries.push((k, typedef));
                 }
             }
         }

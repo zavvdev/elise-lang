@@ -128,7 +128,7 @@ pub struct AAstNodeCallGet {
     // `data_binding_path` is not None, if it is not None,
     // then we use it, otherwise, we emit op codes for
     // runtime accessing.
-    pub data_access_nodes: Vec<Box<AAstNode>>,
+    pub data_access_nodes: Vec<AAstNode>,
 
     // Binding path for type resolution only.
     // Does not include literal path segments like
@@ -194,7 +194,7 @@ pub struct AAstNodeCallAdd {
     #[getset(get_copy = "pub")]
     pub span: Span,
 
-    pub arguments: Vec<Box<AAstNode>>,
+    pub arguments: Vec<AAstNode>,
 }
 
 // ==================================================================

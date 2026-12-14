@@ -64,14 +64,14 @@ fn should_analyze_list() {
             AAstNodeLiteralList {
                 span: Span { start: 0, end: 8 },
                 items: vec![
-                    Box::new(AAstNodeLiteral::Int(AAstNodeLiteralPrim {
+                    AAstNodeLiteral::Int(AAstNodeLiteralPrim {
                         lexeme: "42".to_string(),
                         span: Span { start: 1, end: 3 },
-                    })),
-                    Box::new(AAstNodeLiteral::Int(AAstNodeLiteralPrim {
+                    }),
+                    AAstNodeLiteral::Int(AAstNodeLiteralPrim {
                         lexeme: "43".to_string(),
                         span: Span { start: 5, end: 7 },
-                    }))
+                    })
                 ]
             }
         ))])
@@ -86,19 +86,19 @@ fn should_analyze_nested_list() {
     let expected_result = Ok(vec![AAstNode::Literal(AAstNodeLiteral::List(
         AAstNodeLiteralList {
             span: Span { start: 0, end: 8 },
-            items: vec![Box::new(AAstNodeLiteral::List(AAstNodeLiteralList {
+            items: vec![AAstNodeLiteral::List(AAstNodeLiteralList {
                 span: Span { start: 1, end: 7 },
                 items: vec![
-                    Box::new(AAstNodeLiteral::Int(AAstNodeLiteralPrim {
+                    AAstNodeLiteral::Int(AAstNodeLiteralPrim {
                         lexeme: "1".to_string(),
                         span: Span { start: 2, end: 3 },
-                    })),
-                    Box::new(AAstNodeLiteral::Int(AAstNodeLiteralPrim {
+                    }),
+                    AAstNodeLiteral::Int(AAstNodeLiteralPrim {
                         lexeme: "2".to_string(),
                         span: Span { start: 5, end: 6 },
-                    })),
+                    }),
                 ],
-            }))],
+            })],
         },
     ))]);
 
@@ -114,20 +114,20 @@ fn should_analyze_nested_list_where_each_has_diff_item_types() {
         AAstNodeLiteralList {
             span: Span { start: 0, end: 12 },
             items: vec![
-                Box::new(AAstNodeLiteral::List(AAstNodeLiteralList {
+                AAstNodeLiteral::List(AAstNodeLiteralList {
                     span: Span { start: 1, end: 4 },
-                    items: vec![Box::new(AAstNodeLiteral::Int(AAstNodeLiteralPrim {
+                    items: vec![AAstNodeLiteral::Int(AAstNodeLiteralPrim {
                         lexeme: "1".to_string(),
                         span: Span { start: 2, end: 3 },
-                    }))],
-                })),
-                Box::new(AAstNodeLiteral::List(AAstNodeLiteralList {
+                    })],
+                }),
+                AAstNodeLiteral::List(AAstNodeLiteralList {
                     span: Span { start: 6, end: 11 },
-                    items: vec![Box::new(AAstNodeLiteral::Str(AAstNodeLiteralPrim {
+                    items: vec![AAstNodeLiteral::Str(AAstNodeLiteralPrim {
                         lexeme: "2".to_string(),
                         span: Span { start: 7, end: 10 },
-                    }))],
-                })),
+                    })],
+                }),
             ],
         },
     ))]);

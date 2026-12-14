@@ -319,9 +319,9 @@ fn should_analyze_record_aliasing() {
             span: Span { start: 15, end: 37 },
             entries: vec![(
                 "id".to_string(),
-                Box::new(AAstNodeTypeAnnot::Int(AAstNodeTypeAnnotPrim {
+                AAstNodeTypeAnnot::Int(AAstNodeTypeAnnotPrim {
                     span: Span { start: 30, end: 34 },
-                })),
+                }),
             )],
         }),
     })));
@@ -451,9 +451,9 @@ fn should_analyze_correctly_when_we_have_following_primitive_after_custom() {
             span: Span { start: 27, end: 51 },
             entries: vec![(
                 "city".to_string(),
-                Box::new(AAstNodeTypeAnnot::Str(AAstNodeTypeAnnotPrim {
+                AAstNodeTypeAnnot::Str(AAstNodeTypeAnnotPrim {
                     span: Span { start: 44, end: 48 },
-                })),
+                }),
             )],
         }),
     })));
@@ -513,22 +513,22 @@ fn should_analyze_correctly_when_we_have_following_primitive_after_custom() {
             entries: vec![
                 (
                     "addr".to_string(),
-                    Box::new(AAstNodeTypeAnnot::Custom(AAstNodeTypeAnnotCustom {
+                    AAstNodeTypeAnnot::Custom(AAstNodeTypeAnnotCustom {
                         span: Span {
                             start: 92,
                             end: 100,
                         },
                         alias: "Address".to_string(),
-                    })),
+                    }),
                 ),
                 (
                     "id".to_string(),
-                    Box::new(AAstNodeTypeAnnot::Int(AAstNodeTypeAnnotPrim {
+                    AAstNodeTypeAnnot::Int(AAstNodeTypeAnnotPrim {
                         span: Span {
                             start: 107,
                             end: 111,
                         },
-                    })),
+                    }),
                 ),
             ],
         }),

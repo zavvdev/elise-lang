@@ -57,14 +57,14 @@ fn should_bind_flat_list() {
     let list_aast = AAstNodeLiteral::List(AAstNodeLiteralList {
         span: test_utils::span(),
         items: vec![
-            Box::new(AAstNodeLiteral::Int(AAstNodeLiteralPrim {
+            AAstNodeLiteral::Int(AAstNodeLiteralPrim {
                 lexeme: "1".to_string(),
                 span: test_utils::span(),
-            })),
-            Box::new(AAstNodeLiteral::Int(AAstNodeLiteralPrim {
+            }),
+            AAstNodeLiteral::Int(AAstNodeLiteralPrim {
                 lexeme: "2".to_string(),
                 span: test_utils::span(),
-            })),
+            }),
         ],
     });
 
@@ -100,19 +100,19 @@ fn should_bind_flat_list() {
 fn should_bind_nested_list() {
     let list_aast = AAstNodeLiteral::List(AAstNodeLiteralList {
         span: test_utils::span(),
-        items: vec![Box::new(AAstNodeLiteral::List(AAstNodeLiteralList {
+        items: vec![AAstNodeLiteral::List(AAstNodeLiteralList {
             span: test_utils::span(),
             items: vec![
-                Box::new(AAstNodeLiteral::Int(AAstNodeLiteralPrim {
+                AAstNodeLiteral::Int(AAstNodeLiteralPrim {
                     lexeme: "1".to_string(),
                     span: test_utils::span(),
-                })),
-                Box::new(AAstNodeLiteral::Int(AAstNodeLiteralPrim {
+                }),
+                AAstNodeLiteral::Int(AAstNodeLiteralPrim {
                     lexeme: "2".to_string(),
                     span: test_utils::span(),
-                })),
+                }),
             ],
-        }))],
+        })],
     });
 
     let result = DataBinder::new(&list_aast).bind().unwrap();
@@ -178,20 +178,20 @@ fn should_bind_flat_dict() {
                     span: test_utils::span(),
                     lexeme: "id".to_string(),
                 },
-                Box::new(AAstNodeLiteral::Int(AAstNodeLiteralPrim {
+                AAstNodeLiteral::Int(AAstNodeLiteralPrim {
                     lexeme: "1".to_string(),
                     span: test_utils::span(),
-                })),
+                }),
             ),
             (
                 AAstNodeLiteralDictKey {
                     span: test_utils::span(),
                     lexeme: "name".to_string(),
                 },
-                Box::new(AAstNodeLiteral::Str(AAstNodeLiteralPrim {
+                AAstNodeLiteral::Str(AAstNodeLiteralPrim {
                     lexeme: "John".to_string(),
                     span: test_utils::span(),
-                })),
+                }),
             ),
         ],
     });
@@ -233,20 +233,20 @@ fn should_bind_nested_dict() {
                     span: test_utils::span(),
                     lexeme: "id".to_string(),
                 },
-                Box::new(AAstNodeLiteral::Int(AAstNodeLiteralPrim {
+                AAstNodeLiteral::Int(AAstNodeLiteralPrim {
                     lexeme: "1".to_string(),
                     span: test_utils::span(),
-                })),
+                }),
             ),
             (
                 AAstNodeLiteralDictKey {
                     span: test_utils::span(),
                     lexeme: "name".to_string(),
                 },
-                Box::new(AAstNodeLiteral::Str(AAstNodeLiteralPrim {
+                AAstNodeLiteral::Str(AAstNodeLiteralPrim {
                     lexeme: "John".to_string(),
                     span: test_utils::span(),
-                })),
+                }),
             ),
         ],
     });
@@ -257,7 +257,7 @@ fn should_bind_nested_dict() {
                 span: test_utils::span(),
                 lexeme: "user".to_string(),
             },
-            Box::new(nested_dict),
+            nested_dict,
         )],
     });
 
@@ -322,39 +322,39 @@ fn should_bind_mixed_data() {
                     span: test_utils::span(),
                     lexeme: "id".to_string(),
                 },
-                Box::new(AAstNodeLiteral::Int(AAstNodeLiteralPrim {
+                AAstNodeLiteral::Int(AAstNodeLiteralPrim {
                     lexeme: "1".to_string(),
                     span: test_utils::span(),
-                })),
+                }),
             ),
             (
                 AAstNodeLiteralDictKey {
                     span: test_utils::span(),
                     lexeme: "name".to_string(),
                 },
-                Box::new(AAstNodeLiteral::Str(AAstNodeLiteralPrim {
+                AAstNodeLiteral::Str(AAstNodeLiteralPrim {
                     lexeme: "John".to_string(),
                     span: test_utils::span(),
-                })),
+                }),
             ),
             (
                 AAstNodeLiteralDictKey {
                     span: test_utils::span(),
                     lexeme: "address".to_string(),
                 },
-                Box::new(AAstNodeLiteral::Dict(AAstNodeLiteralDict {
+                AAstNodeLiteral::Dict(AAstNodeLiteralDict {
                     span: test_utils::span(),
                     entries: vec![(
                         AAstNodeLiteralDictKey {
                             span: test_utils::span(),
                             lexeme: "street".to_string(),
                         },
-                        Box::new(AAstNodeLiteral::Str(AAstNodeLiteralPrim {
+                        AAstNodeLiteral::Str(AAstNodeLiteralPrim {
                             span: test_utils::span(),
                             lexeme: "Washington St.".to_string(),
-                        })),
+                        }),
                     )],
-                })),
+                }),
             ),
         ],
     });
@@ -366,45 +366,45 @@ fn should_bind_mixed_data() {
                     span: test_utils::span(),
                     lexeme: "id".to_string(),
                 },
-                Box::new(AAstNodeLiteral::Int(AAstNodeLiteralPrim {
+                AAstNodeLiteral::Int(AAstNodeLiteralPrim {
                     lexeme: "2".to_string(),
                     span: test_utils::span(),
-                })),
+                }),
             ),
             (
                 AAstNodeLiteralDictKey {
                     span: test_utils::span(),
                     lexeme: "name".to_string(),
                 },
-                Box::new(AAstNodeLiteral::Str(AAstNodeLiteralPrim {
+                AAstNodeLiteral::Str(AAstNodeLiteralPrim {
                     lexeme: "Jane".to_string(),
                     span: test_utils::span(),
-                })),
+                }),
             ),
             (
                 AAstNodeLiteralDictKey {
                     span: test_utils::span(),
                     lexeme: "address".to_string(),
                 },
-                Box::new(AAstNodeLiteral::Dict(AAstNodeLiteralDict {
+                AAstNodeLiteral::Dict(AAstNodeLiteralDict {
                     span: test_utils::span(),
                     entries: vec![(
                         AAstNodeLiteralDictKey {
                             span: test_utils::span(),
                             lexeme: "street".to_string(),
                         },
-                        Box::new(AAstNodeLiteral::Str(AAstNodeLiteralPrim {
+                        AAstNodeLiteral::Str(AAstNodeLiteralPrim {
                             span: test_utils::span(),
                             lexeme: "Wall St.".to_string(),
-                        })),
+                        }),
                     )],
-                })),
+                }),
             ),
         ],
     });
     let data_aast = AAstNodeLiteral::List(AAstNodeLiteralList {
         span: test_utils::span(),
-        items: vec![Box::new(dict1), Box::new(dict2)],
+        items: vec![dict1, dict2],
     });
 
     let result = DataBinder::new(&data_aast).bind().unwrap();

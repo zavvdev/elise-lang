@@ -289,7 +289,7 @@ impl<'a> Harmony<'a> {
                     found: item.name(),
                 });
             };
-            aast_items.push(Box::new(data_node));
+            aast_items.push(data_node);
         }
 
         Ok(AAstNode::Literal(AAstNodeLiteral::List(
@@ -324,7 +324,7 @@ impl<'a> Harmony<'a> {
                     span: entry.0.span(),
                     lexeme: entry.0.lexeme(),
                 },
-                Box::new(data_node),
+                data_node,
             ));
         }
 
@@ -499,12 +499,7 @@ impl<'a> Harmony<'a> {
         let entries = ast_gen_record
             .entries
             .iter()
-            .map(|(key, annot)| {
-                Ok((
-                    key.lexeme(),
-                    Box::new(self.call_typedef__type_annot(annot)?),
-                ))
-            })
+            .map(|(key, annot)| Ok((key.lexeme(), self.call_typedef__type_annot(annot)?)))
             .collect::<Result<AAstNodeTypeAnnotRecordEntries, SemanalyzerErr>>()?;
 
         Ok(AAstNodeTypeAnnot::Record(AAstNodeTypeAnnotRecord {
@@ -599,7 +594,7 @@ impl<'a> Harmony<'a> {
             .body
             .iter()
             .skip(1)
-            .map(|ast_node| self.annotate_node(ast_node).map(Box::new))
+            .map(|ast_node| self.annotate_node(ast_node))
             .collect::<Result<Vec<_>, _>>()?;
 
         Ok(AAstNode::Call(AAstNodeCall::Get(AAstNodeCallGet {
@@ -679,7 +674,7 @@ impl<'a> Harmony<'a> {
         let arguments = call
             .body
             .iter()
-            .map(|ast_node| self.annotate_node(ast_node).map(Box::new))
+            .map(|ast_node| self.annotate_node(ast_node))
             .collect::<Result<Vec<_>, _>>()?;
 
         for arg in &arguments {

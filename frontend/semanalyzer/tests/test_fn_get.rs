@@ -212,12 +212,12 @@ fn should_access_data_by_int() {
         data_node: Box::new(AAstNode::SlotData(AAstNodeSlot {
             span: Span { start: 5, end: 10 },
         })),
-        data_access_nodes: vec![Box::new(AAstNode::Literal(AAstNodeLiteral::Int(
+        data_access_nodes: vec![AAstNode::Literal(AAstNodeLiteral::Int(
             AAstNodeLiteralPrim {
                 lexeme: "0".to_string(),
                 span: Span { start: 12, end: 13 },
             },
-        )))],
+        ))],
         type_binding_path: BindingPath::with_segments(vec![BindingPathSegment::AbstractIndex]),
         data_binding_path: BindingPath::with_segments(vec![BindingPathSegment::Index(0)]),
         return_type_binding: TypeBinding::with(&return_type_binding),
@@ -268,12 +268,12 @@ fn should_access_data_by_str() {
         data_node: Box::new(AAstNode::SlotData(AAstNodeSlot {
             span: Span { start: 5, end: 10 },
         })),
-        data_access_nodes: vec![Box::new(AAstNode::Literal(AAstNodeLiteral::Str(
+        data_access_nodes: vec![AAstNode::Literal(AAstNodeLiteral::Str(
             AAstNodeLiteralPrim {
                 lexeme: "name".to_string(),
                 span: Span { start: 12, end: 18 },
             },
-        )))],
+        ))],
         type_binding_path: BindingPath::with_segments(vec![BindingPathSegment::Field(
             "name".to_string(),
         )]),
@@ -310,18 +310,14 @@ fn should_access_data_by_int_and_str() {
             span: Span { start: 5, end: 10 },
         })),
         data_access_nodes: vec![
-            Box::new(AAstNode::Literal(AAstNodeLiteral::Int(
-                AAstNodeLiteralPrim {
-                    lexeme: "0".to_string(),
-                    span: Span { start: 12, end: 13 },
-                },
-            ))),
-            Box::new(AAstNode::Literal(AAstNodeLiteral::Str(
-                AAstNodeLiteralPrim {
-                    lexeme: "id".to_string(),
-                    span: Span { start: 15, end: 19 },
-                },
-            ))),
+            AAstNode::Literal(AAstNodeLiteral::Int(AAstNodeLiteralPrim {
+                lexeme: "0".to_string(),
+                span: Span { start: 12, end: 13 },
+            })),
+            AAstNode::Literal(AAstNodeLiteral::Str(AAstNodeLiteralPrim {
+                lexeme: "id".to_string(),
+                span: Span { start: 15, end: 19 },
+            })),
         ],
         type_binding_path: BindingPath::with_segments(vec![
             BindingPathSegment::AbstractIndex,

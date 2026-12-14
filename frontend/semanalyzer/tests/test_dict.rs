@@ -61,20 +61,20 @@ fn should_analyze_dict() {
                     span: Span { start: 2, end: 5 },
                     lexeme: "a".to_string(),
                 },
-                Box::new(AAstNodeLiteral::Int(AAstNodeLiteralPrim {
+                AAstNodeLiteral::Int(AAstNodeLiteralPrim {
                     lexeme: "42".to_string(),
                     span: Span { start: 6, end: 8 },
-                })),
+                }),
             ),
             (
                 AAstNodeLiteralDictKey {
                     span: Span { start: 10, end: 13 },
                     lexeme: "b".to_string(),
                 },
-                Box::new(AAstNodeLiteral::Str(AAstNodeLiteralPrim {
+                AAstNodeLiteral::Str(AAstNodeLiteralPrim {
                     lexeme: "hello".to_string(),
                     span: Span { start: 14, end: 21 },
-                })),
+                }),
             ),
         ],
     }));
@@ -99,29 +99,29 @@ fn should_analyze_nested_dict() {
                     span: Span { start: 2, end: 5 },
                     lexeme: "a".to_string(),
                 },
-                Box::new(AAstNodeLiteral::Int(AAstNodeLiteralPrim {
+                AAstNodeLiteral::Int(AAstNodeLiteralPrim {
                     lexeme: "42".to_string(),
                     span: Span { start: 6, end: 8 },
-                })),
+                }),
             ),
             (
                 AAstNodeLiteralDictKey {
                     span: Span { start: 10, end: 13 },
                     lexeme: "b".to_string(),
                 },
-                Box::new(AAstNodeLiteral::Dict(AAstNodeLiteralDict {
+                AAstNodeLiteral::Dict(AAstNodeLiteralDict {
                     span: Span { start: 14, end: 29 },
                     entries: vec![(
                         AAstNodeLiteralDictKey {
                             span: Span { start: 16, end: 19 },
                             lexeme: "c".to_string(),
                         },
-                        Box::new(AAstNodeLiteral::Str(AAstNodeLiteralPrim {
+                        AAstNodeLiteral::Str(AAstNodeLiteralPrim {
                             lexeme: "hello".to_string(),
                             span: Span { start: 20, end: 27 },
-                        })),
+                        }),
                     )],
-                })),
+                }),
             ),
         ],
     }));

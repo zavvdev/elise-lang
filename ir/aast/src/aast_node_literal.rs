@@ -33,7 +33,7 @@ pub struct AAstNodeLiteralList {
     #[getset(get_copy = "pub")]
     pub span: Span,
 
-    pub items: Vec<Box<AAstNodeLiteral>>,
+    pub items: Vec<AAstNodeLiteral>,
 }
 
 #[derive(Debug, PartialEq, CopyGetters)]
@@ -41,7 +41,7 @@ pub struct AAstNodeLiteralDict {
     #[getset(get_copy = "pub")]
     pub span: Span,
 
-    pub entries: Vec<(AAstNodeLiteralDictKey, Box<AAstNodeLiteral>)>,
+    pub entries: Vec<(AAstNodeLiteralDictKey, AAstNodeLiteral)>,
 }
 
 #[derive(Debug, PartialEq, CloneGetters)]

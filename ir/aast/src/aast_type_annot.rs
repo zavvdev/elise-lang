@@ -45,7 +45,7 @@ pub struct AAstNodeTypeAnnotCustom {
 //
 // ==================================================================
 
-pub type AAstNodeTypeAnnotRecordEntries = Vec<(String, Box<AAstNodeTypeAnnot>)>;
+pub type AAstNodeTypeAnnotRecordEntries = Vec<(String, AAstNodeTypeAnnot)>;
 
 #[derive(Debug, PartialEq, Clone, CopyGetters)]
 pub struct AAstNodeTypeAnnotRecord {

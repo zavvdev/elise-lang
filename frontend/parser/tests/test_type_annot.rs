@@ -181,22 +181,22 @@ fn should_parse_with_record_generic() {
                 lexeme: "id".to_string(),
                 span: Span { start: 8, end: 12 },
             },
-            Box::new(AstNodeTypeAnnot {
+            AstNodeTypeAnnot {
                 span: Span { start: 13, end: 17 },
                 lexeme: "Int".to_string(),
                 generic: None,
-            }),
+            },
         ),
         (
             AstNodeTypeAnnotRecordKey {
                 lexeme: "name".to_string(),
                 span: Span { start: 19, end: 25 },
             },
-            Box::new(AstNodeTypeAnnot {
+            AstNodeTypeAnnot {
                 span: Span { start: 26, end: 30 },
                 lexeme: "Str".to_string(),
                 generic: None,
-            }),
+            },
         ),
     ];
 
@@ -225,22 +225,22 @@ fn should_parse_with_record_generic_compact() {
                 lexeme: "id".to_string(),
                 span: Span { start: 7, end: 11 },
             },
-            Box::new(AstNodeTypeAnnot {
+            AstNodeTypeAnnot {
                 span: Span { start: 11, end: 15 },
                 lexeme: "Int".to_string(),
                 generic: None,
-            }),
+            },
         ),
         (
             AstNodeTypeAnnotRecordKey {
                 lexeme: "name".to_string(),
                 span: Span { start: 16, end: 22 },
             },
-            Box::new(AstNodeTypeAnnot {
+            AstNodeTypeAnnot {
                 span: Span { start: 22, end: 26 },
                 lexeme: "Str".to_string(),
                 generic: None,
-            }),
+            },
         ),
     ];
 
@@ -300,11 +300,11 @@ fn should_parse_with_nested_record_generics() {
             lexeme: "street".to_string(),
             span: Span { start: 37, end: 45 },
         },
-        Box::new(AstNodeTypeAnnot {
+        AstNodeTypeAnnot {
             span: Span { start: 46, end: 50 },
             lexeme: "Str".to_string(),
             generic: None,
-        }),
+        },
     )];
 
     let record = vec![
@@ -313,18 +313,18 @@ fn should_parse_with_nested_record_generics() {
                 lexeme: "id".to_string(),
                 span: Span { start: 8, end: 12 },
             },
-            Box::new(AstNodeTypeAnnot {
+            AstNodeTypeAnnot {
                 span: Span { start: 13, end: 17 },
                 lexeme: "Int".to_string(),
                 generic: None,
-            }),
+            },
         ),
         (
             AstNodeTypeAnnotRecordKey {
                 lexeme: "address".to_string(),
                 span: Span { start: 19, end: 28 },
             },
-            Box::new(AstNodeTypeAnnot {
+            AstNodeTypeAnnot {
                 span: Span { start: 29, end: 53 },
                 lexeme: "Dict".to_string(),
                 generic: Some(AstNodeTypeAnnotGeneric::Record(
@@ -333,7 +333,7 @@ fn should_parse_with_nested_record_generics() {
                         span: Span { start: 34, end: 52 },
                     },
                 )),
-            }),
+            },
         ),
     ];
 
