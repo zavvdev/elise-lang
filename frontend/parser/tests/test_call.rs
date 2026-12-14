@@ -22,25 +22,25 @@ fn should_parse_with_no_arguments() {
 fn should_parse_with_arguments() {
     let ast = Prelude::new(".add(2 .div(4 2))".as_bytes()).parse();
     let nested_children = vec![
-        Box::new(AstNode::Expr(AstNodeExpr::Int(AstNodeExprPrim {
+        AstNode::Expr(AstNodeExpr::Int(AstNodeExprPrim {
             lexeme: "4".to_string(),
             span: Span { start: 12, end: 13 },
-        }))),
-        Box::new(AstNode::Expr(AstNodeExpr::Int(AstNodeExprPrim {
+        })),
+        AstNode::Expr(AstNodeExpr::Int(AstNodeExprPrim {
             lexeme: "2".to_string(),
             span: Span { start: 14, end: 15 },
-        }))),
+        })),
     ];
     let body = vec![
-        Box::new(AstNode::Expr(AstNodeExpr::Int(AstNodeExprPrim {
+        AstNode::Expr(AstNodeExpr::Int(AstNodeExprPrim {
             lexeme: "2".to_string(),
             span: Span { start: 5, end: 6 },
-        }))),
-        Box::new(AstNode::Expr(AstNodeExpr::Call(AstNodeExprCall {
+        })),
+        AstNode::Expr(AstNodeExpr::Call(AstNodeExprCall {
             lexeme: "div".to_string(),
             span: Span { start: 7, end: 16 },
             body: nested_children,
-        }))),
+        })),
     ];
     assert_eq!(
         ast,

@@ -24,10 +24,10 @@ fn should_parse_nested_empty() {
         ast,
         Ok(vec![AstNode::Expr(AstNodeExpr::List(AstNodeExprList {
             span: Span { start: 0, end: 4 },
-            items: vec![Box::new(AstNodeExpr::List(AstNodeExprList {
+            items: vec![AstNodeExpr::List(AstNodeExprList {
                 span: Span { start: 1, end: 3 },
                 items: vec![],
-            }))],
+            })],
         }))])
     );
 }
@@ -40,22 +40,22 @@ fn should_parse_non_empty() {
         Ok(vec![AstNode::Expr(AstNodeExpr::List(AstNodeExprList {
             span: Span { start: 0, end: 25 },
             items: vec![
-                Box::new(AstNodeExpr::Int(AstNodeExprPrim {
+                AstNodeExpr::Int(AstNodeExprPrim {
                     lexeme: "1".to_string(),
                     span: Span { start: 1, end: 2 },
-                })),
-                Box::new(AstNodeExpr::Str(AstNodeExprPrim {
+                }),
+                AstNodeExpr::Str(AstNodeExprPrim {
                     lexeme: "hello".to_string(),
                     span: Span { start: 4, end: 11 },
-                })),
-                Box::new(AstNodeExpr::Null(AstNodeExprPrim {
+                }),
+                AstNodeExpr::Null(AstNodeExprPrim {
                     lexeme: "null".to_string(),
                     span: Span { start: 13, end: 17 },
-                })),
-                Box::new(AstNodeExpr::Bool(AstNodeExprPrim {
+                }),
+                AstNodeExpr::Bool(AstNodeExprPrim {
                     lexeme: "false".to_string(),
                     span: Span { start: 19, end: 24 },
-                }))
+                })
             ],
         }))])
     );

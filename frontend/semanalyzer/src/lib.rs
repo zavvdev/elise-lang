@@ -262,10 +262,10 @@ impl<'a> Harmony<'a> {
         // which is fine, because on the type validation level this code
         // will be rejected since we have no possibility to express
         // list item as a union type.
-        let mut item_type: Option<&Box<AstNodeExpr>> = None;
+        let mut item_type: Option<&AstNodeExpr> = None;
         for item in &list.items {
             if let Some(ty) = item_type
-                && discriminant(&**item) != discriminant(ty)
+                && discriminant(item) != discriminant(ty)
             {
                 return Err(SemanalyzerErr::InconsistentListItems { span: item.span() });
             }
@@ -379,8 +379,8 @@ impl<'a> Harmony<'a> {
         let (Some(first), Some(second)) = (call.body.first(), call.body.last()) else {
             return Err(arity_mismatch());
         };
-        let first_arg = &**first;
-        let second_arg = &**second;
+        let first_arg = first;
+        let second_arg = second;
 
         let identifier = expect_identifier_ast_node(first_arg)?;
 
@@ -575,7 +575,7 @@ impl<'a> Harmony<'a> {
         // Skip the first element because it's a data being accessed
         // and we need only access path here which is the rest of the
         // arguments after the first one.
-        let access_args = call.body.iter().skip(1).map(|n| &**n).collect();
+        let access_args = call.body.iter().skip(1).collect();
 
         let type_access_path = Self::call_get__build_binding_path(&access_args, true)?;
         let data_access_path = Self::call_get__build_binding_path(&access_args, false)?;

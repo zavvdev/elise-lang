@@ -40,10 +40,10 @@ fn should_parse_non_empty() {
             span: Span { start: 22, end: 25 },
             lexeme: "a".to_string(),
         },
-        Box::new(AstNodeExpr::Int(AstNodeExprPrim {
+        AstNodeExpr::Int(AstNodeExprPrim {
             lexeme: "1".to_string(),
             span: Span { start: 26, end: 27 },
-        })),
+        }),
     );
 
     let pair_2 = (
@@ -51,10 +51,10 @@ fn should_parse_non_empty() {
             span: Span { start: 49, end: 52 },
             lexeme: "b".to_string(),
         },
-        Box::new(AstNodeExpr::Float(AstNodeExprPrim {
+        AstNodeExpr::Float(AstNodeExprPrim {
             lexeme: "2.3".to_string(),
             span: Span { start: 53, end: 56 },
-        })),
+        }),
     );
 
     let pair_3 = (
@@ -62,10 +62,10 @@ fn should_parse_non_empty() {
             span: Span { start: 78, end: 81 },
             lexeme: "c".to_string(),
         },
-        Box::new(AstNodeExpr::Bool(AstNodeExprPrim {
+        AstNodeExpr::Bool(AstNodeExprPrim {
             lexeme: "false".to_string(),
             span: Span { start: 82, end: 87 },
-        })),
+        }),
     );
 
     let pair_4 = (
@@ -76,13 +76,13 @@ fn should_parse_non_empty() {
             },
             lexeme: "d".to_string(),
         },
-        Box::new(AstNodeExpr::Null(AstNodeExprPrim {
+        AstNodeExpr::Null(AstNodeExprPrim {
             lexeme: "null".to_string(),
             span: Span {
                 start: 113,
                 end: 117,
             },
-        })),
+        }),
     );
 
     let pair_5 = (
@@ -93,19 +93,19 @@ fn should_parse_non_empty() {
             },
             lexeme: "e".to_string(),
         },
-        Box::new(AstNodeExpr::List(AstNodeExprList {
+        AstNodeExpr::List(AstNodeExprList {
             span: Span {
                 start: 143,
                 end: 146,
             },
-            items: vec![Box::new(AstNodeExpr::Int(AstNodeExprPrim {
+            items: vec![AstNodeExpr::Int(AstNodeExprPrim {
                 span: Span {
                     start: 144,
                     end: 145,
                 },
                 lexeme: "1".to_string(),
-            }))],
-        })),
+            })],
+        }),
     );
 
     let pair_6 = (
@@ -116,7 +116,7 @@ fn should_parse_non_empty() {
             },
             lexeme: "f".to_string(),
         },
-        Box::new(AstNodeExpr::Dict(AstNodeExprDict {
+        AstNodeExpr::Dict(AstNodeExprDict {
             span: Span {
                 start: 172,
                 end: 192,
@@ -129,15 +129,15 @@ fn should_parse_non_empty() {
                     },
                     lexeme: "a2".to_string(),
                 },
-                Box::new(AstNodeExpr::Ident(AstNodeExprPrim {
+                AstNodeExpr::Ident(AstNodeExprPrim {
                     span: Span {
                         start: 180,
                         end: 190,
                     },
                     lexeme: "some-value".to_string(),
-                })),
+                }),
             )],
-        })),
+        }),
     );
 
     let pair_7 = (
@@ -148,7 +148,7 @@ fn should_parse_non_empty() {
             },
             lexeme: "g".to_string(),
         },
-        Box::new(AstNodeExpr::Dict(AstNodeExprDict {
+        AstNodeExpr::Dict(AstNodeExprDict {
             span: Span {
                 start: 217,
                 end: 224,
@@ -161,15 +161,15 @@ fn should_parse_non_empty() {
                     },
                     lexeme: "a".to_string(),
                 },
-                Box::new(AstNodeExpr::Int(AstNodeExprPrim {
+                AstNodeExpr::Int(AstNodeExprPrim {
                     span: Span {
                         start: 222,
                         end: 223,
                     },
                     lexeme: "2".to_string(),
-                })),
+                }),
             )],
-        })),
+        }),
     );
 
     assert_eq!(

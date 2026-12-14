@@ -78,7 +78,7 @@ pub struct AstNodeExprCall {
     #[getset(get_copy = "pub")]
     pub span: Span,
 
-    pub body: Vec<Box<AstNode>>,
+    pub body: Vec<AstNode>,
 }
 
 // Common descriptor for primitives:
@@ -97,7 +97,7 @@ pub struct AstNodeExprList {
     #[getset(get_copy = "pub")]
     pub span: Span,
 
-    pub items: Vec<Box<AstNodeExpr>>,
+    pub items: Vec<AstNodeExpr>,
 }
 
 #[derive(Debug, PartialEq, CopyGetters, CloneGetters)]
@@ -114,7 +114,7 @@ pub struct AstNodeExprDict {
     #[getset(get_copy = "pub")]
     pub span: Span,
 
-    pub entries: Vec<(AstNodeExprDictKey, Box<AstNodeExpr>)>,
+    pub entries: Vec<(AstNodeExprDictKey, AstNodeExpr)>,
 }
 
 // ==================================================================

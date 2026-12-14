@@ -206,33 +206,23 @@ impl BindingPath {
     /// so there is nothing to replace.
     #[must_use]
     pub fn indexes_into_abstract(&self) -> Option<Self> {
-        // Get all positions of Index variants.
-        let indices: Vec<usize> = self
+        if !self
             .0
             .iter()
-            .enumerate()
-            .filter_map(|(idx, msg)| matches!(msg, BindingPathSegment::Index(..)).then_some(idx))
-            .collect();
-
-        if indices.is_empty() {
+            .any(|segment| matches!(segment, BindingPathSegment::Index(..)))
+        {
             return None;
         }
 
-        // Create a new path with Index variants replaced.
-        let next_path = self
-            .0
-            .iter()
-            .enumerate()
-            .map(|(idx, segment)| {
-                if indices.contains(&idx) {
-                    BindingPathSegment::AbstractIndex
-                } else {
-                    segment.clone()
-                }
-            })
-            .collect::<Vec<BindingPathSegment>>();
-
-        Some(Self(next_path))
+        Some(Self(
+            self.0
+                .iter()
+                .map(|segment| match segment {
+                    BindingPathSegment::Index(..) => BindingPathSegment::AbstractIndex,
+                    other => other.clone(),
+                })
+                .collect(),
+        ))
     }
 
     #[must_use]

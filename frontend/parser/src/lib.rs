@@ -81,30 +81,24 @@ impl<'a> Prelude<'a> {
     /// This function was decomposed from parse function in order
     /// to be able to handle `AstNode` differently in some cases.
     fn get_node_from_char(&mut self, c: u8) -> Result<Option<AstNode>, ParserErr> {
-        if Self::is_separator(c) {
-            self.advance();
-            Ok(None)
-        } else if self.call__is_start(c) {
-            self.call__consume()
-        } else if self.slot__is_start(c) {
-            self.slot__consume()
-        } else if Self::number__is_start(c) {
-            self.number__consume()
-        } else if Self::string__is_start(c) {
-            self.string__consume()
-        } else if self.list__is_start(c) {
-            self.list__consume()
-        } else if self.dict__is_start(c) {
-            self.dict__consume()
-        } else if Self::type_annot__is_start(c) {
-            self.type_annot__consume()
+        match c {
+            _ if Self::is_separator(c) => {
+                self.advance();
+                Ok(None)
+            }
+            _ if self.call__is_start(c) => self.call__consume(),
+            _ if self.slot__is_start(c) => self.slot__consume(),
+            _ if Self::number__is_start(c) => self.number__consume(),
+            _ if Self::string__is_start(c) => self.string__consume(),
+            _ if self.list__is_start(c) => self.list__consume(),
+            _ if self.dict__is_start(c) => self.dict__consume(),
+            _ if Self::type_annot__is_start(c) => self.type_annot__consume(),
 
-        // Matching identifier should be at the very end
-        // since it matches any character.
-        } else if Self::identifier__is_start(c) {
-            self.identifier__consume()
-        } else {
-            Err(self.fail(ParserErr::UnexpTok, None))
+            // Matching identifier should be at the very end
+            // since it matches any character.
+            _ if Self::identifier__is_start(c) => self.identifier__consume(),
+
+            _ => Err(self.fail(ParserErr::UnexpTok, None)),
         }
     }
 
@@ -418,7 +412,7 @@ impl<'a> Prelude<'a> {
     fn list__consume(&mut self) -> Result<Option<AstNode>, ParserErr> {
         let start = self.tok_pos;
         self.advance();
-        let mut items: Vec<Box<AstNodeExpr>> = vec![];
+        let mut items: Vec<AstNodeExpr> = vec![];
 
         while let Some(c) = self.peek() {
             let Ok(is_end) = self.list__check_end(c) else {
@@ -431,7 +425,7 @@ impl<'a> Prelude<'a> {
             if let Some(node) = self.get_node_from_char(c)? {
                 match node {
                     // List items must contain only expression nodes.
-                    AstNode::Expr(expr) => items.push(Box::new(expr)),
+                    AstNode::Expr(expr) => items.push(expr),
                     AstNode::TypeAnnot(_) => {
                         return Err(self.fail(ParserErr::UnexpListItem, Some(node.span().start)));
                     }
@@ -482,7 +476,7 @@ impl<'a> Prelude<'a> {
         let start = self.tok_pos;
         self.advance();
 
-        let mut entries: Vec<(AstNodeExprDictKey, Box<AstNodeExpr>)> = vec![];
+        let mut entries: Vec<(AstNodeExprDictKey, AstNodeExpr)> = vec![];
         let mut key: Option<AstNodeExprDictKey> = None;
         let mut last_key_tok_pos: usize = self.tok_pos;
 
@@ -526,7 +520,7 @@ impl<'a> Prelude<'a> {
                         },
                     });
                 }
-                Some(k) => entries.push((k, Box::new(expr))),
+                Some(k) => entries.push((k, expr)),
             }
         }
 
@@ -599,7 +593,7 @@ impl<'a> Prelude<'a> {
             return Err(self.fail(ParserErr::MissingCallParens, Some(self.tok_pos - 1)));
         }
 
-        let mut body: Vec<Box<AstNode>> = vec![];
+        let mut body: Vec<AstNode> = vec![];
 
         // Consume function arguments.
         while let Some(c) = self.peek() {
@@ -613,7 +607,7 @@ impl<'a> Prelude<'a> {
             }
 
             if let Some(node) = self.get_node_from_char(c)? {
-                body.push(Box::new(node));
+                body.push(node);
             }
         }
 
