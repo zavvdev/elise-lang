@@ -1,5 +1,6 @@
 use std::collections::HashMap;
 
+use elise_frontend_semanalyzer::AnalysisTarget;
 use elise_ir_aast::{
     AAstNode, AAstNodeCall, AAstNodeCallGet,
     aast_node_literal::{AAstNodeLiteral, AAstNodeLiteralPrim},
@@ -16,7 +17,7 @@ use indexmap::IndexMap;
 
 mod common;
 
-const TYPEDEF_MODE: bool = false;
+const ANALYSIS_TARGET: AnalysisTarget = AnalysisTarget::Source;
 
 // ==================================================================
 //
@@ -27,14 +28,14 @@ const TYPEDEF_MODE: bool = false;
 #[test]
 fn should_fail_with_arity_mismatch() {
     let mut type_bindings_map = HashMap::new();
-    let result = semanalyze(".get()", &mut type_bindings_map, TYPEDEF_MODE);
+    let result = semanalyze(".get()", &mut type_bindings_map, ANALYSIS_TARGET);
     assert!(matches!(result, Err(SemanalyzerErr::ArityMismatch { .. })));
 }
 
 #[test]
 fn should_fail_for_invalid_arg() {
     let mut type_bindings_map = HashMap::new();
-    let result = semanalyze(".get(:Int)", &mut type_bindings_map, TYPEDEF_MODE);
+    let result = semanalyze(".get(:Int)", &mut type_bindings_map, ANALYSIS_TARGET);
     assert_eq!(
         result,
         Err(SemanalyzerErr::UnexpNode {
@@ -48,7 +49,7 @@ fn should_fail_for_invalid_arg() {
 #[test]
 fn should_fail_if_no_typedef_for_slot() {
     let mut type_bindings_map = HashMap::new();
-    let result = semanalyze(".get(@data)", &mut type_bindings_map, TYPEDEF_MODE);
+    let result = semanalyze(".get(@data)", &mut type_bindings_map, ANALYSIS_TARGET);
     assert!(matches!(
         result,
         Err(SemanalyzerErr::MissingTypeDefinition { .. })
@@ -61,7 +62,7 @@ fn should_fail_if_cannot_infer_type() {
     let result = semanalyze(
         ".get(.typedef(A :Int))",
         &mut type_bindings_map,
-        TYPEDEF_MODE,
+        ANALYSIS_TARGET,
     );
     assert!(matches!(
         result,
@@ -72,7 +73,7 @@ fn should_fail_if_cannot_infer_type() {
 #[test]
 fn should_fail_for_type_annot_in_path() {
     let mut type_bindings_map = type_bindings_map();
-    let result = semanalyze(".get(@data, :Int)", &mut type_bindings_map, TYPEDEF_MODE);
+    let result = semanalyze(".get(@data, :Int)", &mut type_bindings_map, ANALYSIS_TARGET);
     assert_eq!(
         result,
         Err(SemanalyzerErr::UnexpNode {
@@ -89,7 +90,7 @@ fn should_fail_for_other_than_int_or_str_in_path() {
     let result = semanalyze(
         ".get(@data, [1, 2, 3])",
         &mut type_bindings_map,
-        TYPEDEF_MODE,
+        ANALYSIS_TARGET,
     );
     assert_eq!(
         result,
@@ -107,7 +108,7 @@ fn should_fail_if_accessing_not_resolvable() {
     let result = semanalyze(
         ".get(@data, 0, 1, 2, 3)",
         &mut type_bindings_map,
-        TYPEDEF_MODE,
+        ANALYSIS_TARGET,
     );
     assert!(matches!(
         result,
@@ -118,7 +119,7 @@ fn should_fail_if_accessing_not_resolvable() {
 #[test]
 fn should_fail_if_list_index_is_signed_int() {
     let mut type_bindings_map = type_bindings_map();
-    let result = semanalyze(".get(@data, -1)", &mut type_bindings_map, TYPEDEF_MODE);
+    let result = semanalyze(".get(@data, -1)", &mut type_bindings_map, ANALYSIS_TARGET);
     assert!(matches!(result, Err(SemanalyzerErr::InvalListIndex { .. })));
 }
 
@@ -128,7 +129,7 @@ fn should_fail_if_list_index_is_int_overflow() {
     let result = semanalyze(
         ".get(@data, 67346723678462376478236784678236874623876487236874628376487236874623874687)",
         &mut type_bindings_map,
-        TYPEDEF_MODE,
+        ANALYSIS_TARGET,
     );
     assert!(matches!(result, Err(SemanalyzerErr::NumberOverflow { .. })));
 }
@@ -163,7 +164,7 @@ fn should_accept_a_single_data_arg() {
         TypeBinding::with(&data_slot_bindings),
     );
 
-    let result = semanalyze(".get(@data)", &mut type_bindings_map, TYPEDEF_MODE);
+    let result = semanalyze(".get(@data)", &mut type_bindings_map, ANALYSIS_TARGET);
 
     let expected_result = vec![AAstNode::Call(AAstNodeCall::Get(AAstNodeCallGet {
         span: Span { start: 0, end: 11 },
@@ -182,7 +183,7 @@ fn should_accept_a_single_data_arg() {
 #[test]
 fn should_access_data_by_int() {
     let mut type_bindings_map = type_bindings_map();
-    let result = semanalyze(".get(@data, 0)", &mut type_bindings_map, TYPEDEF_MODE);
+    let result = semanalyze(".get(@data, 0)", &mut type_bindings_map, ANALYSIS_TARGET);
 
     let mut return_type_binding = IndexMap::new();
     return_type_binding.insert(
@@ -251,7 +252,7 @@ fn should_access_data_by_str() {
     let result = semanalyze(
         r#".get(@data, "name")"#,
         &mut type_bindings_map,
-        TYPEDEF_MODE,
+        ANALYSIS_TARGET,
     );
 
     let mut return_type_binding = IndexMap::new();
@@ -288,7 +289,7 @@ fn should_access_data_by_int_and_str() {
     let result = semanalyze(
         r#".get(@data, 0, "id")"#,
         &mut type_bindings_map,
-        TYPEDEF_MODE,
+        ANALYSIS_TARGET,
     );
 
     let mut return_type_binding = IndexMap::new();

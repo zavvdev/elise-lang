@@ -55,6 +55,12 @@ use elise_shared_types::Name;
 
 use crate::matchers::{expect_identifier_ast_node, expect_list_index, expect_type_annot_ast_node};
 
+#[derive(PartialEq)]
+pub enum AnalysisTarget {
+    Schema,
+    Source,
+}
+
 pub struct Harmony<'a> {
     pub ast: &'a Vec<AstNode>,
 
@@ -69,22 +75,19 @@ pub struct Harmony<'a> {
     // code file.
     pub type_bindings: &'a mut AliasedTypeBindings,
 
-    // Instruct semanalyzer to limit analysis to
-    // type definitions only. Set to `true` for
-    // the case of .elt files analysis.
-    pub typedef_mode: bool,
+    pub analysis_target: AnalysisTarget,
 }
 
 impl<'a> Harmony<'a> {
     pub fn new(
         ast: &'a Vec<AstNode>,
         global_type_bindings: &'a mut AliasedTypeBindings,
-        typedef_mode: bool,
+        analysis_target: AnalysisTarget,
     ) -> Self {
         Self {
             ast,
             type_bindings: global_type_bindings,
-            typedef_mode,
+            analysis_target,
         }
     }
 
@@ -120,7 +123,7 @@ impl<'a> Harmony<'a> {
         match aast_node {
             AAstNode::Call(AAstNodeCall::Typedef { .. }) => Ok(()),
             node => {
-                if self.typedef_mode {
+                if self.analysis_target == AnalysisTarget::Schema {
                     return Err(SemanalyzerErr::TypedefContextViolation { span: node.span() });
                 }
                 Ok(())

@@ -1,5 +1,6 @@
 use std::collections::HashMap;
 
+use elise_frontend_semanalyzer::AnalysisTarget;
 use elise_ir_aast::aast_type_annot::{
     AAstNodeTypeAnnot, AAstNodeTypeAnnotCustom, AAstNodeTypeAnnotList, AAstNodeTypeAnnotPrim,
     AAstNodeTypeAnnotRecord,
@@ -22,12 +23,12 @@ mod common;
 //
 // ==================================================================
 
-const TYPEDEF_MODE: bool = true;
+const ANALYSIS_TARGET: AnalysisTarget = AnalysisTarget::Schema;
 
 #[test]
 fn should_fail_for_non_type_annot_nodes() {
     let mut type_bindings_map = HashMap::new();
-    let result = semanalyze("@data", &mut type_bindings_map, TYPEDEF_MODE);
+    let result = semanalyze("@data", &mut type_bindings_map, ANALYSIS_TARGET);
     assert!(matches!(
         result,
         Err(SemanalyzerErr::TypedefContextViolation { .. })
@@ -40,7 +41,7 @@ fn should_fail_for_invalid_number_of_arguments() {
     let result = semanalyze(
         ".typedef(Age :Int :Int)",
         &mut type_bindings_map,
-        TYPEDEF_MODE,
+        ANALYSIS_TARGET,
     );
     assert!(matches!(result, Err(SemanalyzerErr::ArityMismatch { .. })));
 }
@@ -48,7 +49,11 @@ fn should_fail_for_invalid_number_of_arguments() {
 #[test]
 fn should_fail_if_first_arg_is_not_ident() {
     let mut type_bindings_map = HashMap::new();
-    let result = semanalyze(".typedef(:Int :Int)", &mut type_bindings_map, TYPEDEF_MODE);
+    let result = semanalyze(
+        ".typedef(:Int :Int)",
+        &mut type_bindings_map,
+        ANALYSIS_TARGET,
+    );
     assert_eq!(
         result,
         Err(SemanalyzerErr::UnexpNode {
@@ -62,7 +67,7 @@ fn should_fail_if_first_arg_is_not_ident() {
 #[test]
 fn should_fail_if_second_arg_is_not_type_annot() {
     let mut type_bindings_map = HashMap::new();
-    let result = semanalyze(".typedef(Age Age)", &mut type_bindings_map, TYPEDEF_MODE);
+    let result = semanalyze(".typedef(Age Age)", &mut type_bindings_map, ANALYSIS_TARGET);
     assert_eq!(
         result,
         Err(SemanalyzerErr::UnexpNode {
@@ -88,7 +93,12 @@ fn should_fail_if_second_arg_is_not_type_annot() {
 #[test]
 fn should_analyze_int_aliasing() {
     let mut type_bindings_map = HashMap::new();
-    let aast = semanalyze(".typedef(Age :Int)", &mut type_bindings_map, TYPEDEF_MODE).unwrap();
+    let aast = semanalyze(
+        ".typedef(Age :Int)",
+        &mut type_bindings_map,
+        ANALYSIS_TARGET,
+    )
+    .unwrap();
 
     let mut expected_type_binding = TypeBinding::new();
     let mut expected_type_bindings_map: AliasedTypeBindings = HashMap::new();
@@ -121,7 +131,7 @@ fn should_fail_if_int_has_generic() {
     let result = semanalyze(
         ".typedef(Age :Int<:Int>)",
         &mut type_bindings_map,
-        TYPEDEF_MODE,
+        ANALYSIS_TARGET,
     );
     assert_eq!(
         result,
@@ -148,7 +158,12 @@ fn should_fail_if_int_has_generic() {
 #[test]
 fn should_analyze_str_aliasing() {
     let mut type_bindings_map = HashMap::new();
-    let aast = semanalyze(".typedef(Test :Str)", &mut type_bindings_map, TYPEDEF_MODE).unwrap();
+    let aast = semanalyze(
+        ".typedef(Test :Str)",
+        &mut type_bindings_map,
+        ANALYSIS_TARGET,
+    )
+    .unwrap();
 
     let mut expected_type_binding = TypeBinding::new();
     let mut expected_type_bindings_map: AliasedTypeBindings = HashMap::new();
@@ -181,7 +196,7 @@ fn should_fail_if_str_has_generic() {
     let result = semanalyze(
         ".typedef(Test :Str<:Int>)",
         &mut type_bindings_map,
-        TYPEDEF_MODE,
+        ANALYSIS_TARGET,
     );
     assert_eq!(
         result,
@@ -211,7 +226,7 @@ fn should_analyze_list_aliasing() {
     let aast = semanalyze(
         ".typedef(Data :List<:Int>)",
         &mut type_bindings_map,
-        TYPEDEF_MODE,
+        ANALYSIS_TARGET,
     )
     .unwrap();
 
@@ -254,7 +269,11 @@ fn should_analyze_list_aliasing() {
 #[test]
 fn should_fail_if_list_has_no_generic() {
     let mut type_bindings_map = HashMap::new();
-    let result = semanalyze(".typedef(Age :List)", &mut type_bindings_map, TYPEDEF_MODE);
+    let result = semanalyze(
+        ".typedef(Age :List)",
+        &mut type_bindings_map,
+        ANALYSIS_TARGET,
+    );
     assert!(matches!(result, Err(SemanalyzerErr::MissingGeneric { .. })));
 }
 
@@ -264,7 +283,7 @@ fn should_fail_if_list_has_invalid_generic() {
     let result = semanalyze(
         r#".typedef(Age :List<{ "id" :Int }>)"#,
         &mut type_bindings_map,
-        TYPEDEF_MODE,
+        ANALYSIS_TARGET,
     );
     assert!(matches!(result, Err(SemanalyzerErr::InvalGeneric { .. })));
 }
@@ -287,7 +306,7 @@ fn should_analyze_record_aliasing() {
     let aast = semanalyze(
         r#".typedef (User :Record<{ "id" :Int }>)"#,
         &mut type_bindings_map,
-        TYPEDEF_MODE,
+        ANALYSIS_TARGET,
     )
     .unwrap();
 
@@ -336,7 +355,7 @@ fn should_fail_if_record_has_no_generic() {
     let result = semanalyze(
         ".typedef(User :Record)",
         &mut type_bindings_map,
-        TYPEDEF_MODE,
+        ANALYSIS_TARGET,
     );
     assert!(matches!(result, Err(SemanalyzerErr::MissingGeneric { .. })));
 }
@@ -347,7 +366,7 @@ fn should_fail_if_record_has_invalid_generic() {
     let result = semanalyze(
         ".typedef(Age :Record<:Int>)",
         &mut type_bindings_map,
-        TYPEDEF_MODE,
+        ANALYSIS_TARGET,
     );
     assert!(matches!(result, Err(SemanalyzerErr::InvalGeneric { .. })));
 }
@@ -370,7 +389,7 @@ fn should_fail_if_custom_alias_has_generic() {
     let result = semanalyze(
         ".typedef(Age :Some<:Int>)",
         &mut type_bindings_map,
-        TYPEDEF_MODE,
+        ANALYSIS_TARGET,
     );
     assert_eq!(
         result,
@@ -385,14 +404,22 @@ fn should_fail_if_custom_alias_has_generic() {
 #[test]
 fn should_fail_if_custom_is_aliasing_undefined() {
     let mut type_bindings_map = HashMap::new();
-    let result = semanalyze(".typedef(Age :Some)", &mut type_bindings_map, TYPEDEF_MODE);
+    let result = semanalyze(
+        ".typedef(Age :Some)",
+        &mut type_bindings_map,
+        ANALYSIS_TARGET,
+    );
     assert!(matches!(result, Err(SemanalyzerErr::UnknType { .. })));
 }
 
 #[test]
 fn should_fail_if_custom_aliasing_itself() {
     let mut type_bindings_map = HashMap::new();
-    let result = semanalyze(".typedef(Age :Age)", &mut type_bindings_map, TYPEDEF_MODE);
+    let result = semanalyze(
+        ".typedef(Age :Age)",
+        &mut type_bindings_map,
+        ANALYSIS_TARGET,
+    );
     assert!(matches!(result, Err(SemanalyzerErr::UnknType { .. })));
 }
 
@@ -402,7 +429,7 @@ fn should_fail_if_custom_aliasing_itself_deep() {
     let result = semanalyze(
         r#".typedef(Age :Record<{ "some" :Age }>)"#,
         &mut type_bindings_map,
-        TYPEDEF_MODE,
+        ANALYSIS_TARGET,
     );
     assert!(matches!(result, Err(SemanalyzerErr::UnknType { .. })));
 }
@@ -416,7 +443,7 @@ fn should_analyze_correctly_when_we_have_following_primitive_after_custom() {
         .typedef (Row :Record<{ "addr" :Address, "id" :Int }>)
         "#,
         &mut type_bindings_map,
-        TYPEDEF_MODE,
+        ANALYSIS_TARGET,
     )
     .unwrap();
 

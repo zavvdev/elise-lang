@@ -1,5 +1,6 @@
 use std::collections::HashMap;
 
+use elise_frontend_semanalyzer::AnalysisTarget;
 use elise_ir_aast::{
     AAstNode, AAstNodeCall, AAstNodeCallAdd, AAstNodeCallGet,
     aast_node_literal::{AAstNodeLiteral, AAstNodeLiteralPrim},
@@ -16,7 +17,7 @@ use indexmap::IndexMap;
 
 mod common;
 
-const TYPEDEF_MODE: bool = false;
+const ANALYSIS_TARGET: AnalysisTarget = AnalysisTarget::Source;
 
 // ==================================================================
 //
@@ -27,14 +28,14 @@ const TYPEDEF_MODE: bool = false;
 #[test]
 fn should_fail_with_arity_mismatch() {
     let mut type_bindings_map = HashMap::new();
-    let result = semanalyze(".add()", &mut type_bindings_map, TYPEDEF_MODE);
+    let result = semanalyze(".add()", &mut type_bindings_map, ANALYSIS_TARGET);
     assert!(matches!(result, Err(SemanalyzerErr::ArityMismatch { .. })));
 }
 
 #[test]
 fn should_fail_if_args_are_not_numbers() {
     let mut type_bindings_map = HashMap::new();
-    let result = semanalyze(r#".add("2", "3")"#, &mut type_bindings_map, TYPEDEF_MODE);
+    let result = semanalyze(r#".add("2", "3")"#, &mut type_bindings_map, ANALYSIS_TARGET);
     assert!(matches!(result, Err(SemanalyzerErr::UnexpType { .. })));
 }
 
@@ -53,7 +54,7 @@ fn should_fail_if_args_are_not_numbers() {
 #[test]
 fn should_allow_single_arg() {
     let mut type_bindings_map = HashMap::new();
-    let result = semanalyze(".add(1)", &mut type_bindings_map, TYPEDEF_MODE);
+    let result = semanalyze(".add(1)", &mut type_bindings_map, ANALYSIS_TARGET);
 
     let expected_result = vec![AAstNode::Call(AAstNodeCall::Add(AAstNodeCallAdd {
         span: Span { start: 0, end: 7 },
@@ -71,7 +72,7 @@ fn should_allow_single_arg() {
 #[test]
 fn should_allow_more_than_one_arg() {
     let mut type_bindings_map = HashMap::new();
-    let result = semanalyze(".add(1, 2, 3)", &mut type_bindings_map, TYPEDEF_MODE);
+    let result = semanalyze(".add(1, 2, 3)", &mut type_bindings_map, ANALYSIS_TARGET);
 
     let expected_result = vec![AAstNode::Call(AAstNodeCall::Add(AAstNodeCallAdd {
         span: Span { start: 0, end: 13 },
@@ -97,7 +98,11 @@ fn should_allow_more_than_one_arg() {
 #[test]
 fn should_allow_nested_add_calls() {
     let mut type_bindings_map = HashMap::new();
-    let result = semanalyze(".add(1, .add(2, 3))", &mut type_bindings_map, TYPEDEF_MODE);
+    let result = semanalyze(
+        ".add(1, .add(2, 3))",
+        &mut type_bindings_map,
+        ANALYSIS_TARGET,
+    );
 
     let expected_result = vec![AAstNode::Call(AAstNodeCall::Add(AAstNodeCallAdd {
         span: Span { start: 0, end: 19 },
@@ -131,7 +136,7 @@ fn should_allow_get_call_if_accessing_numbers() {
     let result = semanalyze(
         r#".add(1, .get(@data, 0, "id"))"#,
         &mut type_bindings_map,
-        TYPEDEF_MODE,
+        ANALYSIS_TARGET,
     );
 
     let mut return_type_binding = IndexMap::new();

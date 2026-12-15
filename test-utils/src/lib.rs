@@ -2,7 +2,7 @@ pub mod test_utils {
     use std::collections::HashMap;
 
     use elise_frontend_parser::Prelude;
-    use elise_frontend_semanalyzer::Harmony;
+    use elise_frontend_semanalyzer::{AnalysisTarget, Harmony};
     use elise_ir_aast::AAstNode;
     use elise_ir_ast::AstNode;
     use elise_ir_bindings::{
@@ -48,10 +48,10 @@ pub mod test_utils {
     pub fn semanalyze(
         source_code: &str,
         global_type_bindings: &mut AliasedTypeBindings,
-        typedef_mode: bool,
+        analysis_target: AnalysisTarget,
     ) -> Result<Vec<AAstNode>, SemanalyzerErr> {
         match Prelude::new(source_code.as_bytes()).parse() {
-            Ok(ast) => Harmony::new(&ast, global_type_bindings, typedef_mode).annotate(),
+            Ok(ast) => Harmony::new(&ast, global_type_bindings, analysis_target).annotate(),
             Err(err) => panic!("Prelude returned an error: {err:#?}"),
         }
     }

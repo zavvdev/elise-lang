@@ -57,7 +57,7 @@
         and `Root` leaves the enum, all of that disappears. `prepend` becomes concatenation, `strip`
         becomes `strip_prefix`, and `Display` can still print `[Root, …]`.
   
-  - [ ] `typedef_mode: bool` should be `enum Mode { Schema, Source }`.
+  - [x] `typedef_mode: bool` should be `enum Mode { Schema, Source }`.
 
   - [ ] `call_get__build_binding_path(…, type_access_only: bool)` can build one `Vec<AccessSegment>` in a
          single pass and derive both paths from it.

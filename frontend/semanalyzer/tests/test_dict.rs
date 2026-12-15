@@ -1,5 +1,6 @@
 use std::collections::HashMap;
 
+use elise_frontend_semanalyzer::AnalysisTarget;
 use elise_ir_aast::{
     AAstNode,
     aast_node_literal::{
@@ -24,7 +25,7 @@ fn should_fail_for_unsupported_items() {
     let result = semanalyze(
         r#"{ "a" .typedef(Some :Int) }"#,
         &mut type_bindings_map,
-        false,
+        AnalysisTarget::Source,
     );
     assert_eq!(
         result,
@@ -51,7 +52,11 @@ fn should_fail_for_unsupported_items() {
 #[test]
 fn should_analyze_dict() {
     let mut type_bindings_map = HashMap::new();
-    let result = semanalyze(r#"{ "a" 42, "b" "hello" }"#, &mut type_bindings_map, false);
+    let result = semanalyze(
+        r#"{ "a" 42, "b" "hello" }"#,
+        &mut type_bindings_map,
+        AnalysisTarget::Source,
+    );
 
     let expected = AAstNode::Literal(AAstNodeLiteral::Dict(AAstNodeLiteralDict {
         span: Span { start: 0, end: 23 },
@@ -88,7 +93,7 @@ fn should_analyze_nested_dict() {
     let result = semanalyze(
         r#"{ "a" 42, "b" { "c" "hello" } }"#,
         &mut type_bindings_map,
-        false,
+        AnalysisTarget::Source,
     );
 
     let expected = AAstNode::Literal(AAstNodeLiteral::Dict(AAstNodeLiteralDict {

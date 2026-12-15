@@ -1,5 +1,6 @@
 use std::collections::HashMap;
 
+use elise_frontend_semanalyzer::AnalysisTarget;
 use elise_ir_aast::{
     AAstNode,
     aast_node_literal::{AAstNodeLiteral, AAstNodeLiteralPrim},
@@ -12,7 +13,7 @@ mod common;
 #[test]
 fn should_analyze_int() {
     let mut type_bindings_map = HashMap::new();
-    let result = semanalyze("42", &mut type_bindings_map, false);
+    let result = semanalyze("42", &mut type_bindings_map, AnalysisTarget::Source);
     assert_eq!(
         result,
         Ok(vec![AAstNode::Literal(AAstNodeLiteral::Int(
@@ -27,7 +28,7 @@ fn should_analyze_int() {
 #[test]
 fn should_analyze_str() {
     let mut type_bindings_map = HashMap::new();
-    let result = semanalyze(r#""elise""#, &mut type_bindings_map, false);
+    let result = semanalyze(r#""elise""#, &mut type_bindings_map, AnalysisTarget::Source);
     assert_eq!(
         result,
         Ok(vec![AAstNode::Literal(AAstNodeLiteral::Str(

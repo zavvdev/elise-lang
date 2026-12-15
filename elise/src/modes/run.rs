@@ -6,7 +6,7 @@ use elise_frontend_data::{
     csv::{csv_data_adapter::CsvDataAdapter, csv_data_parser::CsvDataParser},
 };
 use elise_frontend_parser::Prelude;
-use elise_frontend_semanalyzer::Harmony;
+use elise_frontend_semanalyzer::{AnalysisTarget, Harmony};
 use elise_ir_aast::AAstNode;
 use elise_ir_bindings::type_bindings::AliasedTypeBindings;
 use elise_shared_diagnostics::LangErr;
@@ -46,19 +46,27 @@ pub fn run<'a>(
     })?;
 
     let mut schema_type_bindings: AliasedTypeBindings = HashMap::new();
-    let _code_schema_aast = Harmony::new(&code_schema_ast, &mut schema_type_bindings, true)
-        .annotate()
-        .map_err(|err| RunErr {
-            lang_err: LangErr::Semanalyzer(err),
-            code: Some(Code::Schema(code_schema)),
-        })?;
+    let _code_schema_aast = Harmony::new(
+        &code_schema_ast,
+        &mut schema_type_bindings,
+        AnalysisTarget::Schema,
+    )
+    .annotate()
+    .map_err(|err| RunErr {
+        lang_err: LangErr::Semanalyzer(err),
+        code: Some(Code::Schema(code_schema)),
+    })?;
 
-    let _code_source_aast = Harmony::new(&code_source_ast, &mut schema_type_bindings, false)
-        .annotate()
-        .map_err(|err| RunErr {
-            lang_err: LangErr::Semanalyzer(err),
-            code: Some(Code::Source(code_source)),
-        })?;
+    let _code_source_aast = Harmony::new(
+        &code_source_ast,
+        &mut schema_type_bindings,
+        AnalysisTarget::Source,
+    )
+    .annotate()
+    .map_err(|err| RunErr {
+        lang_err: LangErr::Semanalyzer(err),
+        code: Some(Code::Source(code_source)),
+    })?;
 
     match data {
         Data::Csv(csv_data) => {
@@ -84,12 +92,13 @@ pub fn run<'a>(
 
             let mut csv_type_bindings = HashMap::new();
 
-            let csv_analyzed_ast = Harmony::new(&csv_ast, &mut csv_type_bindings, false)
-                .annotate()
-                .map_err(|err| RunErr {
-                    lang_err: LangErr::Semanalyzer(err),
-                    code: None,
-                })?;
+            let csv_analyzed_ast =
+                Harmony::new(&csv_ast, &mut csv_type_bindings, AnalysisTarget::Source)
+                    .annotate()
+                    .map_err(|err| RunErr {
+                        lang_err: LangErr::Semanalyzer(err),
+                        code: None,
+                    })?;
 
             if let Some(schema_binding) = schema_type_bindings.get(Name::TYPE_ANNOT__SLOT_DATA) {
                 for csv_aast_node in csv_analyzed_ast {
