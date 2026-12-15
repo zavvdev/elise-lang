@@ -59,9 +59,6 @@
   
   - [x] `typedef_mode: bool` should be `enum Mode { Schema, Source }`.
 
-  - [ ] `call_get__build_binding_path(…, type_access_only: bool)` can build one `Vec<AccessSegment>` in a
-         single pass and derive both paths from it.
-
 - [ ] Compiler
 
 - [ ] VM
@@ -77,8 +74,8 @@
     
     - [ ] Get rid of `clone` calls    
 
-        - [ ] `infer_type_binding` clones a whole `TypeBinding` for every `@data` and `.get`, and `AAstNodeCallGet`
-                stores a stripped copy per call. Share it with `Rc<TypeBinding>`?
+        - [ ] `infer_type_binding` clones a whole `TypeBinding` for every `@data` and `.get`,
+               and `AAstNodeCallGet` stores a stripped copy per call. Share it with `Rc<TypeBinding>`?
       
     - [ ] Since we translate csv into elise source code, when parser or semanalyzer on that translated
           source code emits errors, we don't have an information about error location.
