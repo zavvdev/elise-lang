@@ -26,9 +26,9 @@ pub type TypeBindingMap = IndexMap<BindingPath, TypeBindingDesc>;
 /// next `TypeBinding`:
 ///
 /// `IndexMap` {
-///     [Root] => Record
-///     [Root, Field("id")] => Int
-///     [Root, Field("name")] => Str
+///     [] => Record
+///     [Field("id")] => Int
+///     [Field("name")] => Str
 /// }
 ///
 /// This gives us a better way of type validation, because we don't need
@@ -61,7 +61,7 @@ impl TypeBinding {
 
     /// Creates a binding to a single type.
     /// Ex:
-    /// [Root] => Int
+    /// [] => Int
     #[must_use]
     pub fn new_single_binding(dtype: TypeBindingDataType, span: Span) -> Self {
         let mut map = IndexMap::new();
@@ -76,7 +76,11 @@ impl TypeBinding {
     /// Ex:
     /// .get(@data, 0)
     /// Function .get accesses data from the @data slot on index 0, so the return
-    /// type must be a type binding where Root segment is in place of 0.
+    /// type must be a type binding where its binding path segments start from 0.
+    /// Let's say, that we have this binding for @data:
+    /// [`AbstractIndex`, Field("email")]
+    /// Since we access index 0, then .get must return the next binding path:
+    /// [Field("email")].
     #[must_use]
     pub fn strip_binding_paths_by_prefix(&self, binding_path_prefix: &BindingPath) -> Self {
         let mut new_map = IndexMap::new();
@@ -90,7 +94,7 @@ impl TypeBinding {
         Self { map: new_map }
     }
 
-    /// Gets a descriptor by Root segment and returns its data type.
+    /// Gets a descriptor by using the root (empty) path and returns its data type.
     #[must_use]
     pub fn as_data_type(&self) -> Option<TypeBindingDataType> {
         self.map

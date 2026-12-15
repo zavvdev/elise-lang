@@ -25,14 +25,14 @@ fn should_strip_binding_paths_by_prefix() {
         },
     );
     type_binding.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::AbstractIndex]),
+        BindingPath::from(vec![BindingPathSegment::AbstractIndex]),
         TypeBindingDesc {
             span: test_utils::span(),
             dtype: TypeBindingDataType::Record,
         },
     );
     type_binding.map.insert(
-        BindingPath::with_segments(vec![
+        BindingPath::from(vec![
             BindingPathSegment::AbstractIndex,
             BindingPathSegment::Field("id".to_string()),
         ]),
@@ -42,9 +42,8 @@ fn should_strip_binding_paths_by_prefix() {
         },
     );
 
-    let result = type_binding.strip_binding_paths_by_prefix(&BindingPath::with_segments(vec![
-        BindingPathSegment::AbstractIndex,
-    ]));
+    let result = type_binding
+        .strip_binding_paths_by_prefix(&BindingPath::from(vec![BindingPathSegment::AbstractIndex]));
 
     let mut expected_result = TypeBinding::new();
 
@@ -56,7 +55,7 @@ fn should_strip_binding_paths_by_prefix() {
         },
     );
     expected_result.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::Field("id".to_string())]),
+        BindingPath::from(vec![BindingPathSegment::Field("id".to_string())]),
         TypeBindingDesc {
             span: test_utils::span(),
             dtype: TypeBindingDataType::Int,

@@ -94,7 +94,7 @@ pub mod test_utils {
             },
         );
         record_type_bindings.insert(
-            BindingPath::with_segments(vec![BindingPathSegment::Field("id".to_string())]),
+            BindingPath::from(vec![BindingPathSegment::Field("id".to_string())]),
             TypeBindingDesc {
                 dtype: TypeBindingDataType::Int,
                 span: Span { start: 0, end: 0 },
@@ -110,7 +110,7 @@ pub mod test_utils {
             },
         );
         list_type_bindings.insert(
-            BindingPath::with_segments(vec![BindingPathSegment::AbstractIndex]),
+            BindingPath::from(vec![BindingPathSegment::AbstractIndex]),
             TypeBindingDesc {
                 dtype: TypeBindingDataType::Int,
                 span: Span { start: 0, end: 0 },
@@ -126,14 +126,14 @@ pub mod test_utils {
             },
         );
         data_slot_bindings.insert(
-            BindingPath::with_segments(vec![BindingPathSegment::AbstractIndex]),
+            BindingPath::from(vec![BindingPathSegment::AbstractIndex]),
             TypeBindingDesc {
                 dtype: TypeBindingDataType::Record,
                 span: Span { start: 0, end: 0 },
             },
         );
         data_slot_bindings.insert(
-            BindingPath::with_segments(vec![
+            BindingPath::from(vec![
                 BindingPathSegment::AbstractIndex,
                 BindingPathSegment::Field("id".to_string()),
             ]),
@@ -143,7 +143,7 @@ pub mod test_utils {
             },
         );
         data_slot_bindings.insert(
-            BindingPath::with_segments(vec![
+            BindingPath::from(vec![
                 BindingPathSegment::AbstractIndex,
                 BindingPathSegment::Field("name".to_string()),
             ]),

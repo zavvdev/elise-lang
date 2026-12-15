@@ -61,7 +61,7 @@ impl<'a> TypeBinder<'a> {
             // the outer context where the TypeBinding for the Product alias
             // lives. This allows us to refer to the Product while resolving
             // Data and merge their BindingPath's into the one, so we can have:
-            // [Root, AbstractIndex, Field("id")] => Int
+            // [AbstractIndex, Field("id")] => Int
             // where the transition from AbstractIndex to Field("id") is the
             // result of the merge.
             globals,
@@ -132,7 +132,7 @@ impl<'a> TypeBinder<'a> {
         // regardless if they nested or not, because if they are nested,
         // then it removes nested path segment which is correct. If they are not
         // nested, which means they are top level type definition, then this will
-        // be noop because we can't remove Root segment from Path.
+        // be noop because the path is already empty.
         self.current_path.pop();
 
         Ok(())
@@ -153,7 +153,7 @@ impl<'a> TypeBinder<'a> {
     ) -> Result<(), TypeBinderErr> {
         // Capture current type as Record and resolve it right away
         // in order to create a parent entry like:
-        // [Root, Field("some")] => TRecord
+        // [Field("some")] => TRecord
         // We do this before recursing into tested definitions
         // because resolving nested types will alter current_path
         // state, so committing parent after resolving recursively

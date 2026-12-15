@@ -227,7 +227,7 @@ fn should_analyze_list_aliasing() {
         },
     );
     expected_type_binding.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::AbstractIndex]),
+        BindingPath::from(vec![BindingPathSegment::AbstractIndex]),
         TypeBindingDesc {
             dtype: TypeBindingDataType::Int,
             span: Span { start: 20, end: 24 },
@@ -303,7 +303,7 @@ fn should_analyze_record_aliasing() {
         },
     );
     expected_type_binding.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::Field("id".to_string())]),
+        BindingPath::from(vec![BindingPathSegment::Field("id".to_string())]),
         TypeBindingDesc {
             dtype: TypeBindingDataType::Int,
             span: Span { start: 30, end: 34 },
@@ -436,7 +436,7 @@ fn should_analyze_correctly_when_we_have_following_primitive_after_custom() {
         },
     );
     address_type_binding.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::Field("city".to_string())]),
+        BindingPath::from(vec![BindingPathSegment::Field("city".to_string())]),
         TypeBindingDesc {
             dtype: TypeBindingDataType::Str,
             span: Span { start: 44, end: 48 },
@@ -471,14 +471,14 @@ fn should_analyze_correctly_when_we_have_following_primitive_after_custom() {
         },
     );
     row_type_binding.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::Field("addr".to_string())]),
+        BindingPath::from(vec![BindingPathSegment::Field("addr".to_string())]),
         TypeBindingDesc {
             dtype: TypeBindingDataType::Record,
             span: Span { start: 27, end: 51 },
         },
     );
     row_type_binding.map.insert(
-        BindingPath::with_segments(vec![
+        BindingPath::from(vec![
             BindingPathSegment::Field("addr".to_string()),
             BindingPathSegment::Field("city".to_string()),
         ]),
@@ -488,7 +488,7 @@ fn should_analyze_correctly_when_we_have_following_primitive_after_custom() {
         },
     );
     row_type_binding.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::Field("id".to_string())]),
+        BindingPath::from(vec![BindingPathSegment::Field("id".to_string())]),
         TypeBindingDesc {
             dtype: TypeBindingDataType::Int,
             span: Span {

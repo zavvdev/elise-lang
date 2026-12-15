@@ -52,7 +52,7 @@
          Anything the compiler iterates (`field_id` assignment, record emission) can differ between runs.
          Use `IndexMap` (or `BTreeMap`), or store record fields as an ordered `Vec`.
 
-  - [ ] `BindingPath(pub Vec<Segment>)` with a `Root` variant needs `is_valid`, guarded `push`/`pop`, and
+  - [x] `BindingPath(pub Vec<Segment>)` with a `Root` variant needs `is_valid`, guarded `push`/`pop`, and
         `Option` returns from `prepend`/`strip` to protect the invariant. If the empty path *is* the root
         and `Root` leaves the enum, all of that disappears. `prepend` becomes concatenation, `strip`
         becomes `strip_prefix`, and `Display` can still print `[Root, …]`.

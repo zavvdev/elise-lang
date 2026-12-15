@@ -161,20 +161,20 @@ pub struct AAstNodeCallGet {
     // .typedef (Data :List<User>)
     //
     // Which produces the next binding:
-    // [Root] => List
-    // [Root, AbstractIndex] => Record
-    // [Root, AbstractIndex, Field("id")] => Int
-    // [Root, AbstractIndex, Field("name")] => Str
+    // [] => List
+    // [AbstractIndex] => Record
+    // [AbstractIndex, Field("id")] => Int
+    // [AbstractIndex, Field("name")] => Str
     //
     // then after accessing data with:
     // .get (@data, 0)
     // that generates the next binding path:
-    // [Root, AbstractIndex]
+    // [AbstractIndex]
     // our return_type_binding must be:
     //
-    // [Root] => Record
-    // [Root, Field("id")] => Int
-    // [Root, Field("name")] => Str
+    // [] => Record
+    // [Field("id")] => Int
+    // [Field("name")] => Str
     //
     // where we strip each path by prefix represented
     // by path generated from .get data access.

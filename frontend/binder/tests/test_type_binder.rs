@@ -108,7 +108,7 @@ fn should_bind_list_with_primitive_generic() {
         },
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::AbstractIndex]),
+        BindingPath::from(vec![BindingPathSegment::AbstractIndex]),
         TypeBindingDesc {
             dtype: TypeBindingDataType::Int,
             span: test_utils::span(),
@@ -143,14 +143,14 @@ fn should_bind_list_with_list_generic() {
         },
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::AbstractIndex]),
+        BindingPath::from(vec![BindingPathSegment::AbstractIndex]),
         TypeBindingDesc {
             dtype: TypeBindingDataType::List,
             span: test_utils::span(),
         },
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![
+        BindingPath::from(vec![
             BindingPathSegment::AbstractIndex,
             BindingPathSegment::AbstractIndex,
         ]),
@@ -191,14 +191,14 @@ fn should_bind_list_with_record_generic() {
         },
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::AbstractIndex]),
+        BindingPath::from(vec![BindingPathSegment::AbstractIndex]),
         TypeBindingDesc {
             dtype: TypeBindingDataType::Record,
             span: test_utils::span(),
         },
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![
+        BindingPath::from(vec![
             BindingPathSegment::AbstractIndex,
             BindingPathSegment::Field("id".to_string()),
         ]),
@@ -234,14 +234,14 @@ fn should_bind_list_with_custom_type_generic() {
         },
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::AbstractIndex]),
+        BindingPath::from(vec![BindingPathSegment::AbstractIndex]),
         TypeBindingDesc {
             dtype: TypeBindingDataType::Record,
             span: test_utils::span(),
         },
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![
+        BindingPath::from(vec![
             BindingPathSegment::AbstractIndex,
             BindingPathSegment::Field("id".to_string()),
         ]),
@@ -291,7 +291,7 @@ fn should_bind_record_with_primitive_values() {
         },
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::Field("id".to_string())]),
+        BindingPath::from(vec![BindingPathSegment::Field("id".to_string())]),
         TypeBindingDesc {
             dtype: TypeBindingDataType::Int,
             span: test_utils::span(),
@@ -329,14 +329,14 @@ fn should_bind_record_with_list_values() {
         },
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::Field("scores".to_string())]),
+        BindingPath::from(vec![BindingPathSegment::Field("scores".to_string())]),
         TypeBindingDesc {
             dtype: TypeBindingDataType::List,
             span: test_utils::span(),
         },
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![
+        BindingPath::from(vec![
             BindingPathSegment::Field("scores".to_string()),
             BindingPathSegment::AbstractIndex,
         ]),
@@ -380,14 +380,14 @@ fn should_bind_record_with_record_values() {
         },
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::Field("user".to_string())]),
+        BindingPath::from(vec![BindingPathSegment::Field("user".to_string())]),
         TypeBindingDesc {
             dtype: TypeBindingDataType::Record,
             span: test_utils::span(),
         },
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![
+        BindingPath::from(vec![
             BindingPathSegment::Field("user".to_string()),
             BindingPathSegment::Field("id".to_string()),
         ]),
@@ -426,14 +426,14 @@ fn should_bind_record_with_custom_type_values() {
         },
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::Field("test".to_string())]),
+        BindingPath::from(vec![BindingPathSegment::Field("test".to_string())]),
         TypeBindingDesc {
             dtype: TypeBindingDataType::Record,
             span: test_utils::span(),
         },
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![
+        BindingPath::from(vec![
             BindingPathSegment::Field("test".to_string()),
             BindingPathSegment::Field("id".to_string()),
         ]),
@@ -501,7 +501,7 @@ fn should_bind_custom_list() {
         },
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::AbstractIndex]),
+        BindingPath::from(vec![BindingPathSegment::AbstractIndex]),
         TypeBindingDesc {
             dtype: TypeBindingDataType::Int,
             span: test_utils::span(),
@@ -531,7 +531,7 @@ fn should_bind_custom_record() {
         },
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::Field("id".to_string())]),
+        BindingPath::from(vec![BindingPathSegment::Field("id".to_string())]),
         TypeBindingDesc {
             dtype: TypeBindingDataType::Int,
             span: test_utils::span(),

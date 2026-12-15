@@ -96,7 +96,7 @@ impl<'a> DataBinder<'a> {
         // regardless if they nested or not, because if they are nested,
         // then it removes nested path segment which is correct. If they are not
         // nested, which means they are top level type definition, then this will
-        // be noop because we can't remove Root segment from Path.
+        // be noop because the path is already empty.
         self.current_path.pop();
 
         Ok(())
@@ -117,7 +117,7 @@ impl<'a> DataBinder<'a> {
     ) -> Result<(), DataBinderErr> {
         // Capture current descriptor as Dict and resolve it right away
         // in order to create a parent entry like:
-        // [Root, Field("some")] => Dict
+        // [Field("some")] => Dict
         // We do this before recursing into tested entries
         // because resolving nested ones will alter current_path
         // state, so committing parent after resolving recursively

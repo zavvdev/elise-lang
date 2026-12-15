@@ -3,86 +3,54 @@ use elise_ir_bindings::binding_path::{BindingPath, BindingPathSegment};
 mod common;
 
 // ==================================================================
-// DEFAULT START
+// default START
 // ==================================================================
 
 #[test]
 fn should_create_default_path() {
     let path = BindingPath::default();
-    assert_eq!(path, BindingPath(vec![BindingPathSegment::Root]));
+    assert_eq!(path, BindingPath(vec![]));
 }
 
 // ==================================================================
-// DEFAULT END
+// default END
 // ==================================================================
 
 // ==================================================================
-// WITH SEGMENTS START
+// from START
 // ==================================================================
 
 #[test]
 fn should_create_with_initial_segments() {
-    let path = BindingPath::with_segments(vec![BindingPathSegment::AbstractIndex]);
-    assert_eq!(
-        path,
-        BindingPath(vec![
-            BindingPathSegment::Root,
-            BindingPathSegment::AbstractIndex,
-        ])
-    );
-}
-
-#[test]
-fn should_skip_root_segment_if_creating_with_segments() {
-    let path = BindingPath::with_segments(vec![
-        BindingPathSegment::AbstractIndex,
-        BindingPathSegment::Root,
-    ]);
-    assert_eq!(
-        path,
-        BindingPath(vec![
-            BindingPathSegment::Root,
-            BindingPathSegment::AbstractIndex,
-        ])
-    );
+    let path = BindingPath::from(vec![BindingPathSegment::AbstractIndex]);
+    assert_eq!(path, BindingPath(vec![BindingPathSegment::AbstractIndex]));
 }
 
 // ==================================================================
-// WITH SEGMENTS END
+// from END
 // ==================================================================
 
 // ==================================================================
-// PUSH START
+// push START
 // ==================================================================
 
 #[test]
 fn should_push_new_path_segment() {
     let mut path = BindingPath::new();
-    assert_eq!(path, BindingPath(vec![BindingPathSegment::Root]));
+    assert_eq!(path, BindingPath(vec![]));
     path.push(BindingPathSegment::Field("test".to_string()));
     assert_eq!(
         path,
-        BindingPath(vec![
-            BindingPathSegment::Root,
-            BindingPathSegment::Field("test".to_string())
-        ])
+        BindingPath(vec![BindingPathSegment::Field("test".to_string())])
     );
 }
 
-#[test]
-fn should_not_allow_to_push_root_segment() {
-    let mut path = BindingPath::new();
-    assert_eq!(path, BindingPath(vec![BindingPathSegment::Root]));
-    path.push(BindingPathSegment::Root);
-    assert_eq!(path, BindingPath(vec![BindingPathSegment::Root,]));
-}
-
 // ==================================================================
-// PUSH END
+// push END
 // ==================================================================
 
 // ==================================================================
-// POP START
+// pop START
 // ==================================================================
 
 #[test]
@@ -91,29 +59,18 @@ fn should_pop_last_segment() {
     path.push(BindingPathSegment::Field("test".to_string()));
     assert_eq!(
         path,
-        BindingPath(vec![
-            BindingPathSegment::Root,
-            BindingPathSegment::Field("test".to_string())
-        ])
+        BindingPath(vec![BindingPathSegment::Field("test".to_string())])
     );
     path.pop();
-    assert_eq!(path, BindingPath(vec![BindingPathSegment::Root,]));
-}
-
-#[test]
-fn should_not_pop_if_len_is_1() {
-    let mut path = BindingPath::new();
-    assert_eq!(path, BindingPath(vec![BindingPathSegment::Root]));
-    path.pop();
-    assert_eq!(path, BindingPath(vec![BindingPathSegment::Root]));
+    assert_eq!(path, BindingPath(vec![]));
 }
 
 // ==================================================================
-// POP END
+// pop END
 // ==================================================================
 
 // ==================================================================
-// AS_STRING START
+// as_string START
 // ==================================================================
 
 #[test]
@@ -121,96 +78,31 @@ fn should_return_segments_as_string() {
     let mut path = BindingPath::new();
     path.push(BindingPathSegment::Field("test".to_string()));
     path.push(BindingPathSegment::AbstractIndex);
-    assert_eq!(path.as_string(), "[Root, Field(\"test\"), AbstractIndex]");
+    path.push(BindingPathSegment::Index(0));
+    assert_eq!(
+        path.as_string(),
+        "[Field(\"test\"), AbstractIndex, Index(0)]"
+    );
 }
 
 // ==================================================================
-// AS_STRING END
+// as_string END
 // ==================================================================
 
 // ==================================================================
-// IS_VALID START
-// ==================================================================
-
-#[test]
-fn should_return_true_for_valid_paths() {
-    let valid_paths = vec![
-        BindingPath::new(),
-        BindingPath::with_segments(vec![BindingPathSegment::AbstractIndex]),
-        BindingPath::with_segments(vec![
-            BindingPathSegment::AbstractIndex,
-            BindingPathSegment::AbstractIndex,
-        ]),
-    ];
-
-    for valid_path in valid_paths {
-        assert!(BindingPath::is_valid(&valid_path));
-    }
-}
-
-#[test]
-fn should_return_false_for_invalid_paths() {
-    let invalid_paths = vec![
-        BindingPath(vec![]),
-        BindingPath(vec![
-            BindingPathSegment::Root,
-            BindingPathSegment::AbstractIndex,
-            BindingPathSegment::Root,
-        ]),
-        BindingPath(vec![
-            BindingPathSegment::AbstractIndex,
-            BindingPathSegment::Root,
-        ]),
-    ];
-
-    for invalid_path in invalid_paths {
-        assert!(!BindingPath::is_valid(&invalid_path));
-    }
-}
-
-// ==================================================================
-// IS_VALID END
-// ==================================================================
-
-// ==================================================================
-// PREPEND START
+// prepend START
 // ==================================================================
 
 #[test]
-fn should_not_prepend_if_both_invalid() {
-    let prepend_path = BindingPath(vec![]);
-    let to_path = BindingPath(vec![
-        BindingPathSegment::Root,
-        BindingPathSegment::AbstractIndex,
-        BindingPathSegment::Root,
-    ]);
-    assert_eq!(BindingPath::prepend(&prepend_path, &to_path), None);
-}
+fn should_prepend_paths() {
+    let prepend_path = BindingPath::from(vec![BindingPathSegment::Index(1)]);
 
-#[test]
-fn should_not_prepend_if_prepend_path_invalid() {
-    let prepend_path = BindingPath(vec![]);
-    let to_path = BindingPath::with_segments(vec![BindingPathSegment::AbstractIndex]);
-    assert_eq!(BindingPath::prepend(&prepend_path, &to_path), None);
-}
-
-#[test]
-fn should_not_prepend_if_to_path_invalid() {
-    let prepend_path = BindingPath::with_segments(vec![BindingPathSegment::AbstractIndex]);
-    let to_path = BindingPath(vec![]);
-    assert_eq!(BindingPath::prepend(&prepend_path, &to_path), None);
-}
-
-#[test]
-fn should_prepend_valid_paths() {
-    let prepend_path = BindingPath::with_segments(vec![BindingPathSegment::Index(1)]);
-
-    let to_path = BindingPath::with_segments(vec![
+    let to_path = BindingPath::from(vec![
         BindingPathSegment::Field("test".to_string()),
         BindingPathSegment::AbstractIndex,
     ]);
 
-    let new_path = BindingPath::with_segments(vec![
+    let new_path = BindingPath::from(vec![
         BindingPathSegment::Index(1),
         BindingPathSegment::Field("test".to_string()),
         BindingPathSegment::AbstractIndex,
@@ -223,52 +115,37 @@ fn should_prepend_valid_paths() {
 }
 
 // ==================================================================
-// PREPEND END
+// prepend END
 // ==================================================================
 
 // ==================================================================
-// STRIP START
+// strip START
 // ==================================================================
-
-#[test]
-fn should_not_prepend_invalid_prefix() {
-    let path = BindingPath::with_segments(vec![
-        BindingPathSegment::Root,
-        BindingPathSegment::AbstractIndex,
-        BindingPathSegment::Field("id".to_string()),
-    ]);
-    let invalid_prefix = vec![BindingPathSegment::AbstractIndex];
-    assert_eq!(path.strip(&BindingPath(invalid_prefix)), None);
-}
 
 #[test]
 fn should_return_none_if_prefix_not_found() {
-    let path = BindingPath::with_segments(vec![
-        BindingPathSegment::Root,
-        BindingPathSegment::Field("id".to_string()),
-    ]);
+    let path = BindingPath::from(vec![BindingPathSegment::Field("id".to_string())]);
     let prefix = vec![BindingPathSegment::AbstractIndex];
     assert_eq!(path.strip(&BindingPath(prefix)), None);
 }
 
 #[test]
 fn should_strip_prefix() {
-    let path = BindingPath::with_segments(vec![
-        BindingPathSegment::Root,
+    let path = BindingPath::from(vec![
         BindingPathSegment::AbstractIndex,
         BindingPathSegment::Field("id".to_string()),
     ]);
-    let prefix = BindingPath::with_segments(vec![BindingPathSegment::AbstractIndex]);
+    let prefix = BindingPath::from(vec![BindingPathSegment::AbstractIndex]);
     assert_eq!(
         path.strip(&prefix),
-        Some(BindingPath::with_segments(vec![BindingPathSegment::Field(
+        Some(BindingPath::from(vec![BindingPathSegment::Field(
             "id".to_string()
         )]))
     );
 }
 
 // ==================================================================
-// STRIP END
+// strip END
 // ==================================================================
 
 // ==================================================================
@@ -277,15 +154,13 @@ fn should_strip_prefix() {
 
 #[test]
 fn should_replace_index_segments_with_abstract_indexes() {
-    let path = BindingPath::with_segments(vec![
-        BindingPathSegment::Root,
+    let path = BindingPath::from(vec![
         BindingPathSegment::Index(0),
         BindingPathSegment::Field("names".to_string()),
         BindingPathSegment::Index(1),
     ]);
 
-    let expected_result = BindingPath::with_segments(vec![
-        BindingPathSegment::Root,
+    let expected_result = BindingPath::from(vec![
         BindingPathSegment::AbstractIndex,
         BindingPathSegment::Field("names".to_string()),
         BindingPathSegment::AbstractIndex,
@@ -296,10 +171,7 @@ fn should_replace_index_segments_with_abstract_indexes() {
 
 #[test]
 fn should_return_none_if_no_index_segments_found() {
-    let path = BindingPath::with_segments(vec![
-        BindingPathSegment::Root,
-        BindingPathSegment::AbstractIndex,
-    ]);
+    let path = BindingPath::from(vec![BindingPathSegment::AbstractIndex]);
     assert_eq!(path.indexes_into_abstract(), None,);
 }
 

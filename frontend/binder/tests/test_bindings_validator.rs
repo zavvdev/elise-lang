@@ -45,7 +45,7 @@ fn should_succeed_bindings_with_root_segment_only() {
 fn should_succeed_matching_list_indexes() {
     let mut data_bindings = DataBinding::new();
     data_bindings.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::Index(0)]),
+        BindingPath::from(vec![BindingPathSegment::Index(0)]),
         DataBindingDesc::Int(DataBindingDescPrim {
             value: "1".to_string(),
             span: test_utils::span(),
@@ -54,7 +54,7 @@ fn should_succeed_matching_list_indexes() {
 
     let mut type_bindings = TypeBinding::new();
     type_bindings.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::AbstractIndex]),
+        BindingPath::from(vec![BindingPathSegment::AbstractIndex]),
         TypeBindingDesc {
             dtype: TypeBindingDataType::Int,
             span: test_utils::span(),
@@ -68,7 +68,7 @@ fn should_succeed_matching_list_indexes() {
 fn should_fail_if_type_missing() {
     let mut data_bindings = DataBinding::new();
     data_bindings.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::Field("name".to_string())]),
+        BindingPath::from(vec![BindingPathSegment::Field("name".to_string())]),
         DataBindingDesc::Str(DataBindingDescPrim {
             value: "John".to_string(),
             span: test_utils::span(),
@@ -77,7 +77,7 @@ fn should_fail_if_type_missing() {
 
     let mut type_bindings = TypeBinding::new();
     type_bindings.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::AbstractIndex]),
+        BindingPath::from(vec![BindingPathSegment::AbstractIndex]),
         TypeBindingDesc {
             dtype: TypeBindingDataType::Int,
             span: test_utils::span(),
@@ -94,7 +94,7 @@ fn should_fail_if_type_missing() {
 fn should_fail_if_type_doesnt_match() {
     let mut data_bindings = DataBinding::new();
     data_bindings.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::Index(0)]),
+        BindingPath::from(vec![BindingPathSegment::Index(0)]),
         DataBindingDesc::Str(DataBindingDescPrim {
             value: "John".to_string(),
             span: test_utils::span(),
@@ -103,7 +103,7 @@ fn should_fail_if_type_doesnt_match() {
 
     let mut type_bindings = TypeBinding::new();
     type_bindings.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::AbstractIndex]),
+        BindingPath::from(vec![BindingPathSegment::AbstractIndex]),
         TypeBindingDesc {
             dtype: TypeBindingDataType::Int,
             span: test_utils::span(),
@@ -120,7 +120,7 @@ fn should_fail_if_type_doesnt_match() {
 fn should_succeed_matching_long_paths() {
     let mut data_bindings = DataBinding::new();
     data_bindings.map.insert(
-        BindingPath::with_segments(vec![
+        BindingPath::from(vec![
             BindingPathSegment::Index(0),
             BindingPathSegment::Field("emails".to_string()),
             BindingPathSegment::Index(1),
@@ -133,7 +133,7 @@ fn should_succeed_matching_long_paths() {
 
     let mut type_bindings = TypeBinding::new();
     type_bindings.map.insert(
-        BindingPath::with_segments(vec![
+        BindingPath::from(vec![
             BindingPathSegment::AbstractIndex,
             BindingPathSegment::Field("emails".to_string()),
             BindingPathSegment::AbstractIndex,

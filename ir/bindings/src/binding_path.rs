@@ -2,9 +2,6 @@ use std::ops::Deref;
 
 #[derive(Debug, Eq, Hash, PartialEq, Clone)]
 pub enum BindingPathSegment {
-    // The beginning of the path.
-    Root,
-
     // Represents any index. For example, when we want to
     // build a schema binding path, we don't need to describe
     // what type each list element has, we can just say that if
@@ -22,7 +19,6 @@ impl BindingPathSegment {
     #[must_use]
     pub fn as_string(&self) -> String {
         match self {
-            BindingPathSegment::Root => "Root".to_string(),
             BindingPathSegment::AbstractIndex => "AbstractIndex".to_string(),
             BindingPathSegment::Field(name) => format!("Field(\"{name}\")"),
             BindingPathSegment::Index(idx) => format!("Index({idx})"),
@@ -34,14 +30,12 @@ impl BindingPathSegment {
 /// in order to get some data. In our case we can use it to
 /// describe a path to type descriptors or data itself.
 ///
-/// Internal representation uses a Vector of path segments
-/// where the first segment must always be Root segment
-/// which cannot be removed.
+/// Internal representation uses a Vector of path segments.
 ///
 /// This data structure was created specifically for cases
 /// when we use expressions that extract some data, for example:
 /// .get(@data, "name")
-/// In this case we can say that path is [Root, Field("name")].
+/// In this case we can say that path is [Field("name")].
 ///
 /// This data structure is intended to be used for schema binding
 /// and data binding, where former is used at compilation stage,
@@ -69,78 +63,35 @@ impl Default for BindingPath {
 }
 
 impl BindingPath {
-    // Root must always be the first segment.
     #[must_use]
     pub fn new() -> Self {
-        Self(vec![BindingPathSegment::Root])
-    }
-
-    /// Same as `new` but with pre-allocated capacity.
-    fn new_sized(size: usize) -> Self {
-        let mut new = Vec::with_capacity(size);
-        new.insert(0, BindingPathSegment::Root);
-        Self(new)
+        Self(vec![])
     }
 
     /// Allows to create a new `BindingPath` with initial segments.
     #[must_use]
-    pub fn with_segments(segments: Vec<BindingPathSegment>) -> Self {
-        let Some(len) = segments.len().checked_add(1) else {
-            let mut new = Self::new();
-            for segment in segments {
-                new.push(segment);
-            }
-            return new;
-        };
-
-        let mut new = Self::new_sized(len);
-
-        // It's better to map over segments and push them in order
-        // to use logic inside our push function.
-        for segment in segments {
-            new.push(segment);
-        }
-
-        new
+    pub fn from(segments: Vec<BindingPathSegment>) -> Self {
+        Self(segments)
     }
 
-    // Do not allow to push Root segment since it's there by default.
     pub fn push(&mut self, segment: BindingPathSegment) {
-        if segment != BindingPathSegment::Root {
-            self.0.push(segment);
-        }
+        self.0.push(segment);
     }
 
-    // Don't allow to remove the last element which is Root segment.
     pub fn pop(&mut self) -> Option<BindingPathSegment> {
-        if self.0.len() > 1 {
+        if !self.0.is_empty() {
             return self.0.pop();
         }
         None
     }
 
-    /// Path is considered valid if it's not empty,
-    /// and has only one Root segment at the beginning.
-    #[must_use]
-    pub fn is_valid(binding_path: &Self) -> bool {
-        let root_indexes: Vec<_> = binding_path
-            .iter()
-            .enumerate()
-            .filter(|(_, k)| **k == BindingPathSegment::Root)
-            .map(|(i, _)| i)
-            .collect();
-
-        matches!(root_indexes.as_slice(), [0])
-    }
-
     /// Merges two paths into a new one. All segments from `prepend_path` go
-    /// to the very beginning, and the rest of the `to_path` except the Root
-    /// segment goes after.
+    /// to the very beginning, and the rest of the `to_path` goes after.
     ///
     /// Ex:
-    /// `prepend_path`: [Root, `AbstractIndex`]
-    /// `to_path`: [Root, Field("id")]
-    /// result: [Root, `AbstractIndex`, Field("id")]
+    /// `prepend_path`: [`AbstractIndex`]
+    /// `to_path`: [Field("id")]
+    /// result: [`AbstractIndex`, Field("id")]
     ///
     /// We use it for building a new binding paths when we need to merge
     /// type definitions like:
@@ -150,35 +101,19 @@ impl BindingPath {
     /// as well.
     #[must_use]
     pub fn prepend(prepend_path: &Self, to_path: &Self) -> Option<Self> {
-        if !Self::is_valid(to_path) || !Self::is_valid(prepend_path) {
-            return None;
-        }
-
-        // The new length is a prepend_path length + to_path length - 1
-        // because the Root path segment of the to_path is dropped.
-        // We can safely subtract 1 because zero length path is considered
-        // as invalid and it's already checked previously.
-        let new_path_len = prepend_path.len().checked_add(to_path.len() - 1)?;
-
+        let new_path_len = prepend_path.len().checked_add(to_path.len())?;
         let mut new_path = Vec::with_capacity(new_path_len);
-
-        // Clones each element from prepend_path into new_path.
-        // So our new Root segment is a Root from prepend_path.
         new_path.extend_from_slice(prepend_path);
-
-        // Clones each element from to_path except the first into
-        // the new_path.
-        new_path.extend_from_slice(to_path.get(1..).unwrap_or_default());
-
+        new_path.extend_from_slice(to_path);
         Some(Self(new_path))
     }
 
     /// Removes `prefix_path` from itself.
     ///
     /// Ex:
-    /// self: [Root, `AbstractIndex`, Field("id")]
-    /// prefix: [Root, `AbstractIndex`]
-    /// result: [Root, Field("id")]
+    /// self: [Field("users"), `AbstractIndex`, Field("id")]
+    /// prefix: [Field("users"), `AbstractIndex`]
+    /// result: [Field("id")]
     ///
     /// We use it for narrowing down binding paths
     /// after we access data and return a reference to
@@ -190,11 +125,8 @@ impl BindingPath {
     /// that have its root shifted to `AbstractIndex`.
     #[must_use]
     pub fn strip(&self, prefix_path: &Self) -> Option<Self> {
-        if !Self::is_valid(prefix_path) {
-            return None;
-        }
         if let Some(rest) = self.strip_prefix(&prefix_path.0[..]) {
-            return Some(Self::with_segments(rest.to_vec()));
+            return Some(Self::from(rest.to_vec()));
         }
         None
     }

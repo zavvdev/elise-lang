@@ -79,14 +79,14 @@ fn should_bind_flat_list() {
         }),
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::Index(0)]),
+        BindingPath::from(vec![BindingPathSegment::Index(0)]),
         DataBindingDesc::Int(DataBindingDescPrim {
             value: "1".to_string(),
             span: test_utils::span(),
         }),
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::Index(1)]),
+        BindingPath::from(vec![BindingPathSegment::Index(1)]),
         DataBindingDesc::Int(DataBindingDescPrim {
             value: "2".to_string(),
             span: test_utils::span(),
@@ -126,14 +126,14 @@ fn should_bind_nested_list() {
         }),
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::Index(0)]),
+        BindingPath::from(vec![BindingPathSegment::Index(0)]),
         DataBindingDesc::List(DataBindingDescList {
             span: test_utils::span(),
             size: Some(2),
         }),
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![
+        BindingPath::from(vec![
             BindingPathSegment::Index(0),
             BindingPathSegment::Index(0),
         ]),
@@ -143,7 +143,7 @@ fn should_bind_nested_list() {
         }),
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![
+        BindingPath::from(vec![
             BindingPathSegment::Index(0),
             BindingPathSegment::Index(1),
         ]),
@@ -206,14 +206,14 @@ fn should_bind_flat_dict() {
         }),
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::Field("id".to_string())]),
+        BindingPath::from(vec![BindingPathSegment::Field("id".to_string())]),
         DataBindingDesc::Int(DataBindingDescPrim {
             value: "1".to_string(),
             span: test_utils::span(),
         }),
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::Field("name".to_string())]),
+        BindingPath::from(vec![BindingPathSegment::Field("name".to_string())]),
         DataBindingDesc::Str(DataBindingDescPrim {
             value: "John".to_string(),
             span: test_utils::span(),
@@ -271,13 +271,13 @@ fn should_bind_nested_dict() {
         }),
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::Field("user".to_string())]),
+        BindingPath::from(vec![BindingPathSegment::Field("user".to_string())]),
         DataBindingDesc::Dict(DataBindingDescDict {
             span: test_utils::span(),
         }),
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![
+        BindingPath::from(vec![
             BindingPathSegment::Field("user".to_string()),
             BindingPathSegment::Field("id".to_string()),
         ]),
@@ -287,7 +287,7 @@ fn should_bind_nested_dict() {
         }),
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![
+        BindingPath::from(vec![
             BindingPathSegment::Field("user".to_string()),
             BindingPathSegment::Field("name".to_string()),
         ]),
@@ -422,13 +422,13 @@ fn should_bind_mixed_data() {
     // =================== Dict 1 ===================
 
     expected.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::Index(0)]),
+        BindingPath::from(vec![BindingPathSegment::Index(0)]),
         DataBindingDesc::Dict(DataBindingDescDict {
             span: test_utils::span(),
         }),
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![
+        BindingPath::from(vec![
             BindingPathSegment::Index(0),
             BindingPathSegment::Field("id".to_string()),
         ]),
@@ -438,7 +438,7 @@ fn should_bind_mixed_data() {
         }),
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![
+        BindingPath::from(vec![
             BindingPathSegment::Index(0),
             BindingPathSegment::Field("name".to_string()),
         ]),
@@ -448,7 +448,7 @@ fn should_bind_mixed_data() {
         }),
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![
+        BindingPath::from(vec![
             BindingPathSegment::Index(0),
             BindingPathSegment::Field("address".to_string()),
         ]),
@@ -457,7 +457,7 @@ fn should_bind_mixed_data() {
         }),
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![
+        BindingPath::from(vec![
             BindingPathSegment::Index(0),
             BindingPathSegment::Field("address".to_string()),
             BindingPathSegment::Field("street".to_string()),
@@ -471,13 +471,13 @@ fn should_bind_mixed_data() {
     // =================== Dict 2 ===================
 
     expected.map.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::Index(1)]),
+        BindingPath::from(vec![BindingPathSegment::Index(1)]),
         DataBindingDesc::Dict(DataBindingDescDict {
             span: test_utils::span(),
         }),
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![
+        BindingPath::from(vec![
             BindingPathSegment::Index(1),
             BindingPathSegment::Field("id".to_string()),
         ]),
@@ -487,7 +487,7 @@ fn should_bind_mixed_data() {
         }),
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![
+        BindingPath::from(vec![
             BindingPathSegment::Index(1),
             BindingPathSegment::Field("name".to_string()),
         ]),
@@ -497,7 +497,7 @@ fn should_bind_mixed_data() {
         }),
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![
+        BindingPath::from(vec![
             BindingPathSegment::Index(1),
             BindingPathSegment::Field("address".to_string()),
         ]),
@@ -506,7 +506,7 @@ fn should_bind_mixed_data() {
         }),
     );
     expected.map.insert(
-        BindingPath::with_segments(vec![
+        BindingPath::from(vec![
             BindingPathSegment::Index(1),
             BindingPathSegment::Field("address".to_string()),
             BindingPathSegment::Field("street".to_string()),

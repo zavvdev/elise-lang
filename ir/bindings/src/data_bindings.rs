@@ -24,9 +24,9 @@ pub type DataBindingMap = IndexMap<BindingPath, DataBindingDesc>;
 /// So in this case our dict will look like this:
 ///
 /// `IndexMap` {
-///     [Root] => Record
-///     [Root, Field("id")] => 123
-///     [Root, Field("name")] => "John"
+///     [] => Record
+///     [Field("id")] => 123
+///     [Field("name")] => "John"
 /// }
 ///
 /// This gives us a better way of type validation, and data access because

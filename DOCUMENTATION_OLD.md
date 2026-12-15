@@ -87,11 +87,11 @@ In order to do this, we first resolve the schema into the structure that looks l
 
 ```
 HashMap {
-    [Root] => Dict,
-    [Root, Field("user")] => Dict,
-    [Root, Field("user"), Field("email")] => Descriptor,
-    [Root, Field("user"), Field("phone_numbers")] => List,
-    [Root, Field("user"), Field("phone_numbers"), AbstractIndex] => String,
+    [] => Dict,
+    [Field("user")] => Dict,
+    [Field("user"), Field("email")] => Descriptor,
+    [Field("user"), Field("phone_numbers")] => List,
+    [Field("user"), Field("phone_numbers"), AbstractIndex] => String,
 }
 ```
 
@@ -111,7 +111,7 @@ For example, if user accesses data during runtime:
 .get(@data, "user", "email")
 ```
 
-this is already tells us how to construct the path. `@data` slot is a Root, `"user"` is a dict key
+this is already tells us how to construct the path. `@data` slot is a root, `"user"` is a dict key
 (`Field("user")`) and so on. So by tracking resolution path during runtime, we can extract type/data
 in O(1).
 

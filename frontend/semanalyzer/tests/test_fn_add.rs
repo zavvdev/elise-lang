@@ -165,11 +165,11 @@ fn should_allow_get_call_if_accessing_numbers() {
                         span: Span { start: 23, end: 27 },
                     })),
                 ],
-                type_binding_path: BindingPath::with_segments(vec![
+                type_binding_path: BindingPath::from(vec![
                     BindingPathSegment::AbstractIndex,
                     BindingPathSegment::Field("id".to_string()),
                 ]),
-                data_binding_path: BindingPath::with_segments(vec![
+                data_binding_path: BindingPath::from(vec![
                     BindingPathSegment::Index(0),
                     BindingPathSegment::Field("id".to_string()),
                 ]),

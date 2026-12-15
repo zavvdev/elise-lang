@@ -193,14 +193,14 @@ fn should_access_data_by_int() {
         },
     );
     return_type_binding.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::Field("id".to_string())]),
+        BindingPath::from(vec![BindingPathSegment::Field("id".to_string())]),
         TypeBindingDesc {
             dtype: TypeBindingDataType::Int,
             span: Span { start: 0, end: 0 },
         },
     );
     return_type_binding.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::Field("name".to_string())]),
+        BindingPath::from(vec![BindingPathSegment::Field("name".to_string())]),
         TypeBindingDesc {
             dtype: TypeBindingDataType::Str,
             span: Span { start: 0, end: 0 },
@@ -218,8 +218,8 @@ fn should_access_data_by_int() {
                 span: Span { start: 12, end: 13 },
             },
         ))],
-        type_binding_path: BindingPath::with_segments(vec![BindingPathSegment::AbstractIndex]),
-        data_binding_path: BindingPath::with_segments(vec![BindingPathSegment::Index(0)]),
+        type_binding_path: BindingPath::from(vec![BindingPathSegment::AbstractIndex]),
+        data_binding_path: BindingPath::from(vec![BindingPathSegment::Index(0)]),
         return_type_binding: TypeBinding::with(&return_type_binding),
     }))];
 
@@ -238,7 +238,7 @@ fn should_access_data_by_str() {
         },
     );
     data_slot_bindings.insert(
-        BindingPath::with_segments(vec![BindingPathSegment::Field("name".to_string())]),
+        BindingPath::from(vec![BindingPathSegment::Field("name".to_string())]),
         TypeBindingDesc {
             dtype: TypeBindingDataType::Str,
             span: Span { start: 0, end: 0 },
@@ -274,12 +274,8 @@ fn should_access_data_by_str() {
                 span: Span { start: 12, end: 18 },
             },
         ))],
-        type_binding_path: BindingPath::with_segments(vec![BindingPathSegment::Field(
-            "name".to_string(),
-        )]),
-        data_binding_path: BindingPath::with_segments(vec![BindingPathSegment::Field(
-            "name".to_string(),
-        )]),
+        type_binding_path: BindingPath::from(vec![BindingPathSegment::Field("name".to_string())]),
+        data_binding_path: BindingPath::from(vec![BindingPathSegment::Field("name".to_string())]),
         return_type_binding: TypeBinding::with(&return_type_binding),
     }))];
 
@@ -319,11 +315,11 @@ fn should_access_data_by_int_and_str() {
                 span: Span { start: 15, end: 19 },
             })),
         ],
-        type_binding_path: BindingPath::with_segments(vec![
+        type_binding_path: BindingPath::from(vec![
             BindingPathSegment::AbstractIndex,
             BindingPathSegment::Field("id".to_string()),
         ]),
-        data_binding_path: BindingPath::with_segments(vec![
+        data_binding_path: BindingPath::from(vec![
             BindingPathSegment::Index(0),
             BindingPathSegment::Field("id".to_string()),
         ]),
